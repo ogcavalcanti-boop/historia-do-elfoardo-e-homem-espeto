@@ -1,20 +1,37 @@
+const PASSWORD_SALT = Uint8Array.from(atob("DVFl5TRw4u/nxEvupQhFIg=="), c => c.charCodeAt(0));
+const PASSWORD_HASH = Uint8Array.from(atob("RarNXQ4+gpC2Waqt70PzPQaxzNmy4PO1jsFPoD+VeI4="), c => c.charCodeAt(0));
+
+async function authorized(request) {
+  const supplied = request.headers.get("Authorization") || "";
+  const actual = supplied.startsWith("Bearer ") ? supplied.slice(7) : "";
+  if (!actual || actual.length > 128) return false;
+
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(actual),
+    "PBKDF2",
+    false,
+    ["deriveBits"]
+  );
+  const derived = new Uint8Array(await crypto.subtle.deriveBits(
+    { name: "PBKDF2", salt: PASSWORD_SALT, iterations: 120000, hash: "SHA-256" },
+    key,
+    256
+  ));
+
+  if (derived.length !== PASSWORD_HASH.length) return false;
+  let difference = 0;
+  for (let i = 0; i < derived.length; i++) difference |= derived[i] ^ PASSWORD_HASH[i];
+  return difference === 0;
+}
+
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
 }
-function authorized(request, env) {
-  const expected = env.ADMIN_PASSWORD;
-  const supplied = request.headers.get("Authorization") || "";
-  if (!expected) return false;
-  const actual = supplied.startsWith("Bearer ") ? supplied.slice(7) : "";
-  if (actual.length !== expected.length) return false;
-  let diff = 0;
-  for (let i = 0; i < expected.length; i++) diff |= actual.charCodeAt(i) ^ expected.charCodeAt(i);
-  return diff === 0;
-}
 function clean(value, max = 80) { return String(value || "").trim().replace(/[<>\\/]/g, "").slice(0, max); }
+
 export async function onRequestPost({ request, env }) {
-  if (!env.ADMIN_PASSWORD) return json({ error: "Área do editor ainda não configurada. Defina o secret ADMIN_PASSWORD no Cloudflare Pages." }, 503);
-  if (!authorized(request, env)) return json({ error: "Acesso não autorizado." }, 401);
+  if (!(await authorized(request))) return json({ error: "Senha incorreta." }, 401);
   const form = await request.formData();
   const file = form.get("file");
   if (!(file instanceof File)) return json({ error: "Nenhum arquivo foi recebido." }, 400);
