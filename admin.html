@@ -16,7 +16,7 @@
 <main class="wrap">
 <div class="eyebrow">Painel privado · Publicação de artes</div><h1 class="title">Área do <span>editor</span></h1>
 <p class="lead">Adicione as páginas das suas HQs uma por vez. A arte original é armazenada sem ser transformada em uma imagem comprida; título, edição e número da página ajudam a organizar o arquivo.</p>
-<section class="panel" id="loginPanel"><h2>Identificação necessária</h2><p>Entre com a senha de editor configurada no Cloudflare.</p><div class="field"><label for="password">Senha de acesso</label><input id="password" type="password" autocomplete="current-password" placeholder="Digite sua senha"></div><div class="row"><button class="btn" id="loginBtn">Entrar no painel</button><span class="status" id="loginStatus" aria-live="polite"></span></div></section>
+<section class="panel" id="loginPanel"><h2>Identificação necessária</h2><p>Entre com a senha temporária do editor.</p><div class="field"><label for="password">Senha de acesso</label><input id="password" type="password" autocomplete="off" placeholder="Digite sua senha"></div><div class="row"><button class="btn" id="loginBtn">Entrar no painel</button><span class="status" id="loginStatus" aria-live="polite"></span></div></section>
 <section class="panel hidden" id="editorPanel">
 <div class="row" style="justify-content:space-between"><div><h2>Enviar nova página</h2><p>Envio individual. Para páginas com texto e detalhes, prefira WebP ou PNG em alta resolução.</p></div><button class="btn secondary" id="logoutBtn">Sair</button></div>
 <form id="uploadForm">
@@ -32,12 +32,13 @@
 <section class="panel hidden" id="galleryPanel"><div class="row" style="justify-content:space-between"><div><h2>Artes enviadas</h2><p>Imagens registradas neste arquivo.</p></div><button class="btn secondary" id="refreshBtn">Atualizar lista</button></div><div class="items" id="items"><div class="empty">Nenhuma imagem enviada ainda.</div></div></section>
 </main>
 <script>
-const $=id=>document.getElementById(id);let secret=sessionStorage.getItem("taboas_editor_password")||"";
+const $=id=>document.getElementById(id);let secret="";
+sessionStorage.removeItem("taboas_editor_password");
 function status(el,msg,kind=""){el.textContent=msg;el.className="status "+kind}
 async function api(path,options={}){const headers=new Headers(options.headers||{});headers.set("Authorization","Bearer "+secret);const res=await fetch(path,{...options,headers,cache:"no-store"});let data={};try{data=await res.json()}catch{}if(!res.ok)throw new Error(data.error||"Não foi possível concluir a solicitação.");return data}
 function showEditor(){ $("loginPanel").classList.add("hidden");$("editorPanel").classList.remove("hidden");$("galleryPanel").classList.remove("hidden");loadItems()}
 function showLogin(){secret="";sessionStorage.removeItem("taboas_editor_password");$("loginPanel").classList.remove("hidden");$("editorPanel").classList.add("hidden");$("galleryPanel").classList.add("hidden")}
-async function testPassword(){status($("loginStatus"),"Verificando...");try{await api("/api/admin/list");sessionStorage.setItem("taboas_editor_password",secret);showEditor()}catch(e){status($("loginStatus"),e.message,"bad")}}
+async function testPassword(){status($("loginStatus"),"Verificando...");try{await api("/api/admin/list");showEditor()}catch(e){status($("loginStatus"),e.message,"bad")}}
 $("loginBtn").onclick=()=>{secret=$("password").value; if(!secret){status($("loginStatus"),"Digite a senha.","bad");return}testPassword()};
 $("password").addEventListener("keydown",e=>{if(e.key==="Enter")$("loginBtn").click()});
 $("logoutBtn").onclick=showLogin;
