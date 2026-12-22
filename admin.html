@@ -82,7 +82,7 @@ const quality= image.naturalWidth>=1600&&image.naturalHeight>=900 ? "Boa resolu�
 $(slot.info).textContent=file.name+" · "+image.naturalWidth+" × "+image.naturalHeight+" px · "+(ratio.toFixed(2))+":1 · "+(file.size/1024/1024).toFixed(2)+" MB. "+quality;
 if(ratio<1.45)status($(slot.status),"Atenção: imagem pouco panorâmica; o preenchimento pode cortar bastante nas laterais.","bad");
 else status($(slot.status),"Prévia pronta. Confira o corte em desktop e celular antes de enviar.","good");
-URL.revokeObjectURL(url);delete bgObjectUrls[slot.file];image.onload=null;
+image.onload=null;
 };image.onerror=()=>status($(slot.status),"Não foi possível ler essa imagem.","bad");image.src=url;
 };
 $(slot.button).onclick=async()=>{
