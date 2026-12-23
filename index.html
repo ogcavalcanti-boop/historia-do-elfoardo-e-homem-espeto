@@ -121,6 +121,29 @@ animation:comicDrift 24s ease-in-out infinite alternate}
 @media(prefers-reduced-motion:reduce){.hero:before,.universe-info:before,.cover-card.front{animation:none!important}}
 
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Fundo inspirado na retícula e nos raios clássicos das HQs */
+body{position:relative;isolation:isolate;background:#190306}
+body:before{content:"";position:fixed;inset:-2%;z-index:-1;pointer-events:none;background:
+radial-gradient(circle at 50% 48%,transparent 0 13%,#16020535 55%,#100104a8 100%),
+radial-gradient(circle,#d91b252b 0 2px,transparent 2.7px) 0 0/22px 22px,
+repeating-conic-gradient(from -8deg at 50% 48%,transparent 0deg 12deg,#a80d1830 12.3deg 13.8deg,transparent 14.1deg 26deg),
+radial-gradient(ellipse at 50% 48%,#57070d 0%,#310408 62%,#170205 100%);
+background-blend-mode:normal,screen,normal,normal;animation:comicBurst 42s ease-in-out infinite alternate}
+.hero{background:
+radial-gradient(ellipse at 50% 48%,#5b080dcc 0%,#35070bdc 43%,#190306eF 100%)}
+.hero:before{opacity:.9;background:
+radial-gradient(circle,#ef303a35 0 1.4px,transparent 2px) 0 0/17px 17px,
+repeating-conic-gradient(from -8deg at 50% 48%,transparent 0deg 12deg,#c31a2530 12.3deg 13.8deg,transparent 14.1deg 26deg),
+radial-gradient(ellipse at 50% 48%,transparent 0 30%,#10010455 100%);
+animation:comicDrift 28s ease-in-out infinite alternate}
+.section{background:linear-gradient(180deg,#1b080be8,#21070be8)}
+.about{background:linear-gradient(120deg,#21070bf0,#321016ed 52%,#1a070bf2)}
+footer{background:linear-gradient(180deg,#1a070bf5,#100306fa)}
+.universe{background-color:#211116;background-image:linear-gradient(135deg,#38151de8,#1c1118ed),radial-gradient(circle,#fff2 0 1px,transparent 1.5px)}
+@keyframes comicBurst{0%{background-position:center,0 0,0 0,center}100%{background-position:center,11px -8px,0 0,center}}
+@media(prefers-reduced-motion:reduce){body:before{animation:none!important}}
+
 </style>
 </head>
 <body>
