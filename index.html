@@ -361,6 +361,14 @@ function renderAuthSession(session){
  if(title)title.textContent=user?'Seu perfil de leitor.':'Entre para acompanhar suas histórias.';
  if(user){document.getElementById('authUserEmail').textContent=user.email||'Conta conectada';loadReaderProfile(user)}
 }
+let authReturnHandled=false;
+function returnToSubscriptionsAfterLogin(){
+ if(authReturnHandled)return;
+ const requested=new URLSearchParams(window.location.search).get('returnTo');
+ if(requested!=='/assinaturas')return;
+ authReturnHandled=true;
+ window.location.replace('/assinaturas');
+}
 async function loadReaderProfile(user){
  const nameInput=document.getElementById('profileName'),typeInput=document.getElementById('profileReaderType');
  const fallback=document.getElementById('profileAvatarFallback'),avatar=document.getElementById('profileAvatarPreview');
@@ -405,7 +413,8 @@ async function setupReaderAuth(){
  authClient=window.supabase.createClient(config.url,config.anonKey);
  try{
   const {data:{session}}=await authClient.auth.getSession();renderAuthSession(session);
-  authClient.auth.onAuthStateChange((_event,nextSession)=>renderAuthSession(nextSession));
+  if(session)returnToSubscriptionsAfterLogin();
+  authClient.auth.onAuthStateChange((event,nextSession)=>{renderAuthSession(nextSession);if(event==='SIGNED_IN')returnToSubscriptionsAfterLogin()});
  }catch(error){
   authClient=null;
   showAuthMessage('Não foi possível conectar sua conta neste momento. O restante do site continua disponível.');
@@ -414,7 +423,7 @@ async function setupReaderAuth(){
 function readerCredentials(){return {email:document.getElementById('authEmail').value.trim(),password:document.getElementById('authPassword').value}}
 document.getElementById('authSignUp').addEventListener('click',async()=>{if(!authClient)return showAuthMessage('A configuração das contas ainda não foi concluída.');const {email,password}=readerCredentials();if(!email||password.length<6)return showAuthMessage('Informe um e-mail válido e uma senha com pelo menos 6 caracteres.');const {data,error}=await authClient.auth.signUp({email,password});showAuthMessage(error?error.message:(data.session?'Conta criada com sucesso!':'Enviamos um link de confirmação para seu e-mail.'))});
 document.getElementById('authSignIn').addEventListener('click',async()=>{if(!authClient)return showAuthMessage('A configuração das contas ainda não foi concluída.');const {email,password}=readerCredentials();const {data,error}=await authClient.auth.signInWithPassword({email,password});if(error)return showAuthMessage('Não foi possível entrar. Confira seu e-mail e senha.');renderAuthSession(data.session);showAuthMessage('Você entrou na sua conta.')});
-document.getElementById('authGoogle').addEventListener('click',async()=>{if(!authClient)return showAuthMessage('A conexão com o Supabase ainda não está disponível.');showAuthMessage('Conectando ao Google…');try{const {error}=await authClient.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.origin+'/'}});if(error)showAuthMessage('Não foi possível iniciar o login Google: '+error.message)}catch(error){showAuthMessage('Falha ao iniciar o login Google. Tente novamente em instantes.')}});
+document.getElementById('authGoogle').addEventListener('click',async()=>{if(!authClient)return showAuthMessage('A conexão com o Supabase ainda não está disponível.');showAuthMessage('Conectando ao Google…');try{const {error}=await authClient.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.origin+'/?returnTo=%2Fassinaturas'}});if(error)showAuthMessage('Não foi possível iniciar o login Google: '+error.message)}catch(error){showAuthMessage('Falha ao iniciar o login Google. Tente novamente em instantes.')}});
 document.getElementById('authForgot').addEventListener('click',async()=>{if(!authClient)return showAuthMessage('A configuração das contas ainda não foi concluída.');const email=document.getElementById('authEmail').value.trim();if(!email)return showAuthMessage('Digite seu e-mail primeiro.');const {error}=await authClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+'/redefinir-senha.html'});showAuthMessage(error?'Não foi possível enviar o e-mail de recuperação.':'Se o endereço estiver cadastrado, você receberá um link para redefinir a senha.')});
 document.getElementById('authLogout').addEventListener('click',async()=>{if(authClient)await authClient.auth.signOut();renderAuthSession(null);showAuthMessage('Você saiu da sua conta.')});
 setupReaderAuth();
