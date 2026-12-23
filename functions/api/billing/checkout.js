@@ -27,6 +27,9 @@ export async function onRequestPost({ request, env }) {
 
   const plan = await getActivePlan(env, planId);
   if (!plan) return json({ error: "Esse plano não está disponível no momento." }, 404);
+  if (plan.interval !== "MONTHLY") {
+    return json({ error: "A cobrança anual ainda não está habilitada. Escolha um plano mensal." }, 400);
+  }
   if (!Number.isInteger(Number(plan.priceCents)) || Number(plan.priceCents) < 500) {
     return json({ error: "O valor desse plano está incorreto. Avise a editora." }, 500);
   }
