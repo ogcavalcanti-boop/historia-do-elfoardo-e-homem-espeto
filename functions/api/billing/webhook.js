@@ -1,4 +1,4 @@
-import { getEnvironment, json, plusOneMonthAndGrace } from "./_shared.js";
+import { emailEntitlementKey, getEnvironment, json, plusOneMonthAndGrace } from "./_shared.js";
 
 function safeEqual(a, b) {
   if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
@@ -44,6 +44,7 @@ async function activate(env, mapping, details) {
     environment: mapping.environment
   };
   await env.COMICS_IMAGES.put("billing:entitlement:" + mapping.userId, JSON.stringify(entitlement));
+  if (mapping.email) await env.COMICS_IMAGES.put(await emailEntitlementKey(mapping.email), JSON.stringify(entitlement));
   if (details.customerId) {
     await env.COMICS_IMAGES.put("billing:customer:" + details.customerId, JSON.stringify(mapping), { expirationTtl: 60 * 60 * 24 * 400 });
   }
