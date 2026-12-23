@@ -250,6 +250,7 @@ footer{background:linear-gradient(180deg,#1a070bf5,#100306fa)}
 .hero header{z-index:10!important;background:#160407!important}
 @media(max-width:800px){.hero-art{inset:72px 0 0!important;opacity:.24!important;background-position:58% center!important}}
 
+.story-carousel-wrap{margin-top:34px;padding:28px 0 8px;border-top:1px solid #ffffff25}.story-carousel-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px}.story-carousel-heading h3{font:700 clamp(25px,3vw,36px)/1.05 "Playfair Display";margin:9px 0 0;color:#f0ece4}.story-carousel-controls{display:flex;align-items:center;gap:12px}.story-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:2px 2px 16px;scrollbar-width:thin;scrollbar-color:#9e5860 #241014}.story-track .publication-card{flex:0 0 min(390px,78vw);min-height:260px;scroll-snap-align:start}.story-track .publication-card.story-featured{background-image:linear-gradient(0deg,#120408ed,transparent 100%),linear-gradient(135deg,#5a1724,#1c0b11)}.story-track .publication-card.story-featured:before{background:radial-gradient(circle at 70% 20%,#e2ad7c55,transparent 32%),repeating-linear-gradient(135deg,transparent 0 25px,#ffffff0a 26px 27px,transparent 28px 50px)}.story-carousel-controls .arrow{color:#eee}.story-carousel-controls .arrow:disabled{opacity:.35}@media(max-width:600px){.story-carousel-heading{align-items:flex-start;flex-direction:column}.story-track .publication-card{flex-basis:86vw;min-height:220px}}
 </style>
 </head>
 <body>
@@ -286,7 +287,7 @@ footer{background:linear-gradient(180deg,#1a070bf5,#100306fa)}
 </div>
 <div class="universe-info"><div class="universe-scene" id="universeScene"></div><div class="universe-copy"><div class="eyebrow">Universo · Taboas City</div><h3>Elfoardo &amp;<br>Homem Espeto</h3><p>Em uma cidade cheia de contrastes, heróis, figuras improváveis e forças que agem nos bastidores se cruzam em uma história de aventura, mistério e conflitos. Conheça a primeira publicação da Selo Cavalcanti.</p><div class="tags"><span>Quadrinhos</span><span>Super-heróis</span><span>Suspense</span></div><a class="button" href="/universos/taboas-city/">Entrar na história</a></div></div>
 </article>
-<div class="other-publications" id="otherPublications" hidden aria-label="Outras publicações da editora"></div>
+<section class="story-carousel-wrap" aria-label="Carrossel com todas as histórias"><div class="story-carousel-heading"><div><div class="eyebrow">Biblioteca de histórias</div><h3>Explore todas as publicações.</h3></div><div class="story-carousel-controls"><button class="arrow" id="storyPrev" type="button" aria-label="História anterior">←</button><span class="cover-count" id="storyCount">01 / 01</span><button class="arrow" id="storyNext" type="button" aria-label="Próxima história">→</button></div></div><div class="other-publications story-track" id="otherPublications" aria-label="Todas as histórias"></div></section>
 </section>
 <section class="about" id="editora"><div class="wrap about-grid"><div><div class="eyebrow">Selo Cavalcanti</div><h2>Uma editora.<br>Muitas formas de contar.</h2></div><div class="about-copy">A Selo Cavalcanti é uma editora independente dedicada à criação e publicação de histórias originais. Cada obra tem liberdade para construir sua própria linguagem, estética e universo — dos quadrinhos aos livros, da aventura ao suspense.<div class="principles"><div class="principle"><strong>Identidade própria</strong><span>Cada publicação tem seu estilo, seu ritmo e seu mundo.</span></div><div class="principle"><strong>Criação original</strong><span>Personagens e narrativas desenvolvidos com personalidade.</span></div></div></div></div></section>
 </main>
@@ -490,12 +491,21 @@ document.getElementById('coverStage').addEventListener('mouseleave',startCoverRo
 document.getElementById('coverStage').addEventListener('focusin',()=>clearInterval(coverTimer));
 document.getElementById('coverStage').addEventListener('focusout',startCoverRotation);
 
+let storyItems=[{title:'Elfoardo & Homem Espeto',universe:'Universo · Taboas City',description:'Heróis, figuras improváveis e forças que agem nos bastidores em uma aventura de mistério e conflitos.',href:'/universos/taboas-city/',cover:''}],storyTimer=null,storyIndex=0;
+function renderStoryCarousel(){
+ const host=document.getElementById('otherPublications');if(!host)return;host.innerHTML='';
+ storyItems.forEach((item,index)=>{const card=document.createElement('a');card.className='publication-card';card.href=item.href;card.setAttribute('aria-label','Abrir '+item.title);card.innerHTML='<small></small><h3></h3><p></p><span class="publication-link">Conhecer história ↗</span>';card.querySelector('small').textContent=item.universe||'Publicação Selo Cavalcanti';card.querySelector('h3').textContent=item.title;card.querySelector('p').textContent=item.description||'Uma nova história da Selo Cavalcanti.';if(item.cover)card.style.backgroundImage='linear-gradient(0deg,#120408ed,transparent 100%),url("'+String(item.cover).replace(/"/g,'')+'")';else if(index===0)card.classList.add('story-featured');host.appendChild(card)});
+ const count=document.getElementById('storyCount');if(count)count.textContent=String(Math.min(storyIndex+1,storyItems.length)).padStart(2,'0')+' / '+String(storyItems.length).padStart(2,'0');
+ const track=host;const prev=document.getElementById('storyPrev'),next=document.getElementById('storyNext');if(prev)prev.disabled=storyItems.length<2;if(next)next.disabled=storyItems.length<2;
+}
+function moveStory(direction=1){const host=document.getElementById('otherPublications');if(!host||storyItems.length<2)return;storyIndex=(storyIndex+direction+storyItems.length)%storyItems.length;const card=host.children[storyIndex];if(card)host.scrollTo({left:card.offsetLeft-host.offsetLeft,behavior:'smooth'});const count=document.getElementById('storyCount');if(count)count.textContent=String(storyIndex+1).padStart(2,'0')+' / '+String(storyItems.length).padStart(2,'0')}
+function startStoryRotation(){clearInterval(storyTimer);if(storyItems.length>1&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)storyTimer=setInterval(()=>moveStory(1),6000)}
+document.getElementById('storyPrev').addEventListener('click',()=>{moveStory(-1);startStoryRotation()});document.getElementById('storyNext').addEventListener('click',()=>{moveStory(1);startStoryRotation()});
+document.getElementById('otherPublications').addEventListener('mouseenter',()=>clearInterval(storyTimer));document.getElementById('otherPublications').addEventListener('mouseleave',startStoryRotation);
 async function loadOtherPublications(){
- try{const response=await fetch('/api/publications',{cache:'no-store'});if(!response.ok)return;const data=await response.json();const entries=(data.publications||[]).filter(x=>x&&x.title&&x.href);if(!entries.length)return;
- const host=document.getElementById('otherPublications');host.innerHTML='';
- entries.forEach(item=>{const card=document.createElement('a');card.className='publication-card';card.href=item.href; if(item.cover)card.style.setProperty('--cover','url("'+item.cover.replace(/"/g,'')+'")');card.style.setProperty('--cover','url("'+String(item.cover||'').replace(/"/g,'')+'")');card.innerHTML='<small></small><h3></h3><p></p><span class="publication-link">Conhecer publicação ↗</span>';card.querySelector('small').textContent=item.universe||'Publicação Selo Cavalcanti';card.querySelector('h3').textContent=item.title;card.querySelector('p').textContent=item.description||'';if(item.cover)card.style.backgroundImage='linear-gradient(0deg,#120408ed,transparent 100%),url("'+item.cover.replace(/"/g,'')+'")';host.appendChild(card)});
- host.hidden=false;
- }catch(error){console.warn('Catálogo adicional indisponível',error)}
+ try{const response=await fetch('/api/publications',{cache:'no-store'});if(response.ok){const data=await response.json();const entries=(data.publications||[]).filter(x=>x&&x.title&&x.href);storyItems=storyItems.concat(entries)}}
+ catch(error){console.warn('Catálogo adicional indisponível',error)}
+ renderStoryCarousel();startStoryRotation();
 }
 loadOtherPublications();
 fetch('/api/gallery').then(r=>r.ok?r.json():null).then(data=>{const all=data?.items||[];
