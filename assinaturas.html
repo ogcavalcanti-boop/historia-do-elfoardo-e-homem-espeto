@@ -1,10 +1,134 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f2e6c8"><meta name="description" content="Escolha como acompanhar e apoiar as histórias da Selo Cavalcanti."><title>Assinaturas — Selo Cavalcanti</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f2e6c8;--ink:#171714;--red:#d84a35;--yellow:#f2cf4a;--blue:#397e9e;--line:#171714}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;background-image:radial-gradient(#17171418 .8px,transparent .9px);background-size:5px 5px}a{color:inherit;text-decoration:none}.nav{height:68px;background:#f2e6c8ed;border-bottom:3px solid var(--ink);display:flex;align-items:center}.wrap{width:min(1120px,calc(100% - 38px));margin:auto}.nav .wrap{display:flex;align-items:center;justify-content:space-between}.brand{font:900 22px "Barlow Condensed";letter-spacing:.08em}.brand strong{color:var(--red)}.back{font:800 12px "Barlow Condensed";letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:10px 14px;box-shadow:3px 3px 0 var(--red)}main{padding:76px 0 100px}.kicker{display:inline-block;background:var(--yellow);border:2px solid var(--ink);padding:7px 12px;box-shadow:3px 3px 0 var(--ink);font:900 12px "Barlow Condensed";letter-spacing:.14em;text-transform:uppercase;transform:rotate(-2deg)}h1{font:400 clamp(52px,8vw,92px)/.86 Bangers;text-transform:uppercase;margin:24px 0 16px;max-width:800px;text-shadow:3px 3px 0 var(--yellow)}.lead{max-width:620px;font-size:14px;line-height:1.85;color:#514b40}.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:48px}.plan{position:relative;background:#fff7e6;border:3px solid var(--ink);padding:26px 24px 24px;box-shadow:7px 7px 0 var(--ink);display:flex;flex-direction:column;min-height:350px}.plan.highlight{background:#fff0a9;transform:translateY(-7px)}.ribbon{position:absolute;top:-14px;right:15px;background:var(--red);color:white;padding:6px 11px;border:2px solid var(--ink);font:900 10px "Barlow Condensed";letter-spacing:.12em;text-transform:uppercase}.plan h2{font:900 27px "Barlow Condensed";text-transform:uppercase;margin:0 0 8px}.desc{font-size:12px;line-height:1.7;color:#5e574a;min-height:42px}.price{font:900 43px "Barlow Condensed";margin:20px 0 2px}.period{font-size:11px;color:#665e50}.features{list-style:none;padding:0;margin:23px 0 28px;display:grid;gap:11px;font-size:12px;line-height:1.5}.features li:before{content:"✦";color:var(--red);font-weight:900;margin-right:9px}.choose{margin-top:auto;display:block;text-align:center;padding:14px;background:var(--red);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);color:#fff;font:900 13px "Barlow Condensed";letter-spacing:.12em;text-transform:uppercase;cursor:pointer}.choose:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}.choose:disabled{opacity:.45;cursor:not-allowed}.status{margin-top:30px;padding:18px;border:2px dashed #17171488;background:#fff7e6;font-size:12px;line-height:1.7}.fine{font-size:11px;line-height:1.8;color:#615a4e;margin-top:26px}.fine strong{color:var(--ink)}@media(max-width:600px){main{padding-top:48px}.plan.highlight{transform:none}.brand{font-size:19px}}
+:root{--paper:#f2e6c8;--ink:#171714;--red:#d84a35;--yellow:#f2cf4a;--blue:#397e9e;--line:#171714}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;background-image:radial-gradient(#17171418 .8px,transparent .9px);background-size:5px 5px}a{color:inherit;text-decoration:none}.nav{height:68px;background:#f2e6c8ed;border-bottom:3px solid var(--ink);display:flex;align-items:center}.wrap{width:min(1120px,calc(100% - 38px));margin:auto}.nav .wrap{display:flex;align-items:center;justify-content:space-between}.brand{font:900 22px "Barlow Condensed";letter-spacing:.08em}.brand strong{color:var(--red)}.back{font:800 12px "Barlow Condensed";letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:10px 14px;box-shadow:3px 3px 0 var(--red)}main{padding:76px 0 100px}.kicker{display:inline-block;background:var(--yellow);border:2px solid var(--ink);padding:7px 12px;box-shadow:3px 3px 0 var(--ink);font:900 12px "Barlow Condensed";letter-spacing:.14em;text-transform:uppercase;transform:rotate(-2deg)}h1{font:400 clamp(52px,8vw,92px)/.86 Bangers;text-transform:uppercase;margin:24px 0 16px;max-width:800px;text-shadow:3px 3px 0 var(--yellow)}.lead{max-width:620px;font-size:14px;line-height:1.85;color:#514b40}.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:48px}.plan{position:relative;background:#fff7e6;border:3px solid var(--ink);padding:26px 24px 24px;box-shadow:7px 7px 0 var(--ink);display:flex;flex-direction:column;min-height:350px}.plan.highlight{background:#fff0a9;transform:translateY(-7px)}.ribbon{position:absolute;top:-14px;right:15px;background:var(--red);color:white;padding:6px 11px;border:2px solid var(--ink);font:900 10px "Barlow Condensed";letter-spacing:.12em;text-transform:uppercase}.plan h2{font:900 27px "Barlow Condensed";text-transform:uppercase;margin:0 0 8px}.desc{font-size:12px;line-height:1.7;color:#5e574a;min-height:42px}.price{font:900 43px "Barlow Condensed";margin:20px 0 2px}.period{font-size:11px;color:#665e50}.features{list-style:none;padding:0;margin:23px 0 28px;display:grid;gap:11px;font-size:12px;line-height:1.5}.features li:before{content:"✦";color:var(--red);font-weight:900;margin-right:9px}.choose{margin-top:auto;display:block;text-align:center;padding:14px;background:var(--red);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);color:#fff;font:900 13px "Barlow Condensed";letter-spacing:.12em;text-transform:uppercase;cursor:pointer}.choose:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}.choose:disabled{opacity:.45;cursor:not-allowed}.status{margin-top:30px;padding:18px;border:2px dashed #17171488;background:#fff7e6;font-size:12px;line-height:1.7}.fine{font-size:11px;line-height:1.8;color:#615a4e;margin-top:26px}.fine strong{color:var(--ink)}
+.checkout-actions{display:grid;gap:9px;margin-top:auto}
+.choose.secondary{background:#171714;color:#f2e6c8}
+.choose:disabled{opacity:.55;cursor:wait}
+.auth-overlay{position:fixed;inset:0;z-index:50;background:#090807d9;backdrop-filter:blur(7px);display:grid;place-items:center;padding:18px}
+.auth-overlay[hidden]{display:none}
+.auth-card{position:relative;width:min(100%,420px);background:#fff7e6;color:#171714;border:3px solid #171714;box-shadow:8px 8px 0 #d84a35;padding:28px}
+.auth-card h2{font:900 28px "Barlow Condensed";text-transform:uppercase;margin:0 0 8px}
+.auth-card p{font-size:12px;line-height:1.65;color:#5e574a}
+.auth-card label{display:block;font:900 11px "Barlow Condensed";text-transform:uppercase;margin:12px 0 6px}
+.auth-card input{width:100%;height:44px;padding:10px;border:2px solid #171714;background:#fffdf7;font:14px "DM Sans"}
+.auth-card .auth-buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+.auth-card .auth-buttons button{border:2px solid #171714;padding:12px 8px;font:900 12px "Barlow Condensed";text-transform:uppercase;cursor:pointer}
+.auth-card .auth-login{background:#d84a35;color:white}
+.auth-card .auth-signup{background:#f2cf4a;color:#171714}
+.auth-close{position:absolute;right:10px;top:7px;background:transparent;border:0;font-size:28px;cursor:pointer}
+.auth-status{min-height:28px;font-size:12px;color:#a33b2d}
+@media(max-width:600px){main{padding-top:48px}.plan.highlight{transform:none}.brand{font-size:19px}}
 </style></head><body><header class="nav"><div class="wrap"><a class="brand" href="/">SELO <strong>CAVALCANTI</strong></a><a class="back" href="/">← Voltar à editora</a></div></header><main class="wrap"><span class="kicker">Clube de leitura · Selo Cavalcanti</span><h1>Histórias melhores, juntas.</h1><p class="lead">As HQs <strong>Elfoardo e Homem-Espeto</strong> continuam gratuitas e disponíveis por completo. Nos próximos lançamentos, leitores gratuitos terão acesso a uma parte da leitura; qualquer plano pago libera a HQ completa. Os planos mais altos acrescentam benefícios extras.</p><section class="status" style="margin-top:28px"><strong>Como funciona o acesso</strong><br>• Elfoardo e Homem-Espeto: leitura gratuita e completa.<br>• Próximos lançamentos: leitura parcial gratuita.<br>• Assinantes de qualquer plano: acesso completo às HQs durante a assinatura.<br>• Planos Plus e Premium: benefícios adicionais além do acesso integral.</section><section id="plans" class="plans" aria-live="polite"></section><div id="status" class="status">Carregando os planos disponíveis...</div><p class="fine"><strong>Pagamento protegido:</strong> quando a contratação estiver habilitada, a cobrança será processada pela Asaas. O site nunca solicitará nem armazenará os dados do seu cartão ou senha bancária. Para pagamentos via Pix, você verá o valor e os dados da cobrança antes de pagar. Assinaturas com Pix podem exigir uma nova cobrança a cada ciclo.</p></main>
+
+<div class="auth-overlay" id="checkoutModal" hidden>
+  <section class="auth-card" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+    <button class="auth-close" id="checkoutClose" type="button" aria-label="Fechar">×</button>
+    <h2 id="checkoutModalTitle">Dados para pagamento</h2>
+    <p>O pagamento será associado à conta de leitor abaixo. Você não precisa entrar novamente.</p>
+    <p id="checkoutAccount" style="font-weight:800;overflow-wrap:anywhere"></p>
+    <form id="checkoutForm">
+      <label for="checkoutCpf">CPF</label>
+      <input id="checkoutCpf" name="cpf" type="text" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="000.000.000-00" required>
+      <label for="checkoutPhone">Telefone com DDD</label>
+      <input id="checkoutPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="15" placeholder="(11) 99999-9999" required>
+      <p class="auth-status" id="checkoutStatus" role="status" aria-live="polite"></p>
+      <div class="auth-buttons">
+        <button type="button" id="checkoutCancel">Cancelar</button>
+        <button class="auth-login" type="submit" id="checkoutSubmit">Continuar</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/auth-config.js"></script>
 <script>
-const host=document.getElementById("plans"),status=document.getElementById("status");const money=c=>(c/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const host=document.getElementById("plans"),status=document.getElementById("status");
+const checkoutModal=document.getElementById("checkoutModal");
+const checkoutStatus=document.getElementById("checkoutStatus");
+const checkoutForm=document.getElementById("checkoutForm");
+let authClient=null,pendingCheckout=null,currentSession=null;
+const config=window.SELO_AUTH_CONFIG||{};
+if(config.url&&config.anonKey&&window.supabase?.createClient){
+  authClient=window.supabase.createClient(config.url,config.anonKey);
+}
+function money(c){return (c/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
 function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-async function load(){try{const r=await fetch("/api/plans",{cache:"no-store"});if(!r.ok)throw new Error();const data=await r.json();const plans=data.plans||[];if(!plans.length){host.innerHTML="";status.textContent="Estamos preparando os planos de assinatura. Em breve você poderá escolher como apoiar a Selo Cavalcanti.";return}host.innerHTML=plans.map(p=>'<article class="plan '+(p.highlight?"highlight":"")+'>'+(p.highlight?'<span class="ribbon">Destaque</span>':"")+'<h2>'+safe(p.name)+'</h2><p class="desc">'+safe(p.description)+'</p><div class="price">'+money(p.priceCents)+'</div><div class="period">por '+(p.interval==="YEARLY"?"ano":"mês")+'</div><ul class="features">'+p.features.map(x=>'<li>'+safe(x)+'</li>').join("")+'</ul><button class="choose" data-plan="'+safe(p.id)+'">Escolher este plano</button></article>').join("");status.textContent="Confira os benefícios e valores. A contratação ainda não está habilitada. Nenhuma cobrança será iniciada." ;host.querySelectorAll("[data-plan]").forEach(b=>b.addEventListener("click",()=>{status.textContent="A escolha do plano foi registrada nesta tela, mas a cobrança ainda não está habilitada. Nenhum pagamento será iniciado.";status.scrollIntoView({behavior:"smooth",block:"nearest"})}))}catch{host.innerHTML="";status.textContent="Não foi possível carregar os planos agora. Tente novamente mais tarde."}}load();
+function closeCheckout(){checkoutModal.hidden=true;pendingCheckout=null;currentSession=null}
+document.getElementById("checkoutClose").addEventListener("click",closeCheckout);
+document.getElementById("checkoutCancel").addEventListener("click",closeCheckout);
+checkoutModal.addEventListener("click",event=>{if(event.target===checkoutModal)closeCheckout()});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!checkoutModal.hidden)closeCheckout()});
+function continueCheckout(planId,method){
+  pendingCheckout={planId,method};
+  currentSession=null;
+  document.getElementById("checkoutAccount").textContent="Conta de leitor: será identificada automaticamente.";
+  checkoutStatus.textContent=method==="PIX"?"Pagamento mensal via Pix.":"Cobrança recorrente mensal no cartão.";
+  checkoutModal.hidden=false;
+  document.getElementById("checkoutCpf").focus();
+}
+
+document.getElementById("checkoutCpf").addEventListener("input",event=>{
+  const digits=event.target.value.replace(/\D/g,"").slice(0,11);
+  event.target.value=digits.replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d{1,2})$/,"$1-$2");
+});
+document.getElementById("checkoutPhone").addEventListener("input",event=>{
+  const digits=event.target.value.replace(/\D/g,"").slice(0,11);
+  event.target.value=digits.length>10?digits.replace(/(\d{2})(\d{5})(\d{4})/,"($1) $2-$3"):digits.replace(/(\d{2})(\d{4})(\d{0,4})/,"($1) $2-$3");
+});
+checkoutForm.addEventListener("submit",async event=>{
+  event.preventDefault();
+  if(!pendingCheckout)return;
+  const submit=document.getElementById("checkoutSubmit");
+  submit.disabled=true;
+  checkoutStatus.textContent="Verificando sua conta e preparando o pagamento...";
+  try{
+    if(!authClient)throw new Error("Não foi possível conectar à sua conta. Atualize a página e tente novamente.");
+    const {data:sessionData,error:sessionError}=await authClient.auth.getSession();
+    if(sessionError)throw sessionError;
+    currentSession=sessionData?.session||null;
+    if(!currentSession?.access_token)throw new Error("Sua sessão expirou. Entre na sua conta da Selo Cavalcanti e escolha o plano novamente.");
+    document.getElementById("checkoutAccount").textContent=currentSession.user?.email||"Conta de leitor";
+    const cpf=document.getElementById("checkoutCpf").value.replace(/\D/g,"");
+    const phone=document.getElementById("checkoutPhone").value.replace(/\D/g,"");
+    const response=await fetch("/api/billing/checkout",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Authorization":"Bearer "+currentSession.access_token},
+      body:JSON.stringify({...pendingCheckout,cpf,phone})
+    });
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.error||"Não foi possível iniciar a contratação.");
+    if(!data.url||!data.url.startsWith("https://"))throw new Error("O Asaas não retornou um link de pagamento válido.");
+    window.location.assign(data.url);
+  }catch(error){
+    checkoutStatus.textContent=error.message||"Falha ao iniciar o pagamento.";
+    submit.disabled=false;
+  }
+});
+async function load(){
+  try{
+    const r=await fetch("/api/plans",{cache:"no-store"});
+    if(!r.ok)throw new Error();
+    const data=await r.json(),plans=data.plans||[];
+    if(!plans.length){host.innerHTML="";status.textContent="Estamos preparando os planos de assinatura. Em breve você poderá escolher como apoiar a Selo Cavalcanti.";return}
+    host.innerHTML=plans.map(p=>'<article class="plan '+(p.highlight?"highlight":"")+'>'+(p.highlight?'<span class="ribbon">Destaque</span>':"")+'<h2>'+safe(p.name)+'</h2><p class="desc">'+safe(p.description)+'</p><div class="price">'+money(p.priceCents)+'</div><div class="period">por '+(p.interval==="YEARLY"?"ano":"mês")+'</div><ul class="features">'+p.features.map(x=>'<li>'+safe(x)+'</li>').join("")+'</ul><div class="checkout-actions"><button type="button" class="choose" data-checkout data-plan="'+safe(p.id)+'" data-method="PIX">Assinar com Pix</button><button type="button" class="choose secondary" data-checkout data-plan="'+safe(p.id)+'" data-method="CREDIT_CARD">Assinar com cartão</button></div></article>').join("");
+    status.textContent="Escolha um plano e uma forma de pagamento. O Asaas abrirá a página segura para você concluir a contratação.";
+    // Cada botão recebe seu próprio evento após ser renderizado.
+    host.querySelectorAll("[data-checkout]").forEach(button=>{
+      button.addEventListener("click",()=>continueCheckout(button.dataset.plan,button.dataset.method));
+    });
+  }catch{
+    host.innerHTML="";
+    status.textContent="Não foi possível carregar os planos agora. Tente novamente mais tarde.";
+  }
+}
+
+// Os dados da sessão são consultados silenciosamente no envio; nunca há uma segunda tela de login.
+load();
+window.addEventListener("pageshow",()=>{
+  if(new URLSearchParams(location.search).get("checkout")==="success"){
+    status.textContent="Recebemos o retorno do Asaas. O acesso será liberado após a confirmação segura do pagamento.";
+  }
+});
 </script></body></html>
