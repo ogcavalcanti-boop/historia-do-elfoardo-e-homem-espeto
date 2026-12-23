@@ -1,0 +1,2 @@
+function json(data,status=200){return new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"}})}
+export async function onRequestGet({env}){try{const plans=await env.COMICS_IMAGES.get("billing:plans","json")||[];return json({plans:plans.filter(p=>p.active).map(({id,name,description,priceCents,interval,features,highlight})=>({id,name,description,priceCents,interval,features,highlight:!!highlight}))})}catch{return json({plans:[]})}}
