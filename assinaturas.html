@@ -56,13 +56,13 @@ document.getElementById("authClose").addEventListener("click",closeAuth);
 authModal.addEventListener("click",event=>{if(event.target===authModal)closeAuth()});
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!authModal.hidden)closeAuth()});
 async function continueCheckout(planId,method){
-  if(!authClient){status.textContent="A conexão com a área de leitores não está disponível. Atualize a página e tente novamente.";return}
-  const {data:{session}}=await authClient.auth.getSession();
-  if(!session?.access_token){openAuth(planId,method);return}
   const buttons=[...host.querySelectorAll("[data-checkout]")];
   buttons.forEach(b=>b.disabled=true);
-  status.textContent="Preparando seu pagamento seguro...";
   try{
+    if(!authClient)throw new Error("A conexão com a área de leitores não está disponível. Atualize a página e tente novamente.");
+    const {data:{session}}=await authClient.auth.getSession();
+    if(!session?.access_token){openAuth(planId,method);buttons.forEach(b=>b.disabled=false);return}
+    status.textContent="Preparando seu pagamento seguro...";
     const response=await fetch("/api/billing/checkout",{
       method:"POST",
       headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},
