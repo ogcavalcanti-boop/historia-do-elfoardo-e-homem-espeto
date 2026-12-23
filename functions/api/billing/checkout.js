@@ -1,5 +1,30 @@
 import { asaasRequest, authenticateReader, getActivePlan, getEnvironment, json } from "./_shared.js";
 
+function validCpf(value) {
+  const cpf = String(value || "").replace(/\\D/g, "");
+  if (cpf.length !== 11 || /^(\\d)\\1{10}$/.test(cpf)) return false;
+  let sum = 0;
+  for (let i = 0; i < 9; i++) sum += Number(cpf[i]) * (10 - i);
+  let digit = (sum * 10) % 11;
+  if (digit === 10) digit = 0;
+  if (digit !== Number(cpf[9])) return false;
+  sum = 0;
+  for (let i = 0; i < 10; i++) sum += Number(cpf[i]) * (11 - i);
+  digit = (sum * 10) % 11;
+  if (digit === 10) digit = 0;
+  return digit === Number(cpf[10]);
+}
+
+function validPhone(value) {
+  const phone = String(value || "").replace(/\\D/g, "");
+  return phone.length === 10 || phone.length === 11;
+}
+
+function nextDueDate() {
+  const date = new Date(Date.now() + 24 * 60 * 60 * 1000);
+  return date.toISOString().slice(0, 19).replace("T", " ");
+}
+
 export async function onRequestPost({ request, env }) {
   if (!env.COMICS_IMAGES) return json({ error: "O armazenamento do projeto não está disponível." }, 503);
 
@@ -7,89 +32,98 @@ export async function onRequestPost({ request, env }) {
   if (config.error) return json({ error: config.error }, 503);
 
   const user = await authenticateReader(request).catch(() => null);
-  if (!user) return json({ error: "Entre na sua conta de leitor antes de assinar." }, 401);
+  if (!user?.id || !user.email) return json({ error: "Sua sessão de leitor expirou. Entre novamente na sua conta e tente outra vez." }, 401);
 
   const length = Number(request.headers.get("Content-Length") || 0);
   if (length > 2048) return json({ error: "Solicitação muito grande." }, 413);
 
   let body;
-  try {
-    body = await request.json();
-  } catch {
-    return json({ error: "Dados da contratação inválidos." }, 400);
-  }
+  try { body = await request.json(); }
+  catch { return json({ error: "Dados da contratação inválidos." }, 400); }
 
   const planId = String(body.planId || "");
   const method = String(body.method || "");
-  if (!["PIX", "CREDIT_CARD"].includes(method)) {
-    return json({ error: "Escolha Pix ou cartão de crédito." }, 400);
-  }
+  const cpf = String(body.cpf || "").replace(/\\D/g, "");
+  const phone = String(body.phone || "").replace(/\\D/g, "");
+
+  if (!["PIX", "CREDIT_CARD"].includes(method)) return json({ error: "Escolha Pix ou cartão de crédito." }, 400);
+  if (!validCpf(cpf)) return json({ error: "Confira o CPF informado." }, 400);
+  if (!validPhone(phone)) return json({ error: "Informe um telefone com DDD válido." }, 400);
 
   const plan = await getActivePlan(env, planId);
   if (!plan) return json({ error: "Esse plano não está disponível no momento." }, 404);
-  if (plan.interval !== "MONTHLY") {
-    return json({ error: "A cobrança anual ainda não está habilitada. Escolha um plano mensal." }, 400);
-  }
+  if (plan.interval !== "MONTHLY") return json({ error: "A cobrança anual ainda não está habilitada. Escolha um plano mensal." }, 400);
   if (!Number.isInteger(Number(plan.priceCents)) || Number(plan.priceCents) < 500) {
     return json({ error: "O valor desse plano está incorreto. Avise a editora." }, 500);
   }
 
-  const existing = await env.COMICS_IMAGES.get("billing:entitlement:" + user.id, "json").catch(() => null);
+  const entitlementKey = "billing:entitlement:" + user.id;
+  const existing = await env.COMICS_IMAGES.get(entitlementKey, "json").catch(() => null);
   if (existing?.status === "active" && Date.parse(existing.activeUntil || "") > Date.now()) {
     return json({ error: "Sua conta já possui uma assinatura ativa. Não criamos uma segunda cobrança." }, 409);
   }
 
   const rateKey = "billing:checkout-rate:" + user.id;
-  const recent = await env.COMICS_IMAGES.get(rateKey);
-  if (recent) return json({ error: "Você acabou de iniciar uma contratação. Aguarde um minuto antes de tentar novamente." }, 429);
+  if (await env.COMICS_IMAGES.get(rateKey)) return json({ error: "Você acabou de iniciar uma contratação. Aguarde um minuto antes de tentar novamente." }, 429);
   await env.COMICS_IMAGES.put(rateKey, "1", { expirationTtl: 60 });
 
-  const externalReference = "SC-" + user.id + "-" + plan.id + "-" + crypto.randomUUID();
-  const billingType = method === "PIX" ? "BOLETO" : "CREDIT_CARD";
-  const description = method === "PIX"
-    ? "Assinatura mensal " + plan.name + " da Selo Cavalcanti. Pagamento mensal por boleto com QR Code Pix."
-    : "Assinatura mensal " + plan.name + " da Selo Cavalcanti. Cobrança recorrente no cartão de crédito.";
-
+  const orderId = crypto.randomUUID();
+  const externalReference = "SC-" + user.id + "-" + plan.id + "-" + orderId;
+  const displayName = String(user.name || user.email.split("@")[0] || "Leitor").slice(0, 100);
   const payload = {
-    name: "Selo Cavalcanti - " + plan.name,
-    description,
-    value: Number(plan.priceCents) / 100,
-    billingType,
-    chargeType: "RECURRENT",
-    subscriptionCycle: "MONTHLY",
+    billingTypes: [method === "PIX" ? "PIX" : "CREDIT_CARD"],
+    chargeTypes: [method === "PIX" ? "DETACHED" : "RECURRENT"],
+    minutesToExpire: 60,
     externalReference,
-    notificationEnabled: true,
-    limit: 1
+    callback: {
+      successUrl: "https://taboas-city-comics.pages.dev/assinaturas.html?checkout=success",
+      cancelUrl: "https://taboas-city-comics.pages.dev/assinaturas.html?checkout=canceled",
+      expiredUrl: "https://taboas-city-comics.pages.dev/assinaturas.html?checkout=expired"
+    },
+    items: [{
+      name: "Selo Cavalcanti - " + plan.name,
+      description: "Assinatura mensal " + plan.name + " da Selo Cavalcanti",
+      quantity: 1,
+      value: Number(plan.priceCents) / 100
+    }],
+    customerData: {
+      name: displayName,
+      cpfCnpj: cpf,
+      email: user.email,
+      phone
+    }
   };
-  if (method === "PIX") payload.dueDateLimitDays = 5;
+  if (method === "CREDIT_CARD") {
+    payload.subscription = { cycle: "MONTHLY", nextDueDate: nextDueDate() };
+  }
 
   try {
-    const created = await asaasRequest(config, "/paymentLinks", "POST", payload);
-    if (!created.id || typeof created.url !== "string" || !created.url.startsWith("https://")) {
-      return json({ error: "O Asaas não retornou um link de pagamento válido. Nenhum endereço foi enviado ao leitor." }, 502);
+    const created = await asaasRequest(config, "/checkouts", "POST", payload);
+    const checkoutId = String(created.id || "");
+    const checkoutUrl = created.link || created.url;
+    if (!checkoutId || typeof checkoutUrl !== "string" || !checkoutUrl.startsWith("https://")) {
+      throw new Error("O Asaas não retornou um checkout válido. Nenhum pagamento foi iniciado.");
     }
 
     const mapping = {
       userId: user.id,
+      email: user.email.toLowerCase(),
       planId: plan.id,
       planName: plan.name,
       priceCents: Number(plan.priceCents),
       method,
-      billingType,
-      paymentLinkId: String(created.id),
+      checkoutId,
+      externalReference,
       environment: config.name,
       createdAt: new Date().toISOString()
     };
-    await env.COMICS_IMAGES.put(
-      "billing:checkout:" + created.id,
-      JSON.stringify(mapping),
-      { expirationTtl: 60 * 60 * 24 * 90 }
-    );
+    await env.COMICS_IMAGES.put("billing:checkout:" + checkoutId, JSON.stringify(mapping), { expirationTtl: 60 * 60 * 24 * 400 });
+    await env.COMICS_IMAGES.put("billing:order:" + externalReference, JSON.stringify(mapping), { expirationTtl: 60 * 60 * 24 * 400 });
 
     return json({
-      url: created.url,
+      url: checkoutUrl,
       method,
-      methodLabel: method === "PIX" ? "Pix mensal" : "Cartão de crédito recorrente"
+      methodLabel: method === "PIX" ? "Pix (pagamento mensal)" : "Cartão de crédito recorrente"
     });
   } catch (error) {
     await env.COMICS_IMAGES.delete(rateKey).catch(() => {});
