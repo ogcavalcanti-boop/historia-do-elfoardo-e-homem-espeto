@@ -6,6 +6,7 @@ function nextDueDate() {
 }
 
 export async function onRequestPost({ request, env }) {
+  try {
   if (!env.COMICS_IMAGES) return json({ error: "O armazenamento do projeto não está disponível." }, 503);
 
   const prefix = billingKeyPrefix(env, request);
@@ -113,5 +114,9 @@ export async function onRequestPost({ request, env }) {
     await env.COMICS_IMAGES.delete(rateKey).catch(() => {});
     await env.COMICS_IMAGES.delete(prefix + "order:" + externalReference).catch(() => {});
     return json({ error: error.message || "Não foi possível iniciar o pagamento." }, 502);
+  }
+  } catch (error) {
+    console.error("billing checkout unexpected error", error);
+    return json({ error: "Falha interna ao preparar a contratação: " + (error?.message || "erro desconhecido") }, 500);
   }
 }
