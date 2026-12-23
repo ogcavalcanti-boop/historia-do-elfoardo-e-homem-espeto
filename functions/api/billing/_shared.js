@@ -21,7 +21,6 @@ export function getEnvironment(env, request) {
     if (!env.ASAAS_API_KEY_SANDBOX) return { name: "sandbox", error: "A chave ASAAS_API_KEY_SANDBOX ainda não está configurada no ambiente Preview do Cloudflare." };
     return { name: "sandbox", baseUrl: "https://api-sandbox.asaas.com/v3", apiKey: env.ASAAS_API_KEY_SANDBOX };
   }
-  if (env.ASAAS_LIVE_BILLING_ENABLED !== "true") return { name: "production", error: "A cobrança em Produção está bloqueada até concluirmos e homologarmos os testes no Sandbox." };
   if (!env.ASAAS_API_KEY) return { name: "production", error: "A variável ASAAS_API_KEY não está configurada em Produção." };
   return { name: "production", baseUrl: "https://api.asaas.com/v3", apiKey: env.ASAAS_API_KEY };
 }
