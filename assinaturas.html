@@ -86,6 +86,45 @@ async function load(){
     status.textContent="Não foi possível carregar os planos agora. Tente novamente mais tarde.";
   }
 }
-load();
-(async()=>{try{if(!authClient)return;const {data:{session}}=await authClient.auth.getSession();const saved=sessionStorage.getItem("selo_pending_checkout");if(session?.access_token&&saved){sessionStorage.removeItem("selo_pending_checkout");const choice=JSON.parse(saved);pendingCheckout=null;await continueCheckout(choice.planId,choice.method)}}catch(error){status.textContent=error.message||"Não foi possível retomar sua contratação."}})();
+// Delegação de eventos: mantém os botões funcionais mesmo quando os planos são redesenhados.
+host.addEventListener("click",event=>{
+  const button=event.target.closest("[data-checkout]");
+  if(!button||!host.contains(button))return;
+  event.preventDefault();
+  continueCheckout(button.dataset.plan,button.dataset.method);
+});
+
+let resumeInProgress=false;
+async function resumePendingCheckout(){
+  if(!authClient||resumeInProgress)return;
+  const saved=sessionStorage.getItem("selo_pending_checkout");
+  if(!saved)return;
+  let choice;
+  try{choice=JSON.parse(saved)}catch{sessionStorage.removeItem("selo_pending_checkout");return}
+  if(!choice?.planId||!["PIX","CREDIT_CARD"].includes(choice.method)){sessionStorage.removeItem("selo_pending_checkout");return}
+  try{
+    const {data,error}=await authClient.auth.getSession();
+    if(error)throw error;
+    if(!data?.session?.access_token)return;
+    resumeInProgress=true;
+    sessionStorage.removeItem("selo_pending_checkout");
+    pendingCheckout=null;
+    await continueCheckout(choice.planId,choice.method);
+  }catch(error){
+    status.textContent="Seu login foi concluído, mas não conseguimos retomar a assinatura: "+(error.message||"erro de autenticação")+". Escolha novamente a forma de pagamento."; 
+    sessionStorage.removeItem("selo_pending_checkout");
+  }finally{resumeInProgress=false}
+}
+
+if(authClient){
+  authClient.auth.onAuthStateChange((event,session)=>{
+    if(event==="SIGNED_IN"&&session?.access_token){
+      // Evita chamar getSession dentro do callback de estado do Supabase.
+      setTimeout(()=>resumePendingCheckout(),0);
+    }
+  });
+}
+
+load().then(()=>resumePendingCheckout());
+window.addEventListener("pageshow",()=>resumePendingCheckout());
 </script></body></html>
