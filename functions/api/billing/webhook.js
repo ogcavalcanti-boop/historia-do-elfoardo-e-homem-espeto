@@ -20,15 +20,19 @@ async function resolveMapping(env, payment) {
 }
 
 export async function onRequestPost({ request, env }) {
-  const token = env.ASAAS_WEBHOOK_TOKEN;
-  const suppliedToken = request.headers.get("asaas-access-token") || "";
-  if (!token || !safeEqual(suppliedToken, token)) {
-    return json({ error: "Notificação não autenticada." }, 401);
-  }
   if (!env.COMICS_IMAGES) return json({ error: "Armazenamento indisponível." }, 503);
 
   const config = getEnvironment(env, request);
   if (config.error) return json({ error: config.error }, 503);
+
+  const token = env.ASAAS_WEBHOOK_TOKEN;
+  const suppliedToken = request.headers.get("asaas-access-token") || "";
+  if (config.name === "production" && !token) {
+    return json({ error: "O token de autenticação do Webhook ainda não está configurado." }, 503);
+  }
+  if (token && !safeEqual(suppliedToken, token)) {
+    return json({ error: "Notificação não autenticada." }, 401);
+  }
 
   let payload;
   try {
