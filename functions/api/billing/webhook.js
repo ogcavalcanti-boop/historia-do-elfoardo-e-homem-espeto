@@ -116,7 +116,7 @@ export async function onRequestPost({ request, env }) {
       const mapping = await getMapping(env, incoming, prefix);
       if (mapping && ["PAYMENT_CONFIRMED", "PAYMENT_RECEIVED"].includes(event)) {
         const statusResponse = await fetch(config.baseUrl + "/payments/" + encodeURIComponent(incoming.id), {
-          headers: { access_token: config.apiKey, Accept: "application/json" }
+          headers: { access_token: config.apiKey, Accept: "application/json", "User-Agent": "Selo-Cavalcanti/1.0" }
         });
         const payment = await statusResponse.json().catch(() => ({}));
         if (!statusResponse.ok) throw new Error("Não foi possível confirmar a cobrança diretamente no Asaas.");
@@ -129,7 +129,7 @@ export async function onRequestPost({ request, env }) {
           paymentId: payment.id,
           dueDate: payment.dueDate
         }, prefix);
-      } else if (mapping && ["PAYMENT_REFUNDED", "PAYMENT_PARTIALLY_REFUNDED", "PAYMENT_CHARGEBACK_REQUESTED", "PAYMENT_RECEIVED_IN_CASH_UNDONE"].includes(event)) {
+      } else if (mapping && ["PAYMENT_REFUNDED", "PAYMENT_CHARGEBACK_REQUESTED", "PAYMENT_RECEIVED_IN_CASH_UNDONE"].includes(event)) {
         const key = prefix + "entitlement:" + mapping.userId;
         const current = await env.COMICS_IMAGES.get(key, "json");
         if (current && (current.lastPaymentId === incoming.id || current.asaasSubscriptionId === incoming.subscription)) {
