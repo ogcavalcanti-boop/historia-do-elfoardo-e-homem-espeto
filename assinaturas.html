@@ -92,9 +92,14 @@ async function startPayment(session){
       headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},
       body:JSON.stringify(pendingCheckout)
     });
-    const data=await response.json().catch(()=>({}));
-    if(!response.ok)throw new Error(data.error||"Não foi possível iniciar a contratação.");
-    if(!data.url||!data.url.startsWith("https://"))throw new Error("A Asaas não retornou um link de pagamento válido.");
+    const rawResponse=await response.text();
+    let data={};
+    try{data=rawResponse?JSON.parse(rawResponse):{}}catch{}
+    if(!response.ok){
+      const detail=data.error||data.message||rawResponse.slice(0,500);
+      throw new Error(detail?("Falha ao iniciar contratação (HTTP "+response.status+"): "+detail):("Falha ao iniciar contratação (HTTP "+response.status+")."));
+    }
+    if(!data.url||!data.url.startsWith("https://"))throw new Error("A API respondeu, mas não retornou um link de pagamento válido. Resposta: "+rawResponse.slice(0,300));
     clearCheckoutReturnParams();
     window.location.assign(data.url);
   }catch(error){
