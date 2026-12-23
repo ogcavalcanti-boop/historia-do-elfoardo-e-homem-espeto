@@ -586,7 +586,7 @@ window.addEventListener('pageshow',resetPuller);
 window.addEventListener('pagehide',()=>{if(openTimer)clearTimeout(openTimer)});
 
 document.getElementById('year').textContent=new Date().getFullYear();
-let seloCovers=[],activeCover=0,coverTimer=null,publicationIndex=0,publicationTimer=null;
+let seloCovers=[],cityBackgroundUrl='',activeCover=0,coverTimer=null,publicationIndex=0,publicationTimer=null;
 let frontCard=document.getElementById('coverFront'),backCard=document.getElementById('coverBack');
 const publications=[
  {title:'Elfoardo & Homem Espeto',eyebrow:'Universo · Taboas City',description:'Em uma cidade cheia de contrastes, heróis, figuras improváveis e forças que agem nos bastidores se cruzam em uma história de aventura, mistério e conflitos. Conheça a primeira publicação da Selo Cavalcanti.',tags:['Quadrinhos','Super-heróis','Suspense'],href:'/universos/taboas-city/',button:'Entrar na história',coverLabel:'Publicação em destaque · Capas'},
@@ -620,8 +620,9 @@ function renderPublication(){
  const tags=copy.querySelector('.tags');item.tags.forEach(tag=>{const span=document.createElement('span');span.textContent=tag;tags.appendChild(span)});
  const link=copy.querySelector('.button');link.href=item.href;link.textContent=item.button;
  document.getElementById('publicationCoverLabel').textContent=item.coverLabel;
- const scene=document.getElementById('universeScene');scene.style.backgroundImage=publicationIndex===1?'linear-gradient(145deg,#49383cbb,#21171be8),url("/api/romance-public-image/background")':'';
- scene.style.backgroundColor=publicationIndex===1?'#49383c':'';
+ const scene=document.getElementById('universeScene');scene.style.backgroundImage=publicationIndex===1?'linear-gradient(145deg,#49383cbb,#21171be8),url("/api/romance-public-image/background")':(cityBackgroundUrl?'linear-gradient(145deg,#241b20a8,#241b2080),url("'+cityBackgroundUrl+'")':'');
+ scene.style.backgroundColor=publicationIndex===1?'#49383c':'#6b303c';
+ scene.style.backgroundSize='cover';scene.style.backgroundPosition='center';scene.style.backgroundRepeat='no-repeat';
  activeCover=0;renderCoverStack();
 }
 function stepPublication(direction=1){publicationIndex=(publicationIndex+direction+publications.length)%publications.length;renderPublication();startPublicationRotation()}
@@ -670,9 +671,11 @@ const pullerImage=all.find(x=>x.imageType==='selo-puller');
 const city=all.find(x=>x.imageType==='selo-city-background');
 const heroArt=all.find(x=>x.imageType==='brand-hero');if(heroArt){document.getElementById('heroArt').style.backgroundImage='url("'+heroArt.url+'")';document.getElementById('heroArt').style.opacity='.3'}
 if(pullerImage){document.getElementById('pullerSurface').innerHTML='<img src="'+pullerImage.url+'" alt="Arte do universo Taboas City">'}
-if(city){document.getElementById('universeScene').style.backgroundImage='url("'+city.url+'")'}
-seloCovers=all.filter(x=>x.imageType==='selo-cover').sort((a,b)=>String(a.createdAt||'').localeCompare(String(b.createdAt||'')));
-renderCoverStack();renderPublication();startPublicationRotation();
+cityBackgroundUrl=city?.url||'';
+seloCovers=all.filter(x=>x.imageType==='selo-cover');
+if(!seloCovers.length)seloCovers=all.filter(x=>x.imageType==='hero-cover');
+seloCovers.sort((a,b)=>String(a.createdAt||'').localeCompare(String(b.createdAt||'')));
+renderCoverStack();renderPublication();renderWorksLibrary();startPublicationRotation();
 }).catch(()=>{renderCoverStack();renderPublication();renderWorksLibrary();startPublicationRotation()});
 </script>
 </body></html>
