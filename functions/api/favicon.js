@@ -1,10 +1,27 @@
-export async function onRequestGet({env}){
-  if(!env.COMICS_IMAGES)return new Response("Not found",{status:404});
-  const listed=await env.COMICS_IMAGES.list({prefix:"img:",limit:1000});
-  const logo=(listed.keys||[]).filter(x=>x.metadata?.imageType==="brand-logo").sort((a,b)=>String(b.metadata?.createdAt||"").localeCompare(String(a.metadata?.createdAt||"")))[0];
-  if(!logo)return new Response("Not found",{status:404});
-  const stored=await env.COMICS_IMAGES.getWithMetadata(logo.name,"arrayBuffer");
-  const type=stored?.metadata?.contentType||"application/octet-stream";
-  if(!stored?.value||!["image/webp","image/png","image/jpeg"].includes(type))return new Response("Not found",{status:404});
-  return new Response(stored.value,{headers:{"Content-Type":type,"X-Content-Type-Options":"nosniff","Cache-Control":"public, max-age=86400, stale-while-revalidate=604800"}});
+const BRAND_LOGO_KEY = "img:0a3065d3-7caa-42c5-b5ed-f60cda270dd6";
+
+export async function onRequestGet({ env }) {
+  if (!env.COMICS_IMAGES) return new Response("Favicon unavailable", { status: 404 });
+
+  // Read the known brand-logo object directly. Avoid relying on KV list metadata,
+  // which can be eventually consistent immediately after an upload.
+  const stored = await env.COMICS_IMAGES.getWithMetadata(BRAND_LOGO_KEY, "arrayBuffer");
+  const bytes = stored?.value;
+  const type = stored?.metadata?.contentType;
+
+  if (!bytes || !["image/webp", "image/png", "image/jpeg"].includes(type)) {
+    return new Response("Favicon unavailable", {
+      status: 404,
+      headers: { "Cache-Control": "no-store" }
+    });
+  }
+
+  return new Response(bytes, {
+    headers: {
+      "Content-Type": type,
+      "Content-Disposition": "inline",
+      "X-Content-Type-Options": "nosniff",
+      "Cache-Control": "no-store, max-age=0"
+    }
+  });
 }
