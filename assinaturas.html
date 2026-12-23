@@ -60,29 +60,15 @@ document.getElementById("checkoutClose").addEventListener("click",closeCheckout)
 document.getElementById("checkoutCancel").addEventListener("click",closeCheckout);
 checkoutModal.addEventListener("click",event=>{if(event.target===checkoutModal)closeCheckout()});
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!checkoutModal.hidden)closeCheckout()});
-async function continueCheckout(planId,method){
-  status.textContent="Verificando sua conta para abrir o pagamento...";
-  const buttons=[...host.querySelectorAll("[data-checkout]")];
-  buttons.forEach(b=>b.disabled=true);
-  try{
-    if(!authClient)throw new Error("A área de leitores não está disponível. Atualize a página e tente novamente.");
-    const {data,error}=await authClient.auth.getSession();
-    if(error)throw error;
-    if(!data?.session?.access_token){
-      status.textContent="Sua sessão de leitor expirou. Entre na sua conta da Selo Cavalcanti e depois escolha o plano novamente.";
-      buttons.forEach(b=>b.disabled=false);
-      return;
-    }
-    currentSession=data.session;
-    pendingCheckout={planId,method};
-    document.getElementById("checkoutAccount").textContent=currentSession.user?.email||"Conta de leitor";
-    checkoutStatus.textContent=method==="PIX"?"Pagamento mensal via Pix.":"Cobrança recorrente mensal no cartão.";
-    checkoutModal.hidden=false;
-    document.getElementById("checkoutCpf").focus();
-  }catch(error){
-    status.textContent=error.message||"Não foi possível verificar sua conta de leitor.";
-  }finally{buttons.forEach(b=>b.disabled=false)}
+function continueCheckout(planId,method){
+  pendingCheckout={planId,method};
+  currentSession=null;
+  document.getElementById("checkoutAccount").textContent="Conta de leitor: será identificada automaticamente.";
+  checkoutStatus.textContent=method==="PIX"?"Pagamento mensal via Pix.":"Cobrança recorrente mensal no cartão.";
+  checkoutModal.hidden=false;
+  document.getElementById("checkoutCpf").focus();
 }
+
 document.getElementById("checkoutCpf").addEventListener("input",event=>{
   const digits=event.target.value.replace(/\D/g,"").slice(0,11);
   event.target.value=digits.replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d{1,2})$/,"$1-$2");
@@ -93,11 +79,17 @@ document.getElementById("checkoutPhone").addEventListener("input",event=>{
 });
 checkoutForm.addEventListener("submit",async event=>{
   event.preventDefault();
-  if(!pendingCheckout||!currentSession?.access_token)return;
+  if(!pendingCheckout)return;
   const submit=document.getElementById("checkoutSubmit");
   submit.disabled=true;
-  checkoutStatus.textContent="Preparando seu pagamento seguro...";
+  checkoutStatus.textContent="Verificando sua conta e preparando o pagamento...";
   try{
+    if(!authClient)throw new Error("Não foi possível conectar à sua conta. Atualize a página e tente novamente.");
+    const {data:sessionData,error:sessionError}=await authClient.auth.getSession();
+    if(sessionError)throw sessionError;
+    currentSession=sessionData?.session||null;
+    if(!currentSession?.access_token)throw new Error("Sua sessão expirou. Entre na sua conta da Selo Cavalcanti e escolha o plano novamente.");
+    document.getElementById("checkoutAccount").textContent=currentSession.user?.email||"Conta de leitor";
     const cpf=document.getElementById("checkoutCpf").value.replace(/\D/g,"");
     const phone=document.getElementById("checkoutPhone").value.replace(/\D/g,"");
     const response=await fetch("/api/billing/checkout",{
@@ -122,21 +114,17 @@ async function load(){
     if(!plans.length){host.innerHTML="";status.textContent="Estamos preparando os planos de assinatura. Em breve você poderá escolher como apoiar a Selo Cavalcanti.";return}
     host.innerHTML=plans.map(p=>'<article class="plan '+(p.highlight?"highlight":"")+'>'+(p.highlight?'<span class="ribbon">Destaque</span>':"")+'<h2>'+safe(p.name)+'</h2><p class="desc">'+safe(p.description)+'</p><div class="price">'+money(p.priceCents)+'</div><div class="period">por '+(p.interval==="YEARLY"?"ano":"mês")+'</div><ul class="features">'+p.features.map(x=>'<li>'+safe(x)+'</li>').join("")+'</ul><div class="checkout-actions"><button type="button" class="choose" data-checkout data-plan="'+safe(p.id)+'" data-method="PIX">Assinar com Pix</button><button type="button" class="choose secondary" data-checkout data-plan="'+safe(p.id)+'" data-method="CREDIT_CARD">Assinar com cartão</button></div></article>').join("");
     status.textContent="Escolha um plano e uma forma de pagamento. O Asaas abrirá a página segura para você concluir a contratação.";
-    // Os botões também possuem acionamento direto para evitar falhas de delegação.
+    // Cada botão recebe seu próprio evento após ser renderizado.
+    host.querySelectorAll("[data-checkout]").forEach(button=>{
+      button.addEventListener("click",()=>continueCheckout(button.dataset.plan,button.dataset.method));
+    });
   }catch{
     host.innerHTML="";
     status.textContent="Não foi possível carregar os planos agora. Tente novamente mais tarde.";
   }
 }
 
-host.addEventListener("click",event=>{
-  const button=event.target.closest("[data-checkout]");
-  if(!button||!host.contains(button))return;
-  event.preventDefault();
-  continueCheckout(button.dataset.plan,button.dataset.method);
-});
-
-// Os dados da sessão são consultados silenciosamente: não há uma segunda tela de login.
+// Os dados da sessão são consultados silenciosamente no envio; nunca há uma segunda tela de login.
 load();
 window.addEventListener("pageshow",()=>{
   if(new URLSearchParams(location.search).get("checkout")==="success"){
