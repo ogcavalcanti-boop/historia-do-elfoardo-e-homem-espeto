@@ -30,7 +30,7 @@ export function getEnvironment(env, request) {
 
 export async function authenticateReader(request) {
   const header = request.headers.get("Authorization") || "";
-  const match = header.match(/^Bearer\s+(.+)$/i);
+  const match = header.match(/^Bearer\\s+(.+)$/i);
   if (!match) return null;
   const response = await fetch(SUPABASE_URL + "/auth/v1/user", {
     headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: "Bearer " + match[1] }
@@ -49,13 +49,20 @@ export async function authenticateReader(request) {
 export async function asaasRequest(config, path, method = "GET", body) {
   const response = await fetch(config.baseUrl + path, {
     method,
-    headers: { access_token: config.apiKey, "Content-Type": "application/json", Accept: "application/json" },
+    headers: {
+      access_token: config.apiKey,
+      "User-Agent": "Selo-Cavalcanti/1.0",
+      "Content-Type": "application/json",
+      Accept: "application/json"
+    },
     body: body === undefined ? undefined : JSON.stringify(body)
   });
-  const data = await response.json().catch(() => ({}));
+  const responseText = await response.text();
+  let data = {};
+  try { data = responseText ? JSON.parse(responseText) : {}; } catch {}
   if (!response.ok) {
     const detail = Array.isArray(data.errors) ? data.errors.map(item => item.description || item.code).filter(Boolean).join("; ") : "";
-    throw new Error(detail || data.message || "O Asaas recusou a solicitação (HTTP " + response.status + ").");
+    throw new Error(detail || data.message || (responseText && responseText.length < 500 ? responseText : "") || "O Asaas recusou a solicitação (HTTP " + response.status + ").");
   }
   return data;
 }
@@ -75,7 +82,7 @@ export async function getActivePlan(env, planId) {
 }
 
 export function isIsoDate(value) {
-  return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value);
+  return typeof value === "string" && /^\\d{4}-\\d{2}-\\d{2}$/.test(value);
 }
 
 export function plusOneMonthAndGrace(dateString) {
