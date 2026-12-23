@@ -36,15 +36,14 @@ footer{padding:25px 0;border-top:1px solid #ffffff55;color:#f0dfe1;font-size:10p
 </head>
 <body>
 <div id="siteBackground" aria-hidden="true"></div>
-<header class="top"><a class="brand" href="/">SELO CAVALCANTI · UNIVERSOS</a><nav><a href="#ler-livro">Ler o livro</a><a href="#personagens">Protagonistas</a><a href="/">Voltar à editora ↗</a></nav></header>
+<header class="top"><a class="brand" href="/">SELO CAVALCANTI · UNIVERSOS</a><nav><a href="#personagens">Protagonistas</a><a href="/">Voltar à editora ↗</a></nav></header>
 <main id="universe">
 <section class="hero wrap">
 <div class="hero-copy"><div class="kicker">Romance original · Selo Cavalcanti</div><h1 id="heroTitle">Antes Que Você Fosse Embora</h1><p id="heroPremise">Uma história sobre encontros, despedidas, segredos e o medo de perder alguém.</p></div>
 <div class="hero-art" id="heroArt"></div>
 </section>
 
-<section class="book-section" id="ler-livro"><div class="book-wrap"><div class="kicker">O romance · leitura</div><h2>Uma página de cada vez</h2><p class="book-intro">Acompanhe a história de Gabriel e Helena. Volte quando quiser; algumas histórias merecem ser lidas sem pressa.</p><article class="reader"><div class="reader-meta"><span id="readerPageNumber">Página 1</span><span id="readerProgress">1 / 10</span></div><h3 id="readerPageTitle">A mesa perto da janela</h3><div id="readerText" class="reader-text">Carregando o livro…</div><div class="reader-controls"><button id="readerPrev" type="button" disabled>← Anterior</button><button id="readerNext" type="button">Próxima página →</button></div></article></div></section>
-\n<section class="section" id="personagens"><div class="wrap"><div class="section-head"><div class="kicker">Os protagonistas</div><h2>Gabriel & Helena</h2></div><div class="story-grid">
+<section class="section" id="personagens"><div class="wrap"><div class="section-head"><div class="kicker">Os protagonistas</div><h2>Gabriel & Helena</h2></div><div class="story-grid">
 <article class="character"><div class="portrait" id="gabrielPortrait"></div><div class="character-copy"><div class="kicker" style="color:#a96e7b">26 anos · Arquiteto</div><h3>Gabriel Martins</h3><p id="gabrielBio"></p></div></article>
 <article class="character"><div class="portrait" id="helenaPortrait"></div><div class="character-copy"><div class="kicker" style="color:#a96e7b">24 anos · Professora</div><h3>Helena Duarte</h3><p id="helenaBio"></p></div></article>
 </div></div></section>
@@ -57,12 +56,6 @@ helena:"Helena Duarte tem 24 anos e é professora de literatura. Espontânea, se
 };
 document.getElementById("gabrielBio").textContent=bios.gabriel;
 document.getElementById("helenaBio").textContent=bios.helena;
-let readerPages=[],readerIndex=0;
-function renderReader(){if(!readerPages.length){document.getElementById("readerText").textContent="As páginas deste livro estão sendo preparadas.";return}const page=readerPages[readerIndex];document.getElementById("readerPageNumber").textContent="Página "+(readerIndex+1);document.getElementById("readerProgress").textContent=(readerIndex+1)+" / "+readerPages.length;document.getElementById("readerPageTitle").textContent=page.title;document.getElementById("readerText").textContent=page.text;document.getElementById("readerPrev").disabled=readerIndex===0;document.getElementById("readerNext").disabled=readerIndex===readerPages.length-1}
-async function loadBook(){try{const response=await fetch("/api/romance-book",{cache:"no-store"});if(!response.ok)throw new Error("Livro indisponível");const data=await response.json();readerPages=data.pages||[];renderReader()}catch(error){document.getElementById("readerText").textContent="Não foi possível carregar o livro neste momento."}}
-document.getElementById("readerPrev").addEventListener("click",()=>{readerIndex=Math.max(0,readerIndex-1);renderReader()});
-document.getElementById("readerNext").addEventListener("click",()=>{readerIndex=Math.min(readerPages.length-1,readerIndex+1);renderReader()});
-loadBook();
 async function getRomanceImage(role){
  const response=await fetch("/api/romance-public-image/"+role,{cache:"no-store"});
  if(!response.ok)throw new Error("Imagem indisponível: "+role);
