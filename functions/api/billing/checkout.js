@@ -40,9 +40,8 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "Sua conta já possui uma assinatura ativa. Não criamos uma segunda cobrança." }, 409);
   }
 
-  const rateKey = prefix + "checkout-rate:" + user.id;
-  if (await env.COMICS_IMAGES.get(rateKey)) return json({ error: "Você acabou de iniciar uma contratação. Aguarde um minuto antes de tentar novamente." }, 429);
-  await env.COMICS_IMAGES.put(rateKey, "1", { expirationTtl: 60 });
+  // Trava temporária de 60 segundos desativada durante a homologação.
+  // Reativar após implementar reaproveitamento de checkout pendente/idempotência.
 
   const orderId = crypto.randomUUID();
   const externalReference = "SC-" + user.id + "-" + plan.id + "-" + orderId;
@@ -101,7 +100,6 @@ export async function onRequestPost({ request, env }) {
       methodLabel: method === "PIX" ? "Pix (pagamento mensal)" : "Cartão de crédito recorrente"
     });
   } catch (error) {
-    await env.COMICS_IMAGES.delete(rateKey).catch(() => {});
     await env.COMICS_IMAGES.delete(prefix + "order:" + externalReference).catch(() => {});
     return json({ error: error.message || "Não foi possível iniciar o pagamento." }, 502);
   }
