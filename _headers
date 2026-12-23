@@ -13,3 +13,5 @@
 
 /auth-config.js
   Cache-Control: no-cache
+/assinaturas.html
+  Cache-Control: no-store, no-cache, max-age=0, must-revalidate
