@@ -14,7 +14,7 @@
 .auth-card input{width:100%;height:44px;padding:10px;border:2px solid #171714;background:#fffdf7;font:14px "DM Sans"}
 .auth-card .auth-buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
 .auth-card .auth-buttons button{border:2px solid #171714;padding:12px 8px;font:900 12px "Barlow Condensed";text-transform:uppercase;cursor:pointer}
-.auth-card .auth-login{background:#d84a35;color:white}.auth-google{width:100%;margin:12px 0 2px;border:2px solid #171714;padding:12px 8px;background:#fff;color:#171714;font:900 12px "Barlow Condensed";text-transform:uppercase;cursor:pointer}.auth-google:disabled{opacity:.55;cursor:wait}
+.auth-card .auth-login{background:#d84a35;color:white}.auth-card .auth-continue{background:#171714;color:#fff}.auth-continue[hidden]{display:none}.auth-google{width:100%;margin:12px 0 2px;border:2px solid #171714;padding:12px 8px;background:#fff;color:#171714;font:900 12px "Barlow Condensed";text-transform:uppercase;cursor:pointer}.auth-google:disabled{opacity:.55;cursor:wait}
 .auth-card .auth-signup{background:#f2cf4a;color:#171714}
 .auth-close{position:absolute;right:10px;top:7px;background:transparent;border:0;font-size:28px;cursor:pointer}
 .auth-status{min-height:28px;font-size:12px;color:#a33b2d}
@@ -33,6 +33,7 @@
         <label for="readerLoginPassword">Senha</label>
         <input id="readerLoginPassword" type="password" autocomplete="current-password" required>
         <button type="button" id="readerGoogleLogin" class="auth-google">Entrar com Google</button>
+        <button type="button" id="readerContinueCurrent" class="auth-continue" hidden>Continuar com minha conta atual</button>
         <p class="auth-status" id="readerLoginStatus" role="status" aria-live="polite"></p>
         <div class="auth-buttons">
           <button type="button" id="readerCreateAccount" class="auth-signup">Criar conta</button>
@@ -67,6 +68,7 @@ const checkoutModal=document.getElementById("checkoutModal");
 const readerLoginPanel=document.getElementById("readerLoginPanel");
 const billingDetailsPanel=document.getElementById("billingDetailsPanel");
 const readerLoginStatus=document.getElementById("readerLoginStatus");
+const readerContinueCurrent=document.getElementById("readerContinueCurrent");
 const checkoutStatus=document.getElementById("checkoutStatus");
 const checkoutForm=document.getElementById("checkoutForm");
 const checkoutQuery=new URLSearchParams(window.location.search);
@@ -131,12 +133,19 @@ async function continueCheckout(planId,method){
   checkoutModal.hidden=false;
   readerLoginPanel.hidden=false;
   billingDetailsPanel.hidden=true;
+  currentSession=null;
+  readerContinueCurrent.hidden=true;
   setLoginMessage("Verificando sua conta...");
   if(!authClient){setLoginMessage("Não foi possível conectar ao serviço de contas. Atualize a página e tente novamente.");return}
   try{
     const {data,error}=await authClient.auth.getSession();
     if(error)throw error;
-    if(data.session?.access_token){showBillingDetails(data.session);return}
+    if(data.session?.access_token){
+      currentSession=data.session;
+      readerContinueCurrent.hidden=false;
+      setLoginMessage("Você já está conectado como "+(data.session.user?.email||"sua conta")+". Pode continuar com essa conta ou entrar com Google.");
+      return;
+    }
     setLoginMessage("Entre com Google ou e-mail. Depois da confirmação, você seguirá diretamente para os dados de pagamento.");
     document.getElementById("readerLoginEmail").focus();
   }catch(error){setLoginMessage(error.message||"Não foi possível verificar sua sessão. Tente novamente.")}
@@ -165,6 +174,14 @@ document.getElementById("readerLoginForm").addEventListener("submit",async event
   }catch(error){
     setLoginMessage(error.message==="Invalid login credentials"?"E-mail ou senha incorretos. Confira os dados.":(error.message||"Não foi possível entrar."));
   }finally{button.disabled=false}
+});
+readerContinueCurrent.addEventListener("click",()=>{
+  if(!pendingCheckout||!currentSession?.access_token){
+    setLoginMessage("A sessão não está mais ativa. Entre novamente para continuar.");
+    readerContinueCurrent.hidden=true;
+    return;
+  }
+  showBillingDetails(currentSession);
 });
 document.getElementById("readerGoogleLogin").addEventListener("click",async()=>{
   if(!authClient){setLoginMessage("Serviço de contas indisponível. Atualize a página e tente novamente.");return}
