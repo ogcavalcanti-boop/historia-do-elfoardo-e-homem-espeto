@@ -41,9 +41,14 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "Sua conta já possui uma assinatura ativa. Não criamos uma segunda cobrança." }, 409);
   }
 
-  const rateKey = prefix + "checkout-rate:" + user.id;
-  if (await env.COMICS_IMAGES.get(rateKey)) return json({ error: "Você acabou de iniciar uma contratação. Aguarde um minuto antes de tentar novamente." }, 429);
-  await env.COMICS_IMAGES.put(rateKey, "1", { expirationTtl: 60 });
+  // Bloqueio curto apenas para impedir cliques simultâneos. Ele é removido
+  // assim que a sessão de checkout é criada, permitindo tentar novamente
+  // imediatamente se o leitor fechar ou cancelar a página da Asaas.
+  const rateKey = prefix + "checkout-lock:" + user.id;
+  if (await env.COMICS_IMAGES.get(rateKey)) {
+    return json({ error: "Já estamos preparando seu checkout. Aguarde alguns segundos e tente novamente." }, 409);
+  }
+  await env.COMICS_IMAGES.put(rateKey, "1", { expirationTtl: 15 });
 
   const orderId = crypto.randomUUID();
   const externalReference = "SC-" + user.id + "-" + plan.id + "-" + orderId;
@@ -97,6 +102,7 @@ export async function onRequestPost({ request, env }) {
     mapping.checkoutId = checkoutId;
     await env.COMICS_IMAGES.put(prefix + "checkout:" + checkoutId, JSON.stringify(mapping), { expirationTtl: 60 * 60 * 24 * 400 });
     await env.COMICS_IMAGES.put(prefix + "order:" + externalReference, JSON.stringify(mapping), { expirationTtl: 60 * 60 * 24 * 400 });
+    await env.COMICS_IMAGES.delete(rateKey).catch(() => {});
 
     return json({
       url: checkoutUrl,
