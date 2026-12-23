@@ -1,25 +1,5 @@
 import { asaasRequest, authenticateReader, billingKeyPrefix, emailEntitlementKey, getActivePlan, getEnvironment, json } from "./_shared.js";
 
-function validCpf(value) {
-  const cpf = String(value || "").replace(/\D/g, "");
-  if (cpf.length !== 11 || /^(\d)\1{10}$/.test(cpf)) return false;
-  let sum = 0;
-  for (let i = 0; i < 9; i++) sum += Number(cpf[i]) * (10 - i);
-  let digit = (sum * 10) % 11;
-  if (digit === 10) digit = 0;
-  if (digit !== Number(cpf[9])) return false;
-  sum = 0;
-  for (let i = 0; i < 10; i++) sum += Number(cpf[i]) * (11 - i);
-  digit = (sum * 10) % 11;
-  if (digit === 10) digit = 0;
-  return digit === Number(cpf[10]);
-}
-
-function validPhone(value) {
-  const phone = String(value || "").replace(/\D/g, "");
-  return phone.length === 10 || phone.length === 11;
-}
-
 function nextDueDate() {
   const date = new Date(Date.now() + 24 * 60 * 60 * 1000);
   return date.toISOString().slice(0, 19).replace("T", " ");
@@ -44,12 +24,8 @@ export async function onRequestPost({ request, env }) {
 
   const planId = String(body.planId || "");
   const method = String(body.method || "");
-  const cpf = String(body.cpf || "").replace(/\D/g, "");
-  const phone = String(body.phone || "").replace(/\D/g, "");
 
   if (!["PIX", "CREDIT_CARD"].includes(method)) return json({ error: "Escolha Pix ou cartão de crédito." }, 400);
-  if (!validCpf(cpf)) return json({ error: "Confira o CPF informado." }, 400);
-  if (!validPhone(phone)) return json({ error: "Informe um telefone com DDD válido." }, 400);
 
   const plan = await getActivePlan(env, planId);
   if (!plan) return json({ error: "Esse plano não está disponível no momento." }, 404);
@@ -71,7 +47,6 @@ export async function onRequestPost({ request, env }) {
 
   const orderId = crypto.randomUUID();
   const externalReference = "SC-" + user.id + "-" + plan.id + "-" + orderId;
-  const displayName = String(user.name || user.email.split("@")[0] || "Leitor").slice(0, 100);
   const payload = {
     billingTypes: [method === "PIX" ? "PIX" : "CREDIT_CARD"],
     chargeTypes: [method === "PIX" ? "DETACHED" : "RECURRENT"],
@@ -88,12 +63,6 @@ export async function onRequestPost({ request, env }) {
       quantity: 1,
       value: Number(plan.priceCents) / 100
     }],
-    customerData: {
-      name: displayName,
-      cpfCnpj: cpf,
-      email: user.email,
-      phone
-    }
   };
   if (method === "CREDIT_CARD") {
     payload.subscription = { cycle: "MONTHLY", nextDueDate: nextDueDate() };
