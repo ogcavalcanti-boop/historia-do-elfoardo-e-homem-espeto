@@ -1,8 +1,8 @@
 import { asaasRequest, authenticateReader, getActivePlan, getEnvironment, json } from "./_shared.js";
 
 function validCpf(value) {
-  const cpf = String(value || "").replace(/\\D/g, "");
-  if (cpf.length !== 11 || /^(\\d)\\1{10}$/.test(cpf)) return false;
+  const cpf = String(value || "").replace(/\D/g, "");
+  if (cpf.length !== 11 || /^(\d)\\1{10}$/.test(cpf)) return false;
   let sum = 0;
   for (let i = 0; i < 9; i++) sum += Number(cpf[i]) * (10 - i);
   let digit = (sum * 10) % 11;
@@ -16,7 +16,7 @@ function validCpf(value) {
 }
 
 function validPhone(value) {
-  const phone = String(value || "").replace(/\\D/g, "");
+  const phone = String(value || "").replace(/\D/g, "");
   return phone.length === 10 || phone.length === 11;
 }
 
@@ -43,8 +43,8 @@ export async function onRequestPost({ request, env }) {
 
   const planId = String(body.planId || "");
   const method = String(body.method || "");
-  const cpf = String(body.cpf || "").replace(/\\D/g, "");
-  const phone = String(body.phone || "").replace(/\\D/g, "");
+  const cpf = String(body.cpf || "").replace(/\D/g, "");
+  const phone = String(body.phone || "").replace(/\D/g, "");
 
   if (!["PIX", "CREDIT_CARD"].includes(method)) return json({ error: "Escolha Pix ou cartão de crédito." }, 400);
   if (!validCpf(cpf)) return json({ error: "Confira o CPF informado." }, 400);
