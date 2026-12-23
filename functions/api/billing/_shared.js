@@ -47,7 +47,7 @@ export async function authenticateReader(request) {
 export async function asaasRequest(config, path, method = "GET", body) {
   const response = await fetch(config.baseUrl + path, {
     method,
-    headers: { access_token: config.apiKey, "Content-Type": "application/json", Accept: "application/json" },
+    headers: { access_token: config.apiKey, "Content-Type": "application/json", Accept: "application/json", "User-Agent": "Selo-Cavalcanti/1.0" },
     body: body === undefined ? undefined : JSON.stringify(body)
   });
   const data = await response.json().catch(() => ({}));

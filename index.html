@@ -237,7 +237,7 @@ footer{background:linear-gradient(180deg,#1a070bf5,#100306fa)}
 .auth-terms{color:#8f8587;font-size:9px;line-height:1.6;margin:15px 0 0}
 .auth-user{padding:14px;background:#ffffff0b;border:1px solid #ffffff24}
 .auth-user p{font-size:12px;overflow-wrap:anywhere}
-.profile-heading{display:flex;align-items:center;gap:14px;margin-bottom:18px}.profile-avatar-wrap{width:66px;height:66px;flex:0 0 66px;border-radius:50%;overflow:hidden;border:2px solid #c9a574;background:#27151a;display:grid;place-items:center}.profile-avatar{width:100%;height:100%;object-fit:cover}.profile-avatar-fallback{font:700 22px "Playfair Display";color:#e3c18f}.profile-kicker{font:800 8px "Manrope"!important;letter-spacing:.16em;color:#c9a574;margin:0 0 6px}.profile-heading strong{font-size:12px;overflow-wrap:anywhere}.profile-file{height:auto;padding:10px;font-size:10px}.profile-help{font-size:9px;color:#a99b9a;margin:6px 0 12px}.auth-user .auth-primary{margin-top:14px}
+.profile-heading{display:flex;align-items:center;gap:14px;margin-bottom:18px}.profile-avatar-wrap{width:66px;height:66px;flex:0 0 66px;border-radius:50%;overflow:hidden;border:2px solid #c9a574;background:#27151a;display:grid;place-items:center}.profile-avatar{width:100%;height:100%;object-fit:cover}.profile-avatar-fallback{font:700 22px "Playfair Display";color:#e3c18f}.profile-kicker{font:800 8px "Manrope"!important;letter-spacing:.16em;color:#c9a574;margin:0 0 6px}.profile-heading strong{font-size:12px;overflow-wrap:anywhere}.profile-file{height:auto;padding:10px;font-size:10px}.profile-help{font-size:9px;color:#a99b9a;margin:6px 0 12px}.membership-card{margin:0 0 18px;padding:13px;border:1px solid #c9a57455;background:linear-gradient(135deg,#c9a57418,#ffffff08);border-radius:10px}.membership-top{display:flex;align-items:center;gap:9px}.membership-seal{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid #c9a574;border-radius:999px;color:#e8ca98;font:800 10px Manrope,sans-serif;letter-spacing:.06em}.membership-seal:before{content:"✦"}.membership-detail{margin:7px 0 0!important;color:#b7a9a2;font-size:10px!important;line-height:1.6}.membership-link{display:inline-block;margin-top:8px;color:#e8ca98;font-size:10px;text-decoration:underline}.auth-user .auth-primary{margin-top:14px}
 @media(max-width:800px){.account-btn{padding:9px 12px}.auth-dialog{padding:28px 22px}.auth-dialog h2{font-size:28px}}
 
 
@@ -319,6 +319,11 @@ footer{background:linear-gradient(180deg,#1a070bf5,#100306fa)}
         </div>
         <div><p class="profile-kicker">SEU PERFIL DE LEITOR</p><strong id="authUserEmail"></strong></div>
       </div>
+      <div class="membership-card" id="membershipCard" aria-live="polite">
+        <div class="membership-top"><span class="membership-seal" id="membershipSeal">Verificando assinatura</span></div>
+        <p class="membership-detail" id="membershipDetail">Consultando o status da sua conta...</p>
+        <a class="membership-link" href="/assinaturas">Ver planos e benefícios</a>
+      </div>
       <label class="auth-label" for="profileName">Nome de exibição</label>
       <input class="auth-input" id="profileName" maxlength="60" placeholder="Como quer ser chamado?">
       <label class="auth-label" for="profileReaderType">Tipo de leitor</label>
@@ -353,13 +358,35 @@ accountBtn.addEventListener('click',openAuth);
 document.getElementById('authClose').addEventListener('click',closeAuth);
 authOverlay.addEventListener('click',event=>{if(event.target===authOverlay)closeAuth()});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!authOverlay.hidden)closeAuth()});
-let currentReaderUser=null;
+let currentReaderUser=null,currentReaderSession=null;
 function renderAuthSession(session){
- const user=session?.user;currentReaderUser=user||null;authForms.hidden=!!user;authUser.hidden=!user;accountBtn.textContent=user?'Meu perfil':'Entrar';
+ const user=session?.user;currentReaderUser=user||null;currentReaderSession=session||null;authForms.hidden=!!user;authUser.hidden=!user;accountBtn.textContent=user?'Meu perfil':'Entrar';
  const googleButton=document.getElementById('authGoogle'),divider=document.querySelector('.auth-divider'),intro=document.querySelector('.auth-intro'),title=document.getElementById('authTitle');
  [googleButton,divider,intro].forEach(el=>{if(el)el.style.display=user?'none':''});
  if(title)title.textContent=user?'Seu perfil de leitor.':'Entre para acompanhar suas histórias.';
- if(user){document.getElementById('authUserEmail').textContent=user.email||'Conta conectada';loadReaderProfile(user)}
+ if(user){document.getElementById('authUserEmail').textContent=user.email||'Conta conectada';loadReaderProfile(user);loadMembershipStatus(session)}
+ else{const seal=document.getElementById('membershipSeal'),detail=document.getElementById('membershipDetail');if(seal)seal.textContent='Entre na sua conta';if(detail)detail.textContent='Faça login para consultar sua assinatura.'}
+}
+async function loadMembershipStatus(session){
+ const seal=document.getElementById('membershipSeal'),detail=document.getElementById('membershipDetail');
+ if(!seal||!detail)return;
+ seal.textContent='Verificando assinatura';detail.textContent='Consultando o status da sua conta...';
+ try{
+  const response=await fetch('/api/billing/status',{headers:{Authorization:'Bearer '+session.access_token},cache:'no-store'});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||'Não foi possível consultar a assinatura.');
+  if(data.active){
+   seal.textContent='ASSINANTE '+String(data.plan||'').toUpperCase();
+   const until=data.activeUntil?new Date(data.activeUntil).toLocaleDateString('pt-BR'):'';
+   detail.textContent='Seu acesso completo está ativo'+(until?' até '+until:'')+'. Obrigado por apoiar a Selo Cavalcanti!';
+  }else{
+   seal.textContent='LEITOR GRATUITO';
+   detail.textContent='Você ainda não tem uma assinatura ativa. Conheça os planos para liberar acesso completo aos próximos lançamentos.';
+  }
+ }catch(error){
+  seal.textContent='STATUS INDISPONÍVEL';
+  detail.textContent='Não foi possível verificar sua assinatura agora. Tente novamente em instantes.';
+ }
 }
 async function loadReaderProfile(user){
  const nameInput=document.getElementById('profileName'),typeInput=document.getElementById('profileReaderType');
