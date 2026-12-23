@@ -1,13 +1,14 @@
 import { authenticateReader, billingKeyPrefix, emailEntitlementKey, json } from "./billing/_shared.js";
 
 const CEO_EMAIL = "og.cavalcanti@gmail.com";
+const CEO_USER_ID = "398b16e5-84a7-476f-bf1e-f1d077a93b36";
 
 export async function onRequestGet({ request, env }) {
   if (!env.COMICS_IMAGES) return json({ error: "Armazenamento indisponível." }, 503);
   const user = await authenticateReader(request).catch(() => null);
   if (!user) return json({ error: "Entre na sua conta para continuar." }, 401);
 
-  const isCEO = String(user.email || "").trim().toLowerCase() === CEO_EMAIL;
+  const isCEO = user.id === CEO_USER_ID && String(user.email || "").trim().toLowerCase() === CEO_EMAIL;
   if (!isCEO) {
     const prefix = billingKeyPrefix(env, request);
     let entitlement = await env.COMICS_IMAGES.get(prefix + "entitlement:" + user.id, "json").catch(() => null);
