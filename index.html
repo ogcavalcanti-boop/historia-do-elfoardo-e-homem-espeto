@@ -379,7 +379,7 @@ async function loadMembershipStatus(session){
   if(!response.ok)throw new Error(data.error||'Não foi possível consultar a assinatura.');
   const membershipLink=document.querySelector('.membership-link');
   if(data.isCEO){
-   seal.textContent='CEO · ACESSO TOTAL';
+   seal.textContent='CEO · PREMIUM · ACESSO TOTAL';
    detail.textContent='Conta oficial da editora. Acesso liberado a todos os livros, universos, conteúdos exclusivos e benefícios de todos os planos.';
    if(membershipLink)membershipLink.hidden=true;
    return;
