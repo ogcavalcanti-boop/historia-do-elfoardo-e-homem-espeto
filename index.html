@@ -407,6 +407,38 @@ footer{background:#f3eadc!important;color:#38252a;border-top:2px solid #762d3b}
 .works-arrow:hover{background:#762d3b!important;color:#f3eadc!important}
 .cover-placeholder,.work-cover-fallback{background:linear-gradient(145deg,#762d3b,#3f2028)!important}
 
+
+/* Hero com a arte original em destaque e puxador de capas reais */
+.hero{background:transparent!important;background-color:transparent!important}
+.hero:before{background:none!important;opacity:0!important}
+.hero:after{background:none!important;opacity:0!important}
+.hero-art{inset:0!important;top:0!important;z-index:0!important;opacity:1!important;mix-blend-mode:normal!important;mask-image:none!important;background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important}
+.hero header{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;border-bottom:1px solid #f3eadc35!important}
+.hero header,.hero header .brand,.hero header .brand span,.hero header nav a,.hero header .menu{color:#f3eadc!important}
+.hero header .brand-mark{border-color:#f3eadc!important}
+.hero header .menu{border-color:#f3eadc88!important}
+.universe-puller{position:absolute!important;z-index:5!important;right:-70px!important;top:19%!important;width:300px!important;height:390px!important;min-height:0!important;transform:none!important;filter:none!important;cursor:default!important;touch-action:pan-y!important}
+.puller-stack{position:absolute;inset:0;pointer-events:none}
+.puller-cover{position:absolute;top:24px;left:78px;width:226px;height:340px;display:block;overflow:hidden;aspect-ratio:2/3;background:#241016;border:1px solid #f3eadc55;box-shadow:-18px 20px 38px #08020580;transform-origin:18% 50%;transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .7s;pointer-events:auto}
+.puller-cover img{width:100%;height:100%;display:block;object-fit:cover}
+.puller-cover-back{z-index:1;left:48px;top:39px;transform:rotate(-9deg) scale(.96);filter:brightness(.76)}
+.puller-cover-front{z-index:2;transform:rotate(3deg);filter:drop-shadow(-8px 12px 15px #0008)}
+.puller-cover-fallback{width:100%;height:100%;display:grid;place-content:center;text-align:center;padding:20px;background:linear-gradient(145deg,#762d3b,#271018);color:#f3eadc;font:700 22px/1.15 "Playfair Display"}
+.puller-grip{position:absolute!important;z-index:4!important;left:74px!important;top:48%!important;transform:translate(-100%,-50%)!important;width:54px!important;height:154px!important;padding:10px 7px!important;border:1px solid #f3eadcaa!important;border-radius:12px 0 0 12px!important;background:linear-gradient(90deg,#762d3b,#4c1c29)!important;color:#f3eadc!important;box-shadow:-8px 8px 20px #08020566!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;cursor:grab!important;touch-action:none!important}
+.puller-grip span{writing-mode:vertical-rl!important;transform:rotate(180deg)!important;font:800 9px "Manrope"!important;letter-spacing:.14em!important;color:#f3eadc!important}
+.puller-grip i{font-style:normal;font-size:18px;color:#f3eadc}
+.puller-hint{position:absolute!important;z-index:5!important;left:70px!important;right:auto!important;bottom:0!important;max-width:245px!important;padding:8px 11px!important;background:#241016d9!important;color:#f3eadc!important;border:1px solid #f3eadc40!important;font:800 8px "Manrope"!important;letter-spacing:.1em!important;text-transform:uppercase!important;white-space:normal!important}
+.universe-puller.is-dragging .puller-cover-front{transform:translateX(-35px) rotate(calc(3deg + var(--pull-angle,0deg)))}
+.universe-puller.is-recoiling .puller-cover-front{transform:rotate(3deg)}
+.universe-puller.is-opening .puller-cover-front{transform:translateX(-130px) rotate(12deg) scale(1.04)}
+.universe-puller.is-opening .puller-cover-back{transform:translateX(-24px) rotate(-8deg)}
+.universe-puller.is-swapping .puller-cover-front{animation:pullerFrontSwap .65s ease}
+.universe-puller.is-swapping .puller-cover-back{animation:pullerBackSwap .65s ease}
+@keyframes pullerFrontSwap{0%{transform:rotate(3deg) translateX(0)}45%{transform:rotate(8deg) translateX(-25px)}100%{transform:rotate(3deg) translateX(0)}}
+@keyframes pullerBackSwap{0%{transform:rotate(-9deg) scale(.96)}50%{transform:rotate(-2deg) scale(1)}100%{transform:rotate(-9deg) scale(.96)}}
+@media(max-width:800px){.hero-art{inset:0!important;background-position:58% center!important}.universe-puller{right:-118px!important;top:40%!important;transform:scale(.83)!important;transform-origin:right center!important}.hero header{background:transparent!important}}
+@media(max-width:480px){.universe-puller{right:-145px!important;top:43%!important;transform:scale(.72)!important}.hero-content{width:60%!important}.puller-hint{font-size:7px!important;max-width:205px!important}}
+
 </style>
 </head>
 <body>
@@ -423,10 +455,13 @@ footer{background:#f3eadc!important;color:#38252a;border-top:2px solid #762d3b}
 <p>Histórias originais, universos próprios e experiências que ultrapassam as páginas. Escolha um mundo e atravesse.</p>
 <div class="hero-instruction">Puxe o universo para entrar</div>
 </div>
-<div class="universe-puller" id="universePuller" role="button" tabindex="0" aria-label="Puxe para entrar no universo Taboas City">
-<div class="puller-surface" id="pullerSurface"><div class="puller-placeholder">A imagem de Taboas City<br>será adicionada aqui</div></div>
-<div class="puller-grip"><span>Taboas City</span></div>
-<div class="puller-hint">Arraste para revelar o universo</div>
+<div class="universe-puller" id="universePuller" aria-label="Puxador das obras">
+<div class="puller-stack" id="pullerStack">
+<a class="puller-cover puller-cover-back" id="pullerCoverBack" href="/universos/antes-que-voce-fosse-embora/" aria-label="Abrir Antes Que Você Fosse Embora"><img src="/api/romance-public-image/cover" alt="Capa de Antes Que Você Fosse Embora"></a>
+<a class="puller-cover puller-cover-front" id="pullerCoverFront" href="/universos/taboas-city/" aria-label="Abrir Elfoardo e Homem Espeto"><span class="puller-cover-fallback">ELFOARDO &amp;<br>HOMEM ESPETO</span></a>
+</div>
+<button class="puller-grip" id="pullerGrip" type="button" aria-label="Puxe para abrir a obra"><span>PUXE PARA ABRIR</span><i aria-hidden="true">←</i></button>
+<div class="puller-hint" id="pullerHint">Puxe uma capa para entrar</div>
 </div>
 <div class="hero-scroll">Explore a editora</div>
 </section>
@@ -631,18 +666,37 @@ setupReaderAuth();
 
 const menu=document.getElementById('menu'),nav=document.getElementById('nav');
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});
-const puller=document.getElementById('universePuller');let pullStart=null,pullAngle=0,draggedGesture=false,universeOpening=false,openTimer=null;
-function pullLimit(){return 125}
+const puller=document.getElementById('universePuller'),pullerGrip=document.getElementById('pullerGrip');
+let pullStart=null,pullAngle=0,draggedGesture=false,universeOpening=false,openTimer=null,pullerRotation=null,pullerIndex=0;
+const pullerWorks=[
+ {title:'Elfoardo & Homem Espeto',href:'/universos/taboas-city/',src:null,alt:'Capa principal de Elfoardo e Homem Espeto'},
+ {title:'Antes Que Você Fosse Embora',href:'/universos/antes-que-voce-fosse-embora/',src:'/api/romance-public-image/cover',alt:'Capa de Antes Que Você Fosse Embora'}
+];
+function paintPuller(){
+ const front=document.getElementById('pullerCoverFront'),back=document.getElementById('pullerCoverBack');
+ const current=pullerWorks[pullerIndex],next=pullerWorks[(pullerIndex+1)%pullerWorks.length];
+ [[front,current],[back,next]].forEach(([card,work])=>{
+  card.href=work.href;card.setAttribute('aria-label','Abrir '+work.title);
+  card.innerHTML=work.src?'<img src="'+work.src+'" alt="'+work.alt+'">':(seloCovers[0]?.url?'<img src="'+seloCovers[0].url+'" alt="'+work.alt+'">':'<span class="puller-cover-fallback">ELFOARDO &amp;<br>HOMEM ESPETO</span>');
+ });
+ puller.dataset.activeHref=current.href;
+ document.getElementById('pullerHint').textContent='Puxe para abrir: '+current.title;
+}
+function rotatePuller(){pullerIndex=(pullerIndex+1)%pullerWorks.length;paintPuller();puller.classList.remove('is-swapping');void puller.offsetWidth;puller.classList.add('is-swapping')}
+function startPullerRotation(){clearInterval(pullerRotation);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)pullerRotation=setInterval(rotatePuller,3000)}
+function pullLimit(){return 92}
 function resetPuller(){universeOpening=false;pullStart=null;pullAngle=0;draggedGesture=false;if(openTimer)clearTimeout(openTimer);puller.classList.remove('is-dragging','is-recoiling','is-opening');puller.style.setProperty('--pull-angle','0deg')}
-function openTaboas(){if(universeOpening)return;universeOpening=true;puller.classList.remove('is-dragging','is-recoiling');puller.style.setProperty('--pull-angle','4deg');puller.classList.add('is-opening');openTimer=setTimeout(()=>{window.location.assign('/universos/taboas-city/')},420)}
-puller.addEventListener('pointerdown',event=>{if(universeOpening)return;pullStart={x:event.clientX,y:event.clientY};pullAngle=0;draggedGesture=false;puller.classList.remove('is-recoiling');puller.classList.add('is-dragging');puller.setPointerCapture(event.pointerId)});
-puller.addEventListener('pointermove',event=>{if(!pullStart||universeOpening)return;const dx=Math.min(0,event.clientX-pullStart.x);const progress=Math.min(1,Math.abs(dx)/pullLimit());pullAngle=progress*6;if(Math.abs(dx)>7)draggedGesture=true;puller.style.setProperty('--pull-angle',pullAngle+'deg');if(Math.abs(dx)>=pullLimit())openTaboas()});
-function finishPull(){if(!pullStart)return;pullStart=null;if(universeOpening)return;puller.classList.remove('is-dragging');puller.classList.add('is-recoiling');puller.style.setProperty('--pull-angle','0deg');pullAngle=0;setTimeout(()=>{puller.classList.remove('is-recoiling');draggedGesture=false},760)}
-puller.addEventListener('pointerup',finishPull);puller.addEventListener('pointercancel',finishPull);
-puller.addEventListener('click',event=>{if(draggedGesture||universeOpening){event.preventDefault();return}openTaboas()});
-puller.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openTaboas()}});
+function openCurrentWork(){if(universeOpening)return;universeOpening=true;clearInterval(pullerRotation);puller.classList.remove('is-dragging','is-recoiling');puller.classList.add('is-opening');puller.style.setProperty('--pull-angle','13deg');openTimer=setTimeout(()=>{window.location.assign(puller.dataset.activeHref||pullerWorks[pullerIndex].href)},360)}
+pullerGrip.addEventListener('pointerdown',event=>{if(universeOpening)return;pullStart={x:event.clientX,y:event.clientY};draggedGesture=false;puller.classList.remove('is-recoiling');puller.classList.add('is-dragging');pullerGrip.setPointerCapture(event.pointerId)});
+pullerGrip.addEventListener('pointermove',event=>{if(!pullStart||universeOpening)return;const dx=Math.min(0,event.clientX-pullStart.x),progress=Math.min(1,Math.abs(dx)/pullLimit());pullAngle=progress*11;if(Math.abs(dx)>6)draggedGesture=true;puller.style.setProperty('--pull-angle',pullAngle+'deg')});
+function finishPull(){if(!pullStart)return;const distance=pullStart.x-event.clientX;pullStart=null;if(universeOpening)return;if(distance>=pullLimit()){openCurrentWork();return}puller.classList.remove('is-dragging');puller.classList.add('is-recoiling');puller.style.setProperty('--pull-angle','0deg');pullAngle=0;setTimeout(()=>{puller.classList.remove('is-recoiling');draggedGesture=false},650)}
+pullerGrip.addEventListener('pointerup',finishPull);pullerGrip.addEventListener('pointercancel',finishPull);
+pullerGrip.addEventListener('click',event=>{if(draggedGesture){event.preventDefault();draggedGesture=false;return}openCurrentWork()});
+pullerGrip.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openCurrentWork()}});
+puller.addEventListener('mouseenter',()=>clearInterval(pullerRotation));puller.addEventListener('mouseleave',startPullerRotation);
+puller.addEventListener('focusin',()=>clearInterval(pullerRotation));puller.addEventListener('focusout',startPullerRotation);
 window.addEventListener('pageshow',resetPuller);
-window.addEventListener('pagehide',()=>{if(openTimer)clearTimeout(openTimer)});
+window.addEventListener('pagehide',()=>{if(openTimer)clearTimeout(openTimer);clearInterval(pullerRotation)});
 
 document.getElementById('year').textContent=new Date().getFullYear();
 let seloCovers=[],cityBackgroundUrl='',activeCover=0,coverTimer=null,publicationIndex=0,publicationTimer=null;
@@ -734,7 +788,7 @@ cityBackgroundUrl=city?.url||'';
 seloCovers=all.filter(x=>x.imageType==='selo-cover');
 if(!seloCovers.length)seloCovers=all.filter(x=>x.imageType==='hero-cover');
 seloCovers.sort((a,b)=>String(a.createdAt||'').localeCompare(String(b.createdAt||'')));
-renderCoverStack();renderPublication();renderWorksLibrary();startPublicationRotation();
-}).catch(()=>{renderCoverStack();renderPublication();renderWorksLibrary();startPublicationRotation()});
+paintPuller();startPullerRotation();renderCoverStack();renderPublication();renderWorksLibrary();startPublicationRotation();
+}).catch(()=>{paintPuller();startPullerRotation();renderCoverStack();renderPublication();renderWorksLibrary();startPublicationRotation()});
 </script>
 </body></html>
