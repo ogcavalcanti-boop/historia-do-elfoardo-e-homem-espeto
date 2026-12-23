@@ -30,7 +30,7 @@ export function getEnvironment(env, request) {
 
 export async function authenticateReader(request) {
   const header = request.headers.get("Authorization") || "";
-  const match = header.match(/^Bearer\\s+(.+)$/i);
+  const match = header.match(/^Bearer\s+(.+)$/i);
   if (!match) return null;
   const response = await fetch(SUPABASE_URL + "/auth/v1/user", {
     headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: "Bearer " + match[1] }
@@ -75,7 +75,7 @@ export async function getActivePlan(env, planId) {
 }
 
 export function isIsoDate(value) {
-  return typeof value === "string" && /^\\d{4}-\\d{2}-\\d{2}$/.test(value);
+  return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value);
 }
 
 export function plusOneMonthAndGrace(dateString) {
