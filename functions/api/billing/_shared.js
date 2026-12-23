@@ -15,77 +15,44 @@ export function json(data, status = 200) {
 export function getEnvironment(env, request) {
   const branch = String(env.CF_PAGES_BRANCH || "");
   const host = new URL(request.url).hostname;
-  const isPreview = branch
-    ? branch !== "main"
-    : host !== "taboas-city-comics.pages.dev";
+  const isPreview = branch ? branch !== "main" : host !== "taboas-city-comics.pages.dev";
 
   if (isPreview) {
-    if (!env.ASAAS_API_KEY_SANDBOX) {
-      return {
-        name: "sandbox",
-        error: "A chave ASAAS_API_KEY_SANDBOX ainda não está configurada no ambiente Preview do Cloudflare."
-      };
-    }
-    return {
-      name: "sandbox",
-      baseUrl: "https://api-sandbox.asaas.com/v3",
-      apiKey: env.ASAAS_API_KEY_SANDBOX
-    };
+    if (!env.ASAAS_API_KEY_SANDBOX) return { name: "sandbox", error: "A chave ASAAS_API_KEY_SANDBOX ainda não está configurada no ambiente Preview do Cloudflare." };
+    return { name: "sandbox", baseUrl: "https://api-sandbox.asaas.com/v3", apiKey: env.ASAAS_API_KEY_SANDBOX };
   }
-
-  if (env.ASAAS_LIVE_BILLING_ENABLED !== "true") {
-    return {
-      name: "production",
-      error: "A cobrança em Produção está bloqueada até concluirmos e homologarmos os testes no Sandbox."
-    };
-  }
-  if (!env.ASAAS_API_KEY) {
-    return {
-      name: "production",
-      error: "A variável ASAAS_API_KEY não está configurada em Produção."
-    };
-  }
-  return {
-    name: "production",
-    baseUrl: "https://api.asaas.com/v3",
-    apiKey: env.ASAAS_API_KEY
-  };
+  if (env.ASAAS_LIVE_BILLING_ENABLED !== "true") return { name: "production", error: "A cobrança em Produção está bloqueada até concluirmos e homologarmos os testes no Sandbox." };
+  if (!env.ASAAS_API_KEY) return { name: "production", error: "A variável ASAAS_API_KEY não está configurada em Produção." };
+  return { name: "production", baseUrl: "https://api.asaas.com/v3", apiKey: env.ASAAS_API_KEY };
 }
 
 export async function authenticateReader(request) {
   const header = request.headers.get("Authorization") || "";
   const match = header.match(/^Bearer\s+(.+)$/i);
   if (!match) return null;
-
   const response = await fetch(SUPABASE_URL + "/auth/v1/user", {
-    headers: {
-      apikey: SUPABASE_PUBLISHABLE_KEY,
-      Authorization: "Bearer " + match[1]
-    }
+    headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: "Bearer " + match[1] }
   });
   if (!response.ok) return null;
-
   const user = await response.json();
   if (!user || typeof user.id !== "string") return null;
-  return { id: user.id, email: user.email || null };
+  const metadata = user.user_metadata || {};
+  return {
+    id: user.id,
+    email: user.email || null,
+    name: metadata.full_name || metadata.name || metadata.nome || null
+  };
 }
 
 export async function asaasRequest(config, path, method = "GET", body) {
   const response = await fetch(config.baseUrl + path, {
     method,
-    headers: {
-      access_token: config.apiKey,
-      "Content-Type": "application/json",
-      Accept: "application/json"
-    },
+    headers: { access_token: config.apiKey, "Content-Type": "application/json", Accept: "application/json" },
     body: body === undefined ? undefined : JSON.stringify(body)
   });
-
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    const detail = Array.isArray(data.errors)
-      ? data.errors.map(item => item.description || item.code).filter(Boolean).join("; ")
-      : "";
+    const detail = Array.isArray(data.errors) ? data.errors.map(item => item.description || item.code).filter(Boolean).join("; ") : "";
     throw new Error(detail || data.message || "O Asaas recusou a solicitação (HTTP " + response.status + ").");
   }
   return data;
@@ -97,7 +64,6 @@ export async function getActivePlan(env, planId) {
     { id: "plus", name: "Plus", description: "Tudo do Essencial, com vantagens extras para acompanhar os bastidores.", priceCents: 1999, interval: "MONTHLY", features: ["Todos os benefícios do Essencial", "Acesso antecipado a lançamentos selecionados", "Conteúdos de bastidores e materiais extras"], active: true, highlight: true },
     { id: "premium", name: "Premium", description: "A experiência mais completa, com benefícios especiais para os maiores apoiadores.", priceCents: 2999, interval: "MONTHLY", features: ["Todos os benefícios do Plus", "Materiais exclusivos especiais", "Conteúdos bônus e experiências adicionais para apoiadores"], active: true, highlight: false }
   ];
-
   let plans = fallback;
   try {
     const saved = await env.COMICS_IMAGES.get("billing:plans", "json");
