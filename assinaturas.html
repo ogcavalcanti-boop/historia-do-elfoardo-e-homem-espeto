@@ -83,12 +83,12 @@ async function continueCheckout(planId,method){
   }finally{buttons.forEach(b=>b.disabled=false)}
 }
 document.getElementById("checkoutCpf").addEventListener("input",event=>{
-  const digits=event.target.value.replace(/\\D/g,"").slice(0,11);
-  event.target.value=digits.replace(/(\\d{3})(\\d)/,"$1.$2").replace(/(\\d{3})(\\d)/,"$1.$2").replace(/(\\d{3})(\\d{1,2})$/,"$1-$2");
+  const digits=event.target.value.replace(/\D/g,"").slice(0,11);
+  event.target.value=digits.replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d{1,2})$/,"$1-$2");
 });
 document.getElementById("checkoutPhone").addEventListener("input",event=>{
-  const digits=event.target.value.replace(/\\D/g,"").slice(0,11);
-  event.target.value=digits.length>10?digits.replace(/(\\d{2})(\\d{5})(\\d{4})/,"($1) $2-$3"):digits.replace(/(\\d{2})(\\d{4})(\\d{0,4})/,"($1) $2-$3");
+  const digits=event.target.value.replace(/\D/g,"").slice(0,11);
+  event.target.value=digits.length>10?digits.replace(/(\d{2})(\d{5})(\d{4})/,"($1) $2-$3"):digits.replace(/(\d{2})(\d{4})(\d{0,4})/,"($1) $2-$3");
 });
 checkoutForm.addEventListener("submit",async event=>{
   event.preventDefault();
@@ -97,8 +97,8 @@ checkoutForm.addEventListener("submit",async event=>{
   submit.disabled=true;
   checkoutStatus.textContent="Preparando seu pagamento seguro...";
   try{
-    const cpf=document.getElementById("checkoutCpf").value.replace(/\\D/g,"");
-    const phone=document.getElementById("checkoutPhone").value.replace(/\\D/g,"");
+    const cpf=document.getElementById("checkoutCpf").value.replace(/\D/g,"");
+    const phone=document.getElementById("checkoutPhone").value.replace(/\D/g,"");
     const response=await fetch("/api/billing/checkout",{
       method:"POST",
       headers:{"Content-Type":"application/json","Authorization":"Bearer "+currentSession.access_token},
