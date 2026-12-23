@@ -1,4 +1,4 @@
-import { asaasRequest, authenticateReader, emailEntitlementKey, getActivePlan, getEnvironment, json } from "./_shared.js";
+import { asaasRequest, authenticateReader, billingKeyPrefix, emailEntitlementKey, getActivePlan, getEnvironment, json } from "./_shared.js";
 
 function validCpf(value) {
   const cpf = String(value || "").replace(/\D/g, "");
@@ -28,6 +28,7 @@ function nextDueDate() {
 export async function onRequestPost({ request, env }) {
   if (!env.COMICS_IMAGES) return json({ error: "O armazenamento do projeto não está disponível." }, 503);
 
+  const prefix = billingKeyPrefix(env, request);
   const config = getEnvironment(env, request);
   if (config.error) return json({ error: config.error }, 503);
 
@@ -57,14 +58,14 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "O valor desse plano está incorreto. Avise a editora." }, 500);
   }
 
-  const entitlementKey = "billing:entitlement:" + user.id;
+  const entitlementKey = prefix + "entitlement:" + user.id;
   let existing = await env.COMICS_IMAGES.get(entitlementKey, "json").catch(() => null);
-  if (!existing && user.email) existing = await env.COMICS_IMAGES.get(await emailEntitlementKey(user.email), "json").catch(() => null);
+  if (!existing && user.email) existing = await env.COMICS_IMAGES.get(await emailEntitlementKey(user.email, prefix), "json").catch(() => null);
   if (existing?.status === "active" && Date.parse(existing.activeUntil || "") > Date.now()) {
     return json({ error: "Sua conta já possui uma assinatura ativa. Não criamos uma segunda cobrança." }, 409);
   }
 
-  const rateKey = "billing:checkout-rate:" + user.id;
+  const rateKey = prefix + "checkout-rate:" + user.id;
   if (await env.COMICS_IMAGES.get(rateKey)) return json({ error: "Você acabou de iniciar uma contratação. Aguarde um minuto antes de tentar novamente." }, 429);
   await env.COMICS_IMAGES.put(rateKey, "1", { expirationTtl: 60 });
 
@@ -111,7 +112,7 @@ export async function onRequestPost({ request, env }) {
     createdAt: new Date().toISOString()
   };
   // Persiste o vínculo antes de chamar a Asaas para evitar checkout pago sem dono interno.
-  await env.COMICS_IMAGES.put("billing:order:" + externalReference, JSON.stringify(mapping), { expirationTtl: 60 * 60 * 24 * 400 });
+  await env.COMICS_IMAGES.put(prefix + "order:" + externalReference, JSON.stringify(mapping), { expirationTtl: 60 * 60 * 24 * 400 });
 
   try {
     const created = await asaasRequest(config, "/checkouts", "POST", payload);
@@ -123,7 +124,7 @@ export async function onRequestPost({ request, env }) {
     }
 
     mapping.checkoutId = checkoutId;
-    await env.COMICS_IMAGES.put("billing:checkout:" + checkoutId, JSON.stringify(mapping), { expirationTtl: 60 * 60 * 24 * 400 });
+    await env.COMICS_IMAGES.put(prefix + "checkout:" + checkoutId, JSON.stringify(mapping), { expirationTtl: 60 * 60 * 24 * 400 });
     await env.COMICS_IMAGES.put("billing:order:" + externalReference, JSON.stringify(mapping), { expirationTtl: 60 * 60 * 24 * 400 });
 
     return json({
