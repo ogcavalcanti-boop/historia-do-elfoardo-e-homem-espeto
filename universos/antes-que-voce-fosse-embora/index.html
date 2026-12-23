@@ -22,14 +22,14 @@
 h1,h2,h3{font-family:"Playfair Display",serif;font-weight:500}h1{font-size:clamp(48px,8vw,96px);line-height:.98;letter-spacing:-.055em;margin:20px 0}
 .hero{min-height:calc(100vh - 60px);display:grid;grid-template-columns:1fr .78fr;gap:48px;align-items:center;padding:65px 0 80px;color:#fff}
 .hero-copy{max-width:650px}.hero-copy p{max-width:580px;color:#f0dfe1;font-size:16px;line-height:1.9}
-.hero-art{position:relative;min-height:540px;background:linear-gradient(150deg,#ead7d3,#d6b9b6 60%,#a87d83);overflow:hidden;box-shadow:18px 22px 0 #d9c4bf55;border:1px solid #ffffff55}
-.hero-art img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}.hero-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#392b3180,transparent 60%);pointer-events:none}
+.hero-art{position:relative;width:min(100%,440px);aspect-ratio:2/3;min-height:0;height:auto;justify-self:center;background:transparent;overflow:hidden;box-shadow:18px 22px 0 #d9c4bf55;border:0}
+.hero-art img{position:absolute;width:100%;height:100%;object-fit:contain;inset:0}.hero-art:after{content:none}
 .section{padding:55px 0 80px}.section-head{margin-bottom:28px;color:#fff}.section h2{font-size:clamp(34px,5vw,54px);margin:10px 0}.section-head p{color:#f0dfe1;font-size:14px;line-height:1.8}
 .story-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.character{display:grid;grid-template-columns:.8fr 1.2fr;background:#fffaf7ed;border:1px solid #ffffff80;min-height:300px;backdrop-filter:blur(8px)}
 .portrait{min-height:300px;background:linear-gradient(145deg,#eadbd6,#c5a6a5);position:relative}.portrait img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
 .character-copy{padding:24px}.character-copy h3{font-size:29px;margin:7px 0}.character-copy p{font-size:12px;line-height:1.8;color:var(--muted);white-space:pre-line}
 footer{padding:25px 0;border-top:1px solid #ffffff55;color:#f0dfe1;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding:55px 0;gap:25px;min-height:auto}.hero-art{min-height:430px}.story-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:55px 0;gap:25px;min-height:auto}.hero-art{width:min(100%,390px)}.story-grid{grid-template-columns:1fr}}
 @media(max-width:480px){.character{grid-template-columns:1fr}.portrait{min-height:310px}.top{padding:15px 18px}.top nav{gap:12px}}
 </style>
 </head>
@@ -73,4 +73,4 @@ async function loadImages(){
 }
 loadImages();
 </script>
-</body></html></body></html>
+</body></html>
