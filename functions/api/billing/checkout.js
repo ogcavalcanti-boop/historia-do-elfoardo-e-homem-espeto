@@ -86,16 +86,13 @@ export async function onRequestPost({ request, env }) {
   try {
     const created = await asaasRequest(config, "/checkouts", "POST", payload);
     const checkoutId = String(created.id || "");
-    // Usa o link devolvido pela Asaas para manter o domínio correto do ambiente.
-    const checkoutUrl = typeof created.link === "string" ? created.link : null;
-    let checkoutHost = "";
-    try { checkoutHost = new URL(checkoutUrl).hostname; } catch {}
-    const validHost = config.name === "sandbox"
-      ? checkoutHost === "sandbox.asaas.com"
-      : checkoutHost === "asaas.com";
-    if (!checkoutId || !checkoutUrl || !validHost) {
-      throw new Error("O Asaas não retornou um link de checkout válido para o ambiente " + config.name + ". Nenhum pagamento foi iniciado.");
+    // A documentação atual do Asaas orienta montar o link usando o ID retornado.
+    // Produção e Sandbox usam domínios distintos para a página hospedada.
+    if (!checkoutId) {
+      throw new Error("O Asaas não retornou o identificador do checkout. Nenhum pagamento foi iniciado.");
     }
+    const checkoutUrl = (config.name === "sandbox" ? "https://sandbox.asaas.com" : "https://asaas.com")
+      + "/checkoutSession/show?id=" + encodeURIComponent(checkoutId);
 
     mapping.checkoutId = checkoutId;
     await env.COMICS_IMAGES.put(prefix + "checkout:" + checkoutId, JSON.stringify(mapping), { expirationTtl: 60 * 60 * 24 * 400 });
