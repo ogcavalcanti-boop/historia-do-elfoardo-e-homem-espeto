@@ -86,7 +86,8 @@ export async function onRequestPost({ request, env }) {
       if (!checkoutId || String(checkout.status || "") !== "PAID") {
         return json({ ok: true, ignored: "Checkout ainda não está pago." });
       }
-      const mapping = await env.COMICS_IMAGES.get("billing:checkout:" + checkoutId, "json");
+      let mapping = await env.COMICS_IMAGES.get("billing:checkout:" + checkoutId, "json");
+      if (!mapping && checkout.externalReference) mapping = await env.COMICS_IMAGES.get("billing:order:" + checkout.externalReference, "json");
       if (!mapping) return json({ error: "Checkout pago ainda sem vínculo interno; o Asaas pode reenviar o evento." }, 503);
       await activate(env, mapping, {
         customerId: checkout.customer || null,
