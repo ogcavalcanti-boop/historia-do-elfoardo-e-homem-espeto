@@ -42,14 +42,13 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "Sua conta já possui uma assinatura ativa. Não criamos uma segunda cobrança." }, 409);
   }
 
-  // Bloqueio curto apenas para impedir cliques simultâneos. Ele é removido
-  // assim que a sessão de checkout é criada, permitindo tentar novamente
-  // imediatamente se o leitor fechar ou cancelar a página da Asaas.
+  // Trava contra cliques simultâneos. O KV exige TTL mínimo de 60 segundos;
+  // a chave é apagada assim que a criação do checkout termina, sem espera normal.
   const rateKey = prefix + "checkout-lock:" + user.id;
   if (await env.COMICS_IMAGES.get(rateKey)) {
     return json({ error: "Já estamos preparando seu checkout. Aguarde alguns segundos e tente novamente." }, 409);
   }
-  await env.COMICS_IMAGES.put(rateKey, "1", { expirationTtl: 15 });
+  await env.COMICS_IMAGES.put(rateKey, "1", { expirationTtl: 60 });
 
   const orderId = crypto.randomUUID();
   const externalReference = "SC-" + user.id + "-" + plan.id + "-" + orderId;
