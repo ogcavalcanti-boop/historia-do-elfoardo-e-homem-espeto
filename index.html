@@ -52,20 +52,21 @@ footer{background:#191d22;color:#bcb9b2;padding:36px 0 25px}.footer-top{display:
 </section>
 <section class="about" id="editora"><div class="wrap about-grid"><div><div class="eyebrow">Selo Cavalcanti</div><h2>Uma editora.<br>Muitas formas de contar.</h2></div><div class="about-copy">A Selo Cavalcanti é uma editora independente dedicada à criação e publicação de histórias originais. Cada obra tem liberdade para construir sua própria linguagem, estética e universo — dos quadrinhos aos livros, da aventura ao suspense.<div class="principles"><div class="principle"><strong>Identidade própria</strong><span>Cada publicação tem seu estilo, seu ritmo e seu mundo.</span></div><div class="principle"><strong>Criação original</strong><span>Personagens e narrativas desenvolvidos com personalidade.</span></div></div></div></div></section>
 </main>
-<footer><div class="wrap"><div class="footer-top"><div class="footer-brand">Selo Cavalcanti<small>EDITORA INDEPENDENTE</small></div><div class="footer-links"><div class="footer-group"><strong>Institucional</strong><a href="#editora">Sobre a editora</a><a href="/termos/">Termos de uso</a><a href="/privacidade/">Privacidade e segurança</a></div><div class="footer-group"><strong>Publicações</strong><a href="/universos/taboas-city/">Elfoardo &amp; Homem Espeto</a></div><div class="footer-group"><strong>Redes sociais</strong><span>Perfis oficiais em breve</span></div></div></div><div class="footer-bottom"><span>© <span id="year"></span> Selo Cavalcanti. Todos os direitos reservados.</span><a href="#inicio">Voltar ao topo ↑</a></div></div></footer>
+<footer><div class="wrap"><div class="footer-top"><div class="footer-brand">Selo Cavalcanti<small>EDITORA INDEPENDENTE</small></div><div class="footer-links"><div class="footer-group"><strong>Institucional</strong><a href="#editora">Sobre a editora</a><a href="/termos/">Termos de uso</a><a href="/privacidade/">Privacidade e segurança</a><a href="/admin-selo.html">Área do editor</a></div><div class="footer-group"><strong>Publicações</strong><a href="/universos/taboas-city/">Elfoardo &amp; Homem Espeto</a></div><div class="footer-group"><strong>Redes sociais</strong><span>Perfis oficiais em breve</span></div></div></div><div class="footer-bottom"><span>© <span id="year"></span> Selo Cavalcanti. Todos os direitos reservados.</span><a href="#inicio">Voltar ao topo ↑</a></div></div></footer>
 <script>
 const menu=document.getElementById('menu'),nav=document.getElementById('nav');
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});
 document.getElementById('year').textContent=new Date().getFullYear();
 let seloCovers=[],activeCover=0,coverTimer=null;
-const frontCard=document.getElementById('coverFront'),backCard=document.getElementById('coverBack');
+let frontCard=document.getElementById('coverFront'),backCard=document.getElementById('coverBack');
 function fillCover(card,item,fallbackNumber){
 const label=item?.title||('Capítulo '+String(item?.chapter||fallbackNumber).padStart(2,'0'));
 card.innerHTML=item?'<img src="'+item.url+'" alt="'+label.replace(/"/g,'&quot;')+'" loading="lazy">':'<div class="cover-placeholder">Elfoardo &amp;<br>Homem Espeto<small>'+label+'</small></div>';
 card.setAttribute('aria-label','Abrir '+label);
 }
-function renderCoverStack(){
+function renderCoverStack(swapRoles=false){
 const total=seloCovers.length;
+if(swapRoles)[frontCard,backCard]=[backCard,frontCard];
 const front=total?seloCovers[activeCover%total]:null;
 const back=total>1?seloCovers[(activeCover+1)%total]:null;
 fillCover(frontCard,front,1);fillCover(backCard,back,2);
@@ -75,7 +76,7 @@ document.getElementById('prevCovers').disabled=!movable;
 document.getElementById('nextCovers').disabled=!movable;
 document.getElementById('coverCount').textContent=total?String(activeCover+1).padStart(2,'0')+' / '+String(total).padStart(2,'0'):'01 / 02';
 }
-function stepCover(direction=1){if(seloCovers.length<2)return;activeCover=(activeCover+direction+seloCovers.length)%seloCovers.length;renderCoverStack()}
+function stepCover(direction=1){if(seloCovers.length<2)return;activeCover=(activeCover+direction+seloCovers.length)%seloCovers.length;renderCoverStack(true)}
 function startCoverRotation(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||seloCovers.length<2)return;clearInterval(coverTimer);coverTimer=setInterval(()=>stepCover(1),5200)}
 document.getElementById('prevCovers').addEventListener('click',()=>{stepCover(-1);startCoverRotation()});
 document.getElementById('nextCovers').addEventListener('click',()=>{stepCover(1);startCoverRotation()});
