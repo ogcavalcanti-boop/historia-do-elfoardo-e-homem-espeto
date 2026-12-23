@@ -186,6 +186,30 @@ footer{background:linear-gradient(180deg,#1a070bf5,#100306fa)}
 .universe-info:before{content:none!important;display:none!important}
 .about{background-image:radial-gradient(circle,#e8d7c510 0 1px,transparent 1.5px),linear-gradient(120deg,#21070bf0,#321016ed 52%,#1a070bf2)!important;background-size:16px 16px,auto!important}
 
+
+/* Cabeçalho institucional sólido; a arte começa abaixo dele */
+.hero header{
+ position:absolute!important;top:0;left:0;right:0;height:82px;
+ z-index:10!important;background:#160407!important;
+ border-bottom:1px solid #ffffff20!important;
+ box-shadow:0 8px 24px #08010355;
+}
+.hero header.wrap{width:100%;max-width:none;margin:0;padding-left:max(7vw,calc((100% - 1220px)/2));padding-right:max(7vw,calc((100% - 1220px)/2))}
+.hero-art{
+ position:absolute!important;inset:82px 0 0!important;
+ z-index:0!important;opacity:.29!important;
+ background-position:center 43%!important;background-size:cover!important;
+ mask-image:linear-gradient(180deg,#000 0%,#000 82%,transparent 100%)!important;
+}
+.hero:before{z-index:0!important}
+.hero-content{z-index:2!important}
+.universe-puller{z-index:3!important}
+@media(max-width:800px){
+ .hero header{height:72px}
+ .hero header.wrap{padding-left:18px;padding-right:18px}
+ .hero-art{inset:72px 0 0!important;opacity:.24!important;background-position:58% center!important}
+}
+
 </style>
 </head>
 <body>
