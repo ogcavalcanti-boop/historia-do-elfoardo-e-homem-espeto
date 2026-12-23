@@ -24,20 +24,37 @@
 <div class="auth-overlay" id="checkoutModal" hidden>
   <section class="auth-card" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
     <button class="auth-close" id="checkoutClose" type="button" aria-label="Fechar">×</button>
-    <h2 id="checkoutModalTitle">Dados para pagamento</h2>
-    <p>O pagamento será associado à conta de leitor abaixo. Você não precisa entrar novamente.</p>
-    <p id="checkoutAccount" style="font-weight:800;overflow-wrap:anywhere"></p>
-    <form id="checkoutForm">
-      <label for="checkoutCpf">CPF</label>
-      <input id="checkoutCpf" name="cpf" type="text" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="000.000.000-00" required>
-      <label for="checkoutPhone">Telefone com DDD</label>
-      <input id="checkoutPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="15" placeholder="(11) 99999-9999" required>
-      <p class="auth-status" id="checkoutStatus" role="status" aria-live="polite"></p>
-      <div class="auth-buttons">
-        <button type="button" id="checkoutCancel">Cancelar</button>
-        <button class="auth-login" type="submit" id="checkoutSubmit">Continuar</button>
-      </div>
-    </form>
+    <section id="readerLoginPanel">
+      <h2 id="checkoutModalTitle">Entre para continuar</h2>
+      <p>Faça login aqui mesmo. Você não será enviado para outra página e sua escolha de plano será mantida.</p>
+      <form id="readerLoginForm">
+        <label for="readerLoginEmail">E-mail da sua conta</label>
+        <input id="readerLoginEmail" type="email" autocomplete="email" required>
+        <label for="readerLoginPassword">Senha</label>
+        <input id="readerLoginPassword" type="password" autocomplete="current-password" required>
+        <p class="auth-status" id="readerLoginStatus" role="status" aria-live="polite"></p>
+        <div class="auth-buttons">
+          <button type="button" id="readerCreateAccount">Criar conta</button>
+          <button class="auth-login" type="submit" id="readerLoginSubmit">Entrar</button>
+        </div>
+      </form>
+    </section>
+    <section id="readerPaymentPanel" hidden>
+      <h2>Dados para pagamento</h2>
+      <p>O pagamento será associado à conta de leitor abaixo.</p>
+      <p id="checkoutAccount" style="font-weight:800;overflow-wrap:anywhere"></p>
+      <form id="checkoutForm">
+        <label for="checkoutCpf">CPF</label>
+        <input id="checkoutCpf" name="cpf" type="text" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="000.000.000-00" required>
+        <label for="checkoutPhone">Telefone com DDD</label>
+        <input id="checkoutPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="15" placeholder="(11) 99999-9999" required>
+        <p class="auth-status" id="checkoutStatus" role="status" aria-live="polite"></p>
+        <div class="auth-buttons">
+          <button type="button" id="checkoutCancel">Cancelar</button>
+          <button class="auth-login" type="submit" id="checkoutSubmit">Continuar</button>
+        </div>
+      </form>
+    </section>
   </section>
 </div>
 
@@ -55,19 +72,70 @@ if(config.url&&config.anonKey&&window.supabase?.createClient){
 }
 function money(c){return (c/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
 function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function closeCheckout(){checkoutModal.hidden=true;pendingCheckout=null;currentSession=null}
+const readerLoginPanel=document.getElementById("readerLoginPanel");
+const readerPaymentPanel=document.getElementById("readerPaymentPanel");
+const readerLoginStatus=document.getElementById("readerLoginStatus");
+function closeCheckout(){checkoutModal.hidden=true;pendingCheckout=null;readerLoginStatus.textContent="";checkoutStatus.textContent=""}
 document.getElementById("checkoutClose").addEventListener("click",closeCheckout);
 document.getElementById("checkoutCancel").addEventListener("click",closeCheckout);
 checkoutModal.addEventListener("click",event=>{if(event.target===checkoutModal)closeCheckout()});
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!checkoutModal.hidden)closeCheckout()});
-function continueCheckout(planId,method){
-  pendingCheckout={planId,method};
-  currentSession=null;
-  document.getElementById("checkoutAccount").textContent="Conta de leitor: será identificada automaticamente.";
-  checkoutStatus.textContent=method==="PIX"?"Pagamento mensal via Pix.":"Cobrança recorrente mensal no cartão.";
-  checkoutModal.hidden=false;
+function showPaymentPanel(session){
+  currentSession=session;
+  readerLoginPanel.hidden=true;
+  readerPaymentPanel.hidden=false;
+  document.getElementById("checkoutAccount").textContent=session.user?.email||"Conta de leitor";
+  checkoutStatus.textContent=pendingCheckout?.method==="PIX"?"Pagamento mensal via Pix.":"Cobrança recorrente mensal no cartão.";
   document.getElementById("checkoutCpf").focus();
 }
+async function continueCheckout(planId,method){
+  pendingCheckout={planId,method};
+  checkoutModal.hidden=false;
+  readerLoginPanel.hidden=false;
+  readerPaymentPanel.hidden=true;
+  readerLoginStatus.textContent="Verificando sua conta...";
+  if(!authClient){
+    readerLoginStatus.textContent="Não foi possível conectar ao serviço de contas. Atualize a página e tente novamente.";
+    return;
+  }
+  try{
+    const {data,error}=await authClient.auth.getSession();
+    if(error)throw error;
+    if(data.session?.access_token){showPaymentPanel(data.session);return}
+    readerLoginStatus.textContent="Entre com seu e-mail e senha para continuar. Você permanecerá nesta página.";
+    document.getElementById("readerLoginEmail").focus();
+  }catch(error){
+    readerLoginStatus.textContent="Não foi possível verificar sua sessão. Tente novamente.";
+  }
+}
+document.getElementById("readerLoginForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const button=document.getElementById("readerLoginSubmit");
+  button.disabled=true;readerLoginStatus.textContent="Entrando...";
+  try{
+    const email=document.getElementById("readerLoginEmail").value.trim();
+    const password=document.getElementById("readerLoginPassword").value;
+    const {data,error}=await authClient.auth.signInWithPassword({email,password});
+    if(error)throw error;
+    if(!data.session)throw new Error("Não foi possível iniciar a sessão. Confira sua conta.");
+    showPaymentPanel(data.session);
+  }catch(error){
+    readerLoginStatus.textContent=error.message==="Invalid login credentials"?"E-mail ou senha incorretos. Confira os dados e tente novamente.":(error.message||"Não foi possível entrar.");
+  }finally{button.disabled=false}
+});
+document.getElementById("readerCreateAccount").addEventListener("click",async()=>{
+  const email=document.getElementById("readerLoginEmail").value.trim();
+  const password=document.getElementById("readerLoginPassword").value;
+  if(!email||password.length<6){readerLoginStatus.textContent="Informe um e-mail válido e uma senha com pelo menos 6 caracteres para criar sua conta.";return}
+  const button=document.getElementById("readerCreateAccount");button.disabled=true;readerLoginStatus.textContent="Criando sua conta...";
+  try{
+    const {data,error}=await authClient.auth.signUp({email,password});
+    if(error)throw error;
+    if(data.session)showPaymentPanel(data.session);
+    else readerLoginStatus.textContent="Conta criada. Confirme o e-mail pelo link enviado e depois entre aqui mesmo para continuar.";
+  }catch(error){readerLoginStatus.textContent=error.message||"Não foi possível criar sua conta."}
+  finally{button.disabled=false}
+});
 
 document.getElementById("checkoutCpf").addEventListener("input",event=>{
   const digits=event.target.value.replace(/\D/g,"").slice(0,11);
@@ -85,10 +153,7 @@ checkoutForm.addEventListener("submit",async event=>{
   checkoutStatus.textContent="Verificando sua conta e preparando o pagamento...";
   try{
     if(!authClient)throw new Error("Não foi possível conectar à sua conta. Atualize a página e tente novamente.");
-    const {data:sessionData,error:sessionError}=await authClient.auth.getSession();
-    if(sessionError)throw sessionError;
-    currentSession=sessionData?.session||null;
-    if(!currentSession?.access_token)throw new Error("Sua sessão expirou. Entre na sua conta da Selo Cavalcanti e escolha o plano novamente.");
+    if(!currentSession?.access_token)throw new Error("Sua sessão expirou. Entre novamente nesta janela para continuar.");
     document.getElementById("checkoutAccount").textContent=currentSession.user?.email||"Conta de leitor";
     const cpf=document.getElementById("checkoutCpf").value.replace(/\D/g,"");
     const phone=document.getElementById("checkoutPhone").value.replace(/\D/g,"");
@@ -124,7 +189,12 @@ async function load(){
   }
 }
 
-// Os dados da sessão são consultados silenciosamente no envio; nunca há uma segunda tela de login.
+// A autenticação acontece dentro desta página; a seleção do plano é preservada.
+if(authClient){
+  authClient.auth.onAuthStateChange((_event,session)=>{
+    if(session&&pendingCheckout&&!checkoutModal.hidden&&readerPaymentPanel.hidden)showPaymentPanel(session);
+  });
+}
 load();
 window.addEventListener("pageshow",()=>{
   if(new URLSearchParams(location.search).get("checkout")==="success"){
