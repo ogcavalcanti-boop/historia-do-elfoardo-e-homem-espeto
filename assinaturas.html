@@ -14,6 +14,7 @@
 .auth-card input{width:100%;height:44px;padding:10px;border:2px solid #171714;background:#fffdf7;font:14px "DM Sans"}
 .auth-card .auth-buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
 .auth-card .auth-buttons button{border:2px solid #171714;padding:12px 8px;font:900 12px "Barlow Condensed";text-transform:uppercase;cursor:pointer}
+.auth-google{width:100%;margin:12px 0 2px;border:2px solid #171714;padding:12px 8px;background:#fff;color:#171714;font:900 12px "Barlow Condensed";text-transform:uppercase;cursor:pointer}.auth-google:disabled{opacity:.55;cursor:wait}
 .auth-card .auth-login{background:#d84a35;color:white}
 .auth-card .auth-signup{background:#f2cf4a;color:#171714}
 .auth-close{position:absolute;right:10px;top:7px;background:transparent;border:0;font-size:28px;cursor:pointer}
@@ -65,7 +66,14 @@ const host=document.getElementById("plans"),status=document.getElementById("stat
 const checkoutModal=document.getElementById("checkoutModal");
 const checkoutStatus=document.getElementById("checkoutStatus");
 const checkoutForm=document.getElementById("checkoutForm");
-let authClient=null,pendingCheckout=null,currentSession=null;
+const checkoutQuery=new URLSearchParams(window.location.search);
+const checkoutMethods=["PIX","CREDIT_CARD"];
+const resumedPlan=checkoutQuery.get("checkoutPlan");
+const resumedMethod=checkoutQuery.get("checkoutMethod");
+let authClient=null;
+let pendingCheckout=(resumedPlan&&checkoutMethods.includes(resumedMethod))?{planId:resumedPlan,method:resumedMethod}:null;
+let currentSession=null;
+const checkoutAuthReturn=checkoutQuery.get("checkoutAuthReturn")==="1";
 const config=window.SELO_AUTH_CONFIG||{};
 if(config.url&&config.anonKey&&window.supabase?.createClient){
   authClient=window.supabase.createClient(config.url,config.anonKey);
@@ -75,6 +83,15 @@ function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&
 const readerLoginPanel=document.getElementById("readerLoginPanel");
 const readerPaymentPanel=document.getElementById("readerPaymentPanel");
 const readerLoginStatus=document.getElementById("readerLoginStatus");
+if(checkoutAuthReturn&&pendingCheckout){
+  checkoutModal.hidden=false;
+  readerLoginStatus.textContent="Concluindo seu login seguro. Sua escolha foi mantida.";
+}
+function clearCheckoutReturnParams(){
+  const url=new URL(window.location.href);
+  ["checkoutPlan","checkoutMethod","checkoutAuthReturn"].forEach(key=>url.searchParams.delete(key));
+  window.history.replaceState({},document.title,url.pathname+url.search+url.hash);
+}
 function closeCheckout(){checkoutModal.hidden=true;pendingCheckout=null;readerLoginStatus.textContent="";checkoutStatus.textContent=""}
 document.getElementById("checkoutClose").addEventListener("click",closeCheckout);
 document.getElementById("checkoutCancel").addEventListener("click",closeCheckout);
@@ -82,6 +99,7 @@ checkoutModal.addEventListener("click",event=>{if(event.target===checkoutModal)c
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!checkoutModal.hidden)closeCheckout()});
 function showPaymentPanel(session){
   currentSession=session;
+  if(checkoutAuthReturn)clearCheckoutReturnParams();
   readerLoginPanel.hidden=true;
   readerPaymentPanel.hidden=false;
   document.getElementById("checkoutAccount").textContent=session.user?.email||"Conta de leitor";
@@ -122,6 +140,27 @@ document.getElementById("readerLoginForm").addEventListener("submit",async event
   }catch(error){
     readerLoginStatus.textContent=error.message==="Invalid login credentials"?"E-mail ou senha incorretos. Confira os dados e tente novamente.":(error.message||"Não foi possível entrar.");
   }finally{button.disabled=false}
+});
+document.getElementById("readerGoogleLogin").addEventListener("click",async()=>{
+  if(!authClient){readerLoginStatus.textContent="O serviço de contas não está disponível. Atualize a página e tente novamente.";return}
+  if(!pendingCheckout){readerLoginStatus.textContent="Escolha um plano antes de entrar.";return}
+  const button=document.getElementById("readerGoogleLogin");
+  button.disabled=true;
+  readerLoginStatus.textContent="Abrindo o login Google. Depois da confirmação você voltará diretamente a esta contratação.";
+  const redirect=new URL(window.location.pathname,window.location.origin);
+  redirect.searchParams.set("checkoutPlan",pendingCheckout.planId);
+  redirect.searchParams.set("checkoutMethod",pendingCheckout.method);
+  redirect.searchParams.set("checkoutAuthReturn","1");
+  try{
+    const {error}=await authClient.auth.signInWithOAuth({
+      provider:"google",
+      options:{redirectTo:redirect.toString(),queryParams:{prompt:"select_account"}}
+    });
+    if(error)throw error;
+  }catch(error){
+    readerLoginStatus.textContent=error.message||"Não foi possível iniciar o login Google.";
+    button.disabled=false;
+  }
 });
 document.getElementById("readerCreateAccount").addEventListener("click",async()=>{
   const email=document.getElementById("readerLoginEmail").value.trim();
@@ -194,6 +233,15 @@ if(authClient){
   authClient.auth.onAuthStateChange((_event,session)=>{
     if(session&&pendingCheckout&&!checkoutModal.hidden&&readerPaymentPanel.hidden)showPaymentPanel(session);
   });
+  if(checkoutAuthReturn&&pendingCheckout){
+    authClient.auth.getSession().then(({data,error})=>{
+      if(error)throw error;
+      if(data.session)showPaymentPanel(data.session);
+      else readerLoginStatus.textContent="Conclua o login Google para continuar. O plano escolhido continua salvo.";
+    }).catch(()=>{
+      readerLoginStatus.textContent="Não foi possível recuperar a sessão. Tente entrar novamente nesta janela.";
+    });
+  }
 }
 load();
 window.addEventListener("pageshow",()=>{
