@@ -624,8 +624,10 @@ function renderWorksLibrary(){
   const index=publications.indexOf(item);
   const link=document.createElement('a');link.className='work-tile';link.href=item.href;
   const cover=document.createElement('div');cover.className='work-cover';
-  const img=document.createElement('img');img.src=index===1?'/api/romance-public-image/cover':(seloCovers[0]?.url||'');img.alt='Capa de '+item.title;img.loading='lazy';
-  if(index===0&&!img.src.endsWith('/')){cover.appendChild(img)}else if(index===0){const fallback=document.createElement('div');fallback.className='work-cover-fallback';fallback.innerHTML='ELFOARDO &amp;<br>HOMEM ESPETO';cover.appendChild(fallback)}else{cover.appendChild(img)}
+  const img=document.createElement('img');img.alt='Capa de '+item.title;img.loading='lazy';
+  if(index===0&&seloCovers[0]?.url){img.src=seloCovers[0].url;cover.appendChild(img)}
+  else if(index===0){const fallback=document.createElement('div');fallback.className='work-cover-fallback';fallback.innerHTML='ELFOARDO &amp;<br>HOMEM ESPETO';cover.appendChild(fallback)}
+  else{img.src='/api/romance-public-image/cover';cover.appendChild(img)}
   const name=document.createElement('span');name.textContent=item.title;
   link.append(cover,name);worksCarousel.appendChild(link);
  });
