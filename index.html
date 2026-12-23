@@ -129,27 +129,26 @@ animation:comicDrift 24s ease-in-out infinite alternate}
 #universos.section .universe{background-color:#261016;background-image:linear-gradient(135deg,#32131bdc,#1c0b11e8),radial-gradient(circle,#ffffff0a 0 1px,transparent 1.5px);background-size:auto,14px 14px}
 .universe-puller.is-opening{transition:transform .42s cubic-bezier(.2,.8,.2,1),filter .42s;transform:rotate(4deg) scale(1.01);transform-origin:100% 50%}
 
-/* Fundo inspirado na retícula e nos raios clássicos das HQs */
+/* Fundo de HQ sem raios: retícula discreta e imagem institucional abaixo do cabeçalho */
 body{position:relative;isolation:isolate;background:#190306}
-body:before{content:"";position:fixed;inset:-2%;z-index:-1;pointer-events:none;background:
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
 radial-gradient(circle at 50% 48%,transparent 0 13%,#16020535 55%,#100104a8 100%),
 radial-gradient(circle,#d91b252b 0 2px,transparent 2.7px) 0 0/22px 22px,
-repeating-conic-gradient(from -8deg at 50% 48%,transparent 0deg 12deg,#a80d1830 12.3deg 13.8deg,transparent 14.1deg 26deg),
 radial-gradient(ellipse at 50% 48%,#57070d 0%,#310408 62%,#170205 100%);
-background-blend-mode:normal,screen,normal,normal;animation:comicBurst 42s ease-in-out infinite alternate}
-.hero{background:
-radial-gradient(ellipse at 50% 48%,#5b080dcc 0%,#35070bdc 43%,#190306eF 100%)}
-.hero:before{opacity:.9;background:
+background-blend-mode:normal,screen,normal}
+.hero{background:radial-gradient(ellipse at 50% 48%,#5b080dcc 0%,#35070bdc 43%,#190306ef 100%)}
+.hero:before{opacity:.72;background:
 radial-gradient(circle,#ef303a35 0 1.4px,transparent 2px) 0 0/17px 17px,
-repeating-conic-gradient(from -8deg at 50% 48%,transparent 0deg 12deg,#c31a2530 12.3deg 13.8deg,transparent 14.1deg 26deg),
-radial-gradient(ellipse at 50% 48%,transparent 0 30%,#10010455 100%);
-animation:comicDrift 28s ease-in-out infinite alternate}
+radial-gradient(ellipse at 50% 48%,transparent 0 30%,#10010455 100%)}
 .section{background:linear-gradient(180deg,#1b080be8,#21070be8)}
 .about{background:linear-gradient(120deg,#21070bf0,#321016ed 52%,#1a070bf2)}
 footer{background:linear-gradient(180deg,#1a070bf5,#100306fa)}
-.universe{background-color:#211116;background-image:linear-gradient(135deg,#38151de8,#1c1118ed),radial-gradient(circle,#fff2 0 1px,transparent 1.5px)}
-@keyframes comicBurst{0%{background-position:center,0 0,0 0,center}100%{background-position:center,11px -8px,0 0,center}}
-@media(prefers-reduced-motion:reduce){body:before{animation:none!important}}
+.universe{background-color:#211116;background-image:linear-gradient(135deg,#38151de8,#1c0b11e8),radial-gradient(circle,#fff2 0 1px,transparent 1.5px)}
+#universos.section:before{background:radial-gradient(circle,#ef303a22 0 1px,transparent 1.7px) 0 0/18px 18px,linear-gradient(180deg,#25060bd9,#160306ed)}
+.hero-art{top:82px;bottom:0;inset-inline:0;z-index:0;opacity:.29;mix-blend-mode:screen;background-position:center 43%;background-size:cover;mask-image:linear-gradient(180deg,transparent 0%,#000 8%,#000 82%,transparent 100%)}
+.hero-content{z-index:2}.universe-puller{z-index:3}
+@media(max-width:800px){.hero-art{top:72px;opacity:.24;background-position:58% center}}
+@media(prefers-reduced-motion:reduce){.hero-art{animation:none!important}}
 
 
 .hero{background-color:#21070b;background-image:radial-gradient(ellipse at 52% 48%,#65101a 0%,#32070d 52%,#160306 100%)}
