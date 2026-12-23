@@ -15,7 +15,9 @@ export function json(data, status = 200) {
 export function getEnvironment(env, request) {
   const branch = String(env.CF_PAGES_BRANCH || "");
   const host = new URL(request.url).hostname;
-  const isPreview = branch ? branch !== "main" : host !== "taboas-city-comics.pages.dev";
+  // A non-production Pages hostname must always use Sandbox, even if the branch
+  // metadata is unexpectedly reported as "main".
+  const isPreview = host !== "taboas-city-comics.pages.dev" || (branch !== "" && branch !== "main");
 
   if (isPreview) {
     if (!env.ASAAS_API_KEY_SANDBOX) return { name: "sandbox", error: "A chave ASAAS_API_KEY_SANDBOX ainda não está configurada no ambiente Preview do Cloudflare." };
@@ -28,7 +30,7 @@ export function getEnvironment(env, request) {
 
 export async function authenticateReader(request) {
   const header = request.headers.get("Authorization") || "";
-  const match = header.match(/^Bearer\s+(.+)$/i);
+  const match = header.match(/^Bearer\\s+(.+)$/i);
   if (!match) return null;
   const response = await fetch(SUPABASE_URL + "/auth/v1/user", {
     headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: "Bearer " + match[1] }
@@ -73,7 +75,7 @@ export async function getActivePlan(env, planId) {
 }
 
 export function isIsoDate(value) {
-  return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value);
+  return typeof value === "string" && /^\\d{4}-\\d{2}-\\d{2}$/.test(value);
 }
 
 export function plusOneMonthAndGrace(dateString) {
@@ -100,7 +102,7 @@ export async function emailEntitlementKey(email, prefix = "billing:") {
 export function billingKeyPrefix(env, request) {
   const branch = String(env.CF_PAGES_BRANCH || "");
   const host = new URL(request.url).hostname;
-  const isPreview = branch ? branch !== "main" : host !== "taboas-city-comics.pages.dev";
+  const isPreview = host !== "taboas-city-comics.pages.dev" || (branch !== "" && branch !== "main");
   // Preview and Production share the app KV namespace; isolate all billing records.
   return isPreview ? "sandbox:billing:" : "billing:";
 }
