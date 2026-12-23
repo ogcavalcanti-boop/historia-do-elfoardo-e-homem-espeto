@@ -120,7 +120,7 @@ async function load(){
     if(!r.ok)throw new Error();
     const data=await r.json(),plans=data.plans||[];
     if(!plans.length){host.innerHTML="";status.textContent="Estamos preparando os planos de assinatura. Em breve você poderá escolher como apoiar a Selo Cavalcanti.";return}
-    host.innerHTML=plans.map(p=>'<article class="plan '+(p.highlight?"highlight":"")+'>'+(p.highlight?'<span class="ribbon">Destaque</span>':"")+'<h2>'+safe(p.name)+'</h2><p class="desc">'+safe(p.description)+'</p><div class="price">'+money(p.priceCents)+'</div><div class="period">por '+(p.interval==="YEARLY"?"ano":"mês")+'</div><ul class="features">'+p.features.map(x=>'<li>'+safe(x)+'</li>').join("")+'</ul><div class="checkout-actions"><button type="button" class="choose" onclick="window.startPlanCheckout(this)" data-checkout data-plan="'+safe(p.id)+'" data-method="PIX">Assinar com Pix</button><button type="button" class="choose secondary" onclick="window.startPlanCheckout(this)" data-checkout data-plan="'+safe(p.id)+'" data-method="CREDIT_CARD">Assinar com cartão</button></div></article>').join("");
+    host.innerHTML=plans.map(p=>'<article class="plan '+(p.highlight?"highlight":"")+'>'+(p.highlight?'<span class="ribbon">Destaque</span>':"")+'<h2>'+safe(p.name)+'</h2><p class="desc">'+safe(p.description)+'</p><div class="price">'+money(p.priceCents)+'</div><div class="period">por '+(p.interval==="YEARLY"?"ano":"mês")+'</div><ul class="features">'+p.features.map(x=>'<li>'+safe(x)+'</li>').join("")+'</ul><div class="checkout-actions"><button type="button" class="choose" data-checkout data-plan="'+safe(p.id)+'" data-method="PIX">Assinar com Pix</button><button type="button" class="choose secondary" data-checkout data-plan="'+safe(p.id)+'" data-method="CREDIT_CARD">Assinar com cartão</button></div></article>').join("");
     status.textContent="Escolha um plano e uma forma de pagamento. O Asaas abrirá a página segura para você concluir a contratação.";
     // Os botões também possuem acionamento direto para evitar falhas de delegação.
   }catch{
@@ -128,11 +128,6 @@ async function load(){
     status.textContent="Não foi possível carregar os planos agora. Tente novamente mais tarde.";
   }
 }
-
-window.startPlanCheckout=function(button){
-  if(!button||button.disabled)return;
-  continueCheckout(button.dataset.plan,button.dataset.method);
-};
 
 host.addEventListener("click",event=>{
   const button=event.target.closest("[data-checkout]");
