@@ -37,9 +37,25 @@
 <div class="panel-head"><div><div class="eyebrow">Primeira tela</div><h2>Arte de abertura</h2></div><span class="status" id="brandStatus"></span></div>
 <p>A abertura mantém a identidade visual básica da editora. O puxador é uma peça independente: você envia a imagem que aparece dentro do formato orgânico, sem precisar recortá-la.</p>
 <div class="grid">
+<article class="asset"><h3>Arte de abertura · Selo Cavalcanti</h3><div class="preview" id="heroPreview"><span>Fundo institucional ainda não enviado</span></div><label for="heroFile">Imagem panorâmica da editora</label><input id="heroFile" type="file" accept="image/png,image/jpeg,image/webp"><div class="hint">Use uma arte horizontal com bastante espaço negativo. Ela aparece suavemente atrás do título, sem competir com o texto.</div><button class="btn" id="heroSave">Salvar arte de abertura</button><div class="status" id="heroStatus" aria-live="polite"></div></article>
 <article class="asset"><h3>Imagem do puxador · Taboas City</h3><div class="preview" id="pullerPreview"><span>O puxador aparecerá em branco até você enviar uma imagem</span></div><label for="pullerFile">Imagem que invade a tela</label><input id="pullerFile" type="file" accept="image/png,image/jpeg,image/webp"><div class="hint">A imagem será recortada visualmente pelo formato orgânico do puxador. Envie a arte inteira; não precisa criar o recorte. Preferência por imagem vertical ou quadrada.</div><button class="btn" id="pullerSave">Salvar imagem do puxador</button><div class="status" id="pullerStatus" aria-live="polite"></div></article>
 <article class="asset"><h3>Fundo de Taboas City</h3><div class="preview" id="cityPreview"><span>Cenário de Taboas City ainda não enviado</span></div><label for="cityFile">Imagem do cenário</label><input id="cityFile" type="file" accept="image/png,image/jpeg,image/webp"><div class="hint">Esta imagem aparece atrás do texto ao lado das capas na seção de universos. É independente do fundo da primeira tela.</div><button class="btn" id="citySave">Salvar fundo da cidade</button><div class="status" id="cityStatus" aria-live="polite"></div></article>
 </div>
+</section>
+
+<section class="panel">
+<div class="eyebrow">Catálogo expansível</div><h2>Adicionar publicação ou universo</h2>
+<p>Cadastre novas histórias para aparecerem abaixo da publicação em destaque. O cadastro não altera a HQ existente.</p>
+<form id="publicationForm">
+<div class="grid">
+<div class="asset"><label for="pubTitle">Título da publicação</label><input id="pubTitle" maxlength="90" required placeholder="Nome da HQ ou livro"></div>
+<div class="asset"><label for="pubUniverse">Universo / coleção</label><input id="pubUniverse" maxlength="90" placeholder="Nome do universo"></div>
+<div class="asset"><label for="pubHref">Endereço da publicação</label><input id="pubHref" maxlength="180" required placeholder="/universos/nova-historia/"></div>
+<div class="asset"><label for="pubCover">URL da imagem de capa (opcional)</label><input id="pubCover" maxlength="400" placeholder="/api/comic-image/..."></div>
+<div class="asset" style="grid-column:1/-1"><label for="pubDescription">Sinopse curta</label><input id="pubDescription" maxlength="260" required placeholder="Uma apresentação breve da história."></div>
+</div>
+<div class="row" style="margin-top:14px"><button class="btn" type="submit" id="pubSave">Adicionar ao catálogo</button><span class="status" id="pubStatus" aria-live="polite"></span></div>
+</form><div id="pubList" class="cover-list"></div>
 </section>
 <section class="panel">
 <div class="eyebrow">Publicações em destaque</div><h2>Capas da pilha / carrossel</h2>
@@ -62,14 +78,21 @@ async function api(path,options={}){const headers=new Headers(options.headers||{
 function findLatest(type){return items.filter(item=>item.imageType===type).sort((a,b)=>String(b.createdAt||"").localeCompare(String(a.createdAt||"")))[0]}
 function showPreview(id,item,emptyText){const box=$(id);if(!box)return;box.innerHTML=item?'<img src="'+item.url+'" alt="Prévia da imagem">':'<span>'+emptyText+'</span>'}
 function render(){
+showPreview("heroPreview",findLatest("brand-hero"),"Fundo institucional ainda não enviado");
 showPreview("pullerPreview",findLatest("selo-puller"),"O puxador aparecerá em branco até você enviar uma imagem");
 showPreview("cityPreview",findLatest("selo-city-background"),"Cenário de Taboas City ainda não enviado");
 const covers=items.filter(item=>item.imageType==="selo-cover").sort((a,b)=>String(a.createdAt||"").localeCompare(String(b.createdAt||"")));
 $("coversList").innerHTML=covers.length?covers.map((item,index)=>'<article class="cover-item"><img src="'+item.url+'" alt="Capa '+(index+1)+'" loading="lazy"><strong>'+(index+1)+'. '+escapeHtml(item.title||"Capa da publicação")+'</strong><button class="btn danger" type="button" data-remove-cover="'+escapeHtml(item.id)+'">Remover capa</button></article>').join(""):'<div class="empty">Nenhuma capa adicionada. As imagens não serão puxadas automaticamente do painel das HQs: adicione aqui as capas que deseja exibir na homepage.</div>';
 document.querySelectorAll("[data-remove-cover]").forEach(button=>button.addEventListener("click",()=>removeImage(button.dataset.removeCover)));
 }
+
+let publications=[];
+async function loadPublications(){const response=await fetch('/api/publications',{cache:'no-store'});const data=await response.json();publications=data.publications||[];renderPublications()}
+function renderPublications(){const host=$('pubList');if(!host)return;host.innerHTML=publications.length?publications.map((p,i)=>'<article class="cover-item"><strong>'+escapeHtml(p.title)+'</strong><small>'+escapeHtml(p.universe||'Publicação')+'</small><button class="btn danger" type="button" data-pub-remove="'+i+'">Remover do catálogo</button></article>').join(''):'<div class="empty">Nenhuma publicação adicional cadastrada.</div>';host.querySelectorAll('[data-pub-remove]').forEach(btn=>btn.addEventListener('click',async()=>{publications.splice(Number(btn.dataset.pubRemove),1);await savePublications()}))}
+async function savePublications(){try{const result=await api('/api/admin/publications',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({publications})});publications=result.publications||publications;renderPublications();status($('pubStatus'),'Catálogo atualizado.','good')}catch(error){status($('pubStatus'),error.message,'bad')}}
+$('publicationForm').addEventListener('submit',async event=>{event.preventDefault();const title=$('pubTitle').value.trim(),universe=$('pubUniverse').value.trim(),href=$('pubHref').value.trim(),cover=$('pubCover').value.trim(),description=$('pubDescription').value.trim();if(!href.startsWith('/')||href.startsWith('//')){status($('pubStatus'),'Use um caminho interno começando com /.','bad');return}publications.push({title,universe,href,cover,description});await savePublications();$('publicationForm').reset()});
 async function loadItems(){const data=await api("/api/admin/list");items=data.items||[];render()}
-async function login(){secret=$("password").value;if(!secret){status($("loginStatus"),"Digite sua senha.","bad");return}status($("loginStatus"),"Verificando...");$("loginBtn").disabled=true;try{await loadItems();$("loginPanel").hidden=true;$("editor").hidden=false;status($("loginStatus"),"")}catch(error){secret="";status($("loginStatus"),error.message,"bad")}finally{$("loginBtn").disabled=false}}
+async function login(){secret=$("password").value;if(!secret){status($("loginStatus"),"Digite sua senha.","bad");return}status($("loginStatus"),"Verificando...");$("loginBtn").disabled=true;try{await loadItems();await loadPublications();$("loginPanel").hidden=true;$("editor").hidden=false;status($("loginStatus"),"")}catch(error){secret="";status($("loginStatus"),error.message,"bad")}finally{$("loginBtn").disabled=false}}
 $("loginBtn").addEventListener("click",login);$("password").addEventListener("keydown",event=>{if(event.key==="Enter")login()});
 async function upload(file,type,title,replaceType,statusId,button){
 if(!file){status($(statusId),"Escolha uma imagem primeiro.","bad");return}
@@ -85,6 +108,7 @@ render();status($(statusId),"Imagem salva na identidade da editora.","good");ret
 }catch(error){status($(statusId),error.message,"bad");return false}
 finally{button.disabled=false}
 }
+$("heroSave").addEventListener("click",()=>upload($("heroFile").files[0],"brand-hero","Arte de abertura Selo Cavalcanti","brand-hero","heroStatus",$("heroSave")));
 $("pullerSave").addEventListener("click",()=>upload($("pullerFile").files[0],"selo-puller","Imagem do puxador Taboas City","selo-puller","pullerStatus",$("pullerSave")));
 $("citySave").addEventListener("click",()=>upload($("cityFile").files[0],"selo-city-background","Fundo da seção Taboas City","selo-city-background","cityStatus",$("citySave")));
 $("coversForm").addEventListener("submit",async event=>{
