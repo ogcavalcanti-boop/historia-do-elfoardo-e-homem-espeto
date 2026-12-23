@@ -62,13 +62,13 @@ footer{background:#191d22;color:#bcb9b2;padding:36px 0 25px}.footer-top{display:
 <script>
 const menu=document.getElementById('menu'),nav=document.getElementById('nav');
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});
-const puller=document.getElementById('universePuller');let pullStart=null,pullOffset=0;
+const puller=document.getElementById('universePuller');let pullStart=null,pullOffset=0,draggedGesture=false;
 function openTaboas(){puller.classList.add('is-opening');setTimeout(()=>{window.location.href='/universos/taboas-city/'},680)}
-puller.addEventListener('pointerdown',event=>{pullStart={x:event.clientX,y:event.clientY};pullOffset=0;puller.classList.add('is-dragging');puller.setPointerCapture(event.pointerId)});
-puller.addEventListener('pointermove',event=>{if(!pullStart)return;const dx=Math.min(0,event.clientX-pullStart.x);pullOffset=dx;puller.style.setProperty('--pull-x',dx+'px')});
-function finishPull(){if(!pullStart)return;puller.classList.remove('is-dragging');const threshold=Math.min(170,puller.clientWidth*.28);if(pullOffset < -threshold){openTaboas()}else{puller.style.setProperty('--pull-x','0px')}pullStart=null;pullOffset=0}
+puller.addEventListener('pointerdown',event=>{pullStart={x:event.clientX,y:event.clientY};pullOffset=0;draggedGesture=false;puller.classList.add('is-dragging');puller.setPointerCapture(event.pointerId)});
+puller.addEventListener('pointermove',event=>{if(!pullStart)return;const dx=Math.min(0,event.clientX-pullStart.x);pullOffset=dx;if(Math.abs(dx)>7)draggedGesture=true;puller.style.setProperty('--pull-x',dx+'px')});
+function finishPull(){if(!pullStart)return;puller.classList.remove('is-dragging');const threshold=Math.min(170,puller.clientWidth*.28);if(pullOffset < -threshold){openTaboas()}else{puller.style.setProperty('--pull-x','0px')}pullStart=null;pullOffset=0;setTimeout(()=>{draggedGesture=false},120)}
 puller.addEventListener('pointerup',finishPull);puller.addEventListener('pointercancel',finishPull);
-puller.addEventListener('click',event=>{if(Math.abs(pullOffset)<8)openTaboas()});
+puller.addEventListener('click',event=>{if(draggedGesture){event.preventDefault();return}openTaboas()});
 puller.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openTaboas()}});
 
 document.getElementById('year').textContent=new Date().getFullYear();
