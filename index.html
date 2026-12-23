@@ -276,18 +276,17 @@ footer{background:linear-gradient(180deg,#1a070bf5,#100306fa)}
 </section>
 <main>
 <section class="section wrap" id="universos">
-<div class="section-heading"><div><div class="eyebrow">Catálogo editorial</div><h2>Universos para descobrir.</h2></div><p class="section-note">Cada publicação abre as portas para um mundo próprio. Conheça as histórias que fazem parte da Selo Cavalcanti.</p></div>
-<article class="universe">
-<div class="covers-side"><div class="covers-title">Publicação em destaque · Capas</div>
-<div class="cover-stage" id="coverStage" aria-label="Carrossel de capas de Elfoardo e Homem Espeto">
+<div class="section-heading"><div><div class="eyebrow">Catálogo editorial</div><h2>CONHEÇA NOSSAS OBRAS</h2></div><p class="section-note">Cada publicação abre as portas para um mundo próprio. Conheça as histórias que fazem parte da Selo Cavalcanti.</p></div>
+<article class="universe" id="featuredPublication">
+<div class="covers-side"><div class="covers-title" id="publicationCoverLabel">Publicação em destaque · Capas</div>
+<div class="cover-stage" id="coverStage" aria-label="Capas das obras da Selo Cavalcanti">
 <a class="cover-card back" id="coverBack" href="/universos/taboas-city/" aria-label="Abrir publicação Elfoardo e Homem Espeto"><div class="cover-placeholder">Elfoardo &amp;<br>Homem Espeto<small>CAPÍTULO 02</small></div></a>
 <a class="cover-card front" id="coverFront" href="/universos/taboas-city/" aria-label="Abrir publicação Elfoardo e Homem Espeto"><div class="cover-placeholder">Elfoardo &amp;<br>Homem Espeto<small>CAPÍTULO 01</small></div></a>
 </div>
-<div class="cover-controls"><button class="arrow" id="prevCovers" aria-label="Capa anterior">←</button><span class="cover-count" id="coverCount">01 / 02</span><button class="arrow" id="nextCovers" aria-label="Próxima capa">→</button></div>
+<div class="cover-controls"><button class="arrow" id="prevCovers" aria-label="Obra anterior">←</button><span class="cover-count" id="coverCount">01 / 02</span><button class="arrow" id="nextCovers" aria-label="Próxima obra">→</button></div>
 </div>
-<div class="universe-info"><div class="universe-scene" id="universeScene"></div><div class="universe-copy"><div class="eyebrow">Universo · Taboas City</div><h3>Elfoardo &amp;<br>Homem Espeto</h3><p>Em uma cidade cheia de contrastes, heróis, figuras improváveis e forças que agem nos bastidores se cruzam em uma história de aventura, mistério e conflitos. Conheça a primeira publicação da Selo Cavalcanti.</p><div class="tags"><span>Quadrinhos</span><span>Super-heróis</span><span>Suspense</span></div><a class="button" href="/universos/taboas-city/">Entrar na história</a></div></div>
+<div class="universe-info"><div class="universe-scene" id="universeScene"></div><div class="universe-copy" id="publicationCopy"><div class="eyebrow">Universo · Taboas City</div><h3>Elfoardo &amp;<br>Homem Espeto</h3><p>Em uma cidade cheia de contrastes, heróis, figuras improváveis e forças que agem nos bastidores se cruzam em uma história de aventura, mistério e conflitos. Conheça a primeira publicação da Selo Cavalcanti.</p><div class="tags"><span>Quadrinhos</span><span>Super-heróis</span><span>Suspense</span></div><a class="button" href="/universos/taboas-city/">Entrar na história</a></div></div>
 </article>
-<section class="story-carousel-wrap" aria-label="Carrossel com todas as histórias"><div class="story-carousel-heading"><div><div class="eyebrow">Biblioteca de histórias</div><h3>Explore todas as publicações.</h3></div><div class="story-carousel-controls"><button class="arrow" id="storyPrev" type="button" aria-label="História anterior">←</button><span class="cover-count" id="storyCount">01 / 01</span><button class="arrow" id="storyNext" type="button" aria-label="Próxima história">→</button></div></div><div class="other-publications story-track" id="otherPublications" aria-label="Todas as histórias"></div></section>
 </section>
 <section class="about" id="editora"><div class="wrap about-grid"><div><div class="eyebrow">Selo Cavalcanti</div><h2>Uma editora.<br>Muitas formas de contar.</h2></div><div class="about-copy">A Selo Cavalcanti é uma editora independente dedicada à criação e publicação de histórias originais. Cada obra tem liberdade para construir sua própria linguagem, estética e universo — dos quadrinhos aos livros, da aventura ao suspense.<div class="principles"><div class="principle"><strong>Identidade própria</strong><span>Cada publicação tem seu estilo, seu ritmo e seu mundo.</span></div><div class="principle"><strong>Criação original</strong><span>Personagens e narrativas desenvolvidos com personalidade.</span></div></div></div></div></section>
 </main>
@@ -472,51 +471,53 @@ window.addEventListener('pageshow',resetPuller);
 window.addEventListener('pagehide',()=>{if(openTimer)clearTimeout(openTimer)});
 
 document.getElementById('year').textContent=new Date().getFullYear();
-let seloCovers=[],activeCover=0,coverTimer=null;
+let seloCovers=[],activeCover=0,coverTimer=null,publicationIndex=0,publicationTimer=null;
 let frontCard=document.getElementById('coverFront'),backCard=document.getElementById('coverBack');
+const publications=[
+ {title:'Elfoardo & Homem Espeto',eyebrow:'Universo · Taboas City',description:'Em uma cidade cheia de contrastes, heróis, figuras improváveis e forças que agem nos bastidores se cruzam em uma história de aventura, mistério e conflitos. Conheça a primeira publicação da Selo Cavalcanti.',tags:['Quadrinhos','Super-heróis','Suspense'],href:'/universos/taboas-city/',button:'Entrar na história',coverLabel:'Publicação em destaque · Capas'},
+ {title:'Antes Que Você Fosse Embora',eyebrow:'Romance · Selo Cavalcanti',description:'Gabriel Martins aprendeu a manter a vida sob controle e o coração à distância. Helena Duarte ainda encontra beleza nas pequenas coisas. Em uma cafeteria, numa tarde chuvosa, os caminhos dos dois se cruzam — e o que parecia casual começa a se tornar impossível de ignorar. Um romance sobre recomeços, vulnerabilidade e a coragem de amar.',tags:['Romance','Recomeços','Emocional'],href:'/universos/antes-que-voce-fosse-embora/',button:'Conhecer o livro',coverLabel:'Livro em destaque · Capa'}
+];
 function fillCover(card,item,fallbackNumber){
-const label=item?.title||('Capítulo '+String(item?.chapter||fallbackNumber).padStart(2,'0'));
-card.innerHTML=item?'<img src="'+item.url+'" alt="'+label.replace(/"/g,'&quot;')+'" loading="lazy">':'<div class="cover-placeholder">Elfoardo &amp;<br>Homem Espeto<small>'+label+'</small></div>';
-card.setAttribute('aria-label','Abrir '+label);
+ const label=item?.title||('Capítulo '+String(item?.chapter||fallbackNumber).padStart(2,'0'));
+ card.innerHTML=item?'<img src="'+item.url+'" alt="'+label.replace(/"/g,'&quot;')+'" loading="lazy">':'<div class="cover-placeholder">Elfoardo &amp;<br>Homem Espeto<small>'+label+'</small></div>';
+ card.setAttribute('aria-label','Abrir '+label);
 }
 function renderCoverStack(swapRoles=false){
-const total=seloCovers.length;
-if(swapRoles)[frontCard,backCard]=[backCard,frontCard];
-const front=total?seloCovers[activeCover%total]:null;
-const back=total>1?seloCovers[(activeCover+1)%total]:null;
-fillCover(frontCard,front,1);fillCover(backCard,back,2);
-frontCard.className='cover-card front';backCard.className='cover-card back';
-const movable=total>1;
-document.getElementById('prevCovers').disabled=!movable;
-document.getElementById('nextCovers').disabled=!movable;
-document.getElementById('coverCount').textContent=total?String(activeCover+1).padStart(2,'0')+' / '+String(total).padStart(2,'0'):'01 / 02';
+ if(swapRoles)[frontCard,backCard]=[backCard,frontCard];
+ const book=publicationIndex===1;
+ const total=book?1:seloCovers.length;
+ const front=book?{title:'Antes Que Você Fosse Embora',url:'/api/romance-public-image/cover'}:(total?seloCovers[activeCover%total]:null);
+ const back=book?front:(total>1?seloCovers[(activeCover+1)%total]:null);
+ fillCover(frontCard,front,book?'CAPA DO LIVRO':1);fillCover(backCard,back,2);
+ const href=publications[publicationIndex].href;
+ [frontCard,backCard].forEach(card=>{card.href=href;card.setAttribute('aria-label','Abrir '+publications[publicationIndex].title)});
+ frontCard.className='cover-card front';backCard.className='cover-card back';
+ document.getElementById('prevCovers').disabled=publications.length<2;
+ document.getElementById('nextCovers').disabled=publications.length<2;
+ document.getElementById('coverCount').textContent=book?'02 / 02':(total?String(activeCover+1).padStart(2,'0')+' / 02':'01 / 02');
 }
-function stepCover(direction=1){if(seloCovers.length<2)return;activeCover=(activeCover+direction+seloCovers.length)%seloCovers.length;renderCoverStack(true)}
-function startCoverRotation(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||seloCovers.length<2)return;clearInterval(coverTimer);coverTimer=setInterval(()=>stepCover(1),5200)}
-document.getElementById('prevCovers').addEventListener('click',()=>{stepCover(-1);startCoverRotation()});
-document.getElementById('nextCovers').addEventListener('click',()=>{stepCover(1);startCoverRotation()});
-document.getElementById('coverStage').addEventListener('mouseenter',()=>clearInterval(coverTimer));
-document.getElementById('coverStage').addEventListener('mouseleave',startCoverRotation);
-document.getElementById('coverStage').addEventListener('focusin',()=>clearInterval(coverTimer));
-document.getElementById('coverStage').addEventListener('focusout',startCoverRotation);
-
-let storyItems=[{title:'Elfoardo & Homem Espeto',universe:'Universo · Taboas City',description:'Heróis, figuras improváveis e forças que agem nos bastidores em uma aventura de mistério e conflitos.',href:'/universos/taboas-city/',cover:''},{title:'Antes Que Você Fosse Embora',universe:'Romance · Selo Cavalcanti',description:'Uma cafeteria, uma tarde chuvosa e duas pessoas que descobrem que alguns encontros mudam tudo.',href:'/universos/antes-que-voce-fosse-embora/',cover:''}],storyTimer=null,storyIndex=0;
-function renderStoryCarousel(){
- const host=document.getElementById('otherPublications');if(!host)return;host.innerHTML='';
- storyItems.forEach((item,index)=>{const card=document.createElement('a');card.className='publication-card';card.href=item.href;card.setAttribute('aria-label','Abrir '+item.title);card.innerHTML='<small></small><h3></h3><p></p><span class="publication-link">Conhecer história ↗</span>';card.querySelector('small').textContent=item.universe||'Publicação Selo Cavalcanti';card.querySelector('h3').textContent=item.title;card.querySelector('p').textContent=item.description||'Uma nova história da Selo Cavalcanti.';if(item.cover)card.style.backgroundImage='linear-gradient(0deg,#120408ed,transparent 100%),url("'+String(item.cover).replace(/"/g,'')+'")';else if(index===0)card.classList.add('story-featured');host.appendChild(card)});
- const count=document.getElementById('storyCount');if(count)count.textContent=String(Math.min(storyIndex+1,storyItems.length)).padStart(2,'0')+' / '+String(storyItems.length).padStart(2,'0');
- const track=host;const prev=document.getElementById('storyPrev'),next=document.getElementById('storyNext');if(prev)prev.disabled=storyItems.length<2;if(next)next.disabled=storyItems.length<2;
+function renderPublication(){
+ const item=publications[publicationIndex],copy=document.getElementById('publicationCopy');
+ copy.innerHTML='<div class="eyebrow"></div><h3></h3><p></p><div class="tags"></div><a class="button"></a>';
+ copy.querySelector('.eyebrow').textContent=item.eyebrow;
+ copy.querySelector('h3').textContent=item.title;
+ copy.querySelector('p').textContent=item.description;
+ const tags=copy.querySelector('.tags');item.tags.forEach(tag=>{const span=document.createElement('span');span.textContent=tag;tags.appendChild(span)});
+ const link=copy.querySelector('.button');link.href=item.href;link.textContent=item.button;
+ document.getElementById('publicationCoverLabel').textContent=item.coverLabel;
+ const scene=document.getElementById('universeScene');scene.style.backgroundImage=publicationIndex===1?'linear-gradient(145deg,#49383cbb,#21171be8),url("/api/romance-public-image/background")':'';
+ scene.style.backgroundColor=publicationIndex===1?'#49383c':'';
+ activeCover=0;renderCoverStack();
 }
-function moveStory(direction=1){const host=document.getElementById('otherPublications');if(!host||storyItems.length<2)return;storyIndex=(storyIndex+direction+storyItems.length)%storyItems.length;const card=host.children[storyIndex];if(card)host.scrollTo({left:card.offsetLeft-host.offsetLeft,behavior:'smooth'});const count=document.getElementById('storyCount');if(count)count.textContent=String(storyIndex+1).padStart(2,'0')+' / '+String(storyItems.length).padStart(2,'0')}
-function startStoryRotation(){clearInterval(storyTimer);if(storyItems.length>1&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)storyTimer=setInterval(()=>moveStory(1),6000)}
-document.getElementById('storyPrev').addEventListener('click',()=>{moveStory(-1);startStoryRotation()});document.getElementById('storyNext').addEventListener('click',()=>{moveStory(1);startStoryRotation()});
-document.getElementById('otherPublications').addEventListener('mouseenter',()=>clearInterval(storyTimer));document.getElementById('otherPublications').addEventListener('mouseleave',startStoryRotation);
-async function loadOtherPublications(){
- try{const response=await fetch('/api/publications',{cache:'no-store'});if(response.ok){const data=await response.json();const entries=(data.publications||[]).filter(x=>x&&x.title&&x.href);storyItems=storyItems.concat(entries)}}
- catch(error){console.warn('Catálogo adicional indisponível',error)}
- renderStoryCarousel();startStoryRotation();
-}
-loadOtherPublications();
+function stepPublication(direction=1){publicationIndex=(publicationIndex+direction+publications.length)%publications.length;renderPublication();startPublicationRotation()}
+function stepCover(direction=1){if(publicationIndex===1||seloCovers.length<2)return;activeCover=(activeCover+direction+seloCovers.length)%seloCovers.length;renderCoverStack(true)}
+function startPublicationRotation(){clearInterval(publicationTimer);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)publicationTimer=setInterval(()=>stepPublication(1),7500)}
+document.getElementById('prevCovers').addEventListener('click',()=>stepPublication(-1));
+document.getElementById('nextCovers').addEventListener('click',()=>stepPublication(1));
+document.getElementById('featuredPublication').addEventListener('mouseenter',()=>clearInterval(publicationTimer));
+document.getElementById('featuredPublication').addEventListener('mouseleave',startPublicationRotation);
+document.getElementById('featuredPublication').addEventListener('focusin',()=>clearInterval(publicationTimer));
+document.getElementById('featuredPublication').addEventListener('focusout',startPublicationRotation);
 fetch('/api/gallery').then(r=>r.ok?r.json():null).then(data=>{const all=data?.items||[];
 const pullerImage=all.find(x=>x.imageType==='selo-puller');
 const city=all.find(x=>x.imageType==='selo-city-background');
@@ -524,7 +525,7 @@ const heroArt=all.find(x=>x.imageType==='brand-hero');if(heroArt){document.getEl
 if(pullerImage){document.getElementById('pullerSurface').innerHTML='<img src="'+pullerImage.url+'" alt="Arte do universo Taboas City">'}
 if(city){document.getElementById('universeScene').style.backgroundImage='url("'+city.url+'")'}
 seloCovers=all.filter(x=>x.imageType==='selo-cover').sort((a,b)=>String(a.createdAt||'').localeCompare(String(b.createdAt||'')));
-renderCoverStack();startCoverRotation();
-}).catch(()=>{renderCoverStack()});
+renderCoverStack();renderPublication();startPublicationRotation();
+}).catch(()=>{renderCoverStack();renderPublication();startPublicationRotation()});
 </script>
 </body></html>
