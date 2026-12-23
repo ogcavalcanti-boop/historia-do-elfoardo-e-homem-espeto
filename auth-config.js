@@ -1,7 +1,5 @@
-/* Configuração pública do login da Selo Cavalcanti.
-   Preencha com Project URL e anon/public key do Supabase.
-   A chave anon/public é própria para o navegador; NUNCA coloque service_role aqui. */
+/* Chaves públicas do Supabase. Nunca colocar service_role ou segredos aqui. */
 window.SELO_AUTH_CONFIG = {
-  url: "https://SEU_PROJETO.supabase.co",
-  anonKey: "SUA_CHAVE_ANON_PUBLIC"
+  url: "https://ezehejcnkhrwaraknkpe.supabase.co",
+  anonKey: "sb_publishable_NwLzgG1KJcAatmghPI25cA_PgsIVXX3"
 };
