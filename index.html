@@ -361,7 +361,8 @@ authOverlay.addEventListener('click',event=>{if(event.target===authOverlay)close
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!authOverlay.hidden)closeAuth()});
 let currentReaderUser=null,currentReaderSession=null;
 function renderAuthSession(session){
- const user=session?.user;currentReaderUser=user||null;currentReaderSession=session||null;authForms.hidden=!!user;authUser.hidden=!user;accountBtn.textContent=user?'Meu perfil':'Entrar';
+ const user=session?.user;const isCEO=String(user?.email||'').trim().toLowerCase()==='og.cavalcanti@gmail.com';currentReaderUser=user||null;currentReaderSession=session||null;authForms.hidden=!!user;authUser.hidden=!user;accountBtn.textContent=user?(isCEO?'CEO · Meu perfil':'Meu perfil'):'Entrar';
+ const profileKicker=document.querySelector('.profile-kicker');if(profileKicker)profileKicker.textContent=isCEO?'PERFIL DO CEO':'SEU PERFIL DE LEITOR';
  const googleButton=document.getElementById('authGoogle'),divider=document.querySelector('.auth-divider'),intro=document.querySelector('.auth-intro'),title=document.getElementById('authTitle');
  [googleButton,divider,intro].forEach(el=>{if(el)el.style.display=user?'none':''});
  if(title)title.textContent=user?'Seu perfil de leitor.':'Entre para acompanhar suas histórias.';
@@ -376,6 +377,14 @@ async function loadMembershipStatus(session){
   const response=await fetch('/api/billing/status',{headers:{Authorization:'Bearer '+session.access_token},cache:'no-store'});
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(data.error||'Não foi possível consultar a assinatura.');
+  const membershipLink=document.querySelector('.membership-link');
+  if(data.isCEO){
+   seal.textContent='CEO · ACESSO TOTAL';
+   detail.textContent='Conta oficial da editora. Acesso liberado a todos os livros, universos, conteúdos exclusivos e benefícios de todos os planos.';
+   if(membershipLink)membershipLink.hidden=true;
+   return;
+  }
+  if(membershipLink)membershipLink.hidden=false;
   if(data.active){
    seal.textContent='ASSINANTE '+String(data.plan||'').toUpperCase();
    const until=data.activeUntil?new Date(data.activeUntil).toLocaleDateString('pt-BR'):'';
