@@ -86,3 +86,12 @@ export function plusOneMonthAndGrace(dateString) {
   const next = new Date(Date.UTC(nextYear, normalizedMonth, Math.min(day, lastDay) + 5));
   return next.toISOString();
 }
+
+
+export async function emailEntitlementKey(email) {
+  const normalized = String(email || "").trim().toLowerCase();
+  const bytes = new TextEncoder().encode(normalized);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+  return "billing:entitlement-email:" + hash;
+}
