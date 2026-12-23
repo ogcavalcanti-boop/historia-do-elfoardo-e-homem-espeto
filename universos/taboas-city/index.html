@@ -206,4 +206,5 @@ const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecti
 function scrollEffects(){const y=window.scrollY,doc=document.documentElement;const max=doc.scrollHeight-window.innerHeight;$("progress").style.width=(max>0?y/max*100:0)+"%";document.querySelectorAll("[data-parallax]").forEach(el=>{const v=Number(el.dataset.parallax);el.style.transform="translateY("+(y*v)+"px)"});document.querySelectorAll(".character-scene").forEach((el)=>{const r=el.getBoundingClientRect();const mid=window.innerHeight/2;const p=(mid-r.top)/Math.max(1,r.height);el.style.setProperty("--scroll-progress",Math.max(0,Math.min(1,p)))})}
 window.addEventListener("scroll",scrollEffects,{passive:true});scrollEffects();loadGallery();
 </script>
+<script src="/site-style.js" defer></script>
 </body></html>
