@@ -7,8 +7,10 @@ O projeto **Selo Cavalcanti** já existe e está ativo. Não crie outro projeto 
 
 ## 2. URL de retorno do site
 No Supabase, abra **Authentication → URL Configuration** e configure:
-- **Site URL:** `https://taboas-city-comics.pages.dev`
-- **Redirect URLs:** `https://taboas-city-comics.pages.dev/**`
+- **Site URL:** `https://taboas-city-comics.pages.dev` (mantenha este endereço como Produção).
+- **Redirect URLs:** adicione os dois endereços:
+  - `https://taboas-city-comics.pages.dev/**`
+  - `https://feature-asaas-checkout.taboas-city-comics.pages.dev/**` (Preview de homologação; necessário para o login Google retornar à página de assinaturas no Sandbox).
 
 O botão Google foi ajustado para retornar sempre ao endereço oficial publicado, mesmo quando a página é aberta em ambiente local.
 
