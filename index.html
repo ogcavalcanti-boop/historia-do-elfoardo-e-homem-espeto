@@ -210,6 +210,35 @@ footer{background:linear-gradient(180deg,#1a070bf5,#100306fa)}
  .hero-art{inset:72px 0 0!important;opacity:.24!important;background-position:58% center!important}
 }
 
+
+.account-btn{border:1px solid #c9a57488;background:#c9a574;color:#1b090d;padding:11px 16px;font:800 9px "Manrope";letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.account-btn:hover{filter:brightness(1.08)}
+.auth-overlay{position:fixed;inset:0;z-index:100;background:#090306d9;backdrop-filter:blur(9px);display:grid;place-items:center;padding:20px}
+.auth-overlay[hidden]{display:none}
+.auth-dialog{position:relative;width:min(100%,450px);padding:38px;background:linear-gradient(145deg,#2a1118,#171014);border:1px solid #ffffff28;box-shadow:0 28px 90px #0009;color:#f3ece5}
+.auth-close{position:absolute;right:16px;top:12px;border:0;background:transparent;color:#cfc2bb;font-size:28px;cursor:pointer}
+.auth-mark{width:42px;height:42px;border:1px solid #c9a574;display:grid;place-items:center;color:#e3c18f;font:700 18px "Playfair Display";transform:rotate(-6deg);margin-bottom:22px}
+.auth-kicker{font:800 9px "Manrope";letter-spacing:.2em;color:#c9a574}
+.auth-dialog h2{font:700 32px/1.1 "Playfair Display";margin:12px 0}
+.auth-intro{color:#b9aeb0;font-size:12px;line-height:1.7;margin:0 0 22px}
+.auth-google,.auth-primary,.auth-secondary{width:100%;min-height:46px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;font:800 10px "Manrope";letter-spacing:.08em}
+.auth-google{background:#f7f3ef;border:1px solid #ddd;color:#292329}
+.google-g{font:800 17px Arial;color:#4285f4}
+.auth-divider{display:flex;align-items:center;gap:12px;margin:19px 0;color:#94878b;font-size:9px;text-transform:uppercase;letter-spacing:.12em}
+.auth-divider:before,.auth-divider:after{content:"";height:1px;background:#ffffff24;flex:1}
+.auth-label{display:block;color:#d4c5bd;font:800 9px "Manrope";letter-spacing:.12em;text-transform:uppercase;margin:14px 0 7px}
+.auth-input{width:100%;height:44px;background:#100b0e;border:1px solid #ffffff30;color:#fff;padding:0 12px;outline:none}
+.auth-input:focus{border-color:#c9a574}
+.auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.auth-primary{background:#c9a574;color:#1a0b0d;border:1px solid #c9a574}
+.auth-secondary{background:transparent;color:#eee1d8;border:1px solid #ffffff38}
+.auth-forgot{display:block;margin:14px auto 0;background:none;border:0;color:#c9a574;font-size:10px;text-decoration:underline;cursor:pointer}
+.auth-message{min-height:20px;color:#e7c58f;font-size:11px;line-height:1.5;margin:12px 0 0}
+.auth-terms{color:#8f8587;font-size:9px;line-height:1.6;margin:15px 0 0}
+.auth-user{padding:14px;background:#ffffff0b;border:1px solid #ffffff24}
+.auth-user p{font-size:12px;overflow-wrap:anywhere}
+@media(max-width:800px){.account-btn{padding:9px 12px}.auth-dialog{padding:28px 22px}.auth-dialog h2{font-size:28px}}
+
 </style>
 </head>
 <body>
@@ -218,7 +247,7 @@ footer{background:linear-gradient(180deg,#1a070bf5,#100306fa)}
 <header class="wrap">
 <a class="brand" href="/" aria-label="Selo Cavalcanti"><span class="brand-mark">SC</span><span>SELO CAVALCANTI</span></a>
 <button class="menu" id="menu" aria-expanded="false" aria-label="Abrir menu">Menu</button>
-<nav id="nav"><a href="#universos">Universos</a><a href="#editora">A editora</a></nav>
+<nav id="nav"><a href="#universos">Universos</a><a href="#editora">A editora</a><button class="account-btn" id="accountBtn" type="button">Entrar</button></nav>
 </header>
 <div class="hero-content">
 <div class="hero-kicker">Editora independente</div>
@@ -251,7 +280,36 @@ footer{background:linear-gradient(180deg,#1a070bf5,#100306fa)}
 <section class="about" id="editora"><div class="wrap about-grid"><div><div class="eyebrow">Selo Cavalcanti</div><h2>Uma editora.<br>Muitas formas de contar.</h2></div><div class="about-copy">A Selo Cavalcanti é uma editora independente dedicada à criação e publicação de histórias originais. Cada obra tem liberdade para construir sua própria linguagem, estética e universo — dos quadrinhos aos livros, da aventura ao suspense.<div class="principles"><div class="principle"><strong>Identidade própria</strong><span>Cada publicação tem seu estilo, seu ritmo e seu mundo.</span></div><div class="principle"><strong>Criação original</strong><span>Personagens e narrativas desenvolvidos com personalidade.</span></div></div></div></div></section>
 </main>
 <footer><div class="wrap"><div class="footer-top"><div class="footer-brand">Selo Cavalcanti<small>EDITORA INDEPENDENTE</small></div><div class="footer-links"><div class="footer-group"><strong>Institucional</strong><a href="#editora">Sobre a editora</a><a href="/termos/">Termos de uso</a><a href="/privacidade/">Privacidade e segurança</a><a href="/admin-selo.html">Área do editor</a></div><div class="footer-group"><strong>Publicações</strong><a href="/universos/taboas-city/">Elfoardo &amp; Homem Espeto</a></div><div class="footer-group"><strong>Redes sociais</strong><span>Perfis oficiais em breve</span></div></div></div><div class="footer-bottom"><span>© <span id="year"></span> Selo Cavalcanti. Todos os direitos reservados.</span><a href="#inicio">Voltar ao topo ↑</a></div></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/auth-config.js"></script>
 <script>
+
+const authOverlay=document.getElementById('authOverlay'),authMessage=document.getElementById('authMessage'),authForms=document.getElementById('authForms'),authUser=document.getElementById('authUser'),accountBtn=document.getElementById('accountBtn');
+let authClient=null;
+function showAuthMessage(message){authMessage.textContent=message}
+function openAuth(){authOverlay.hidden=false;document.body.style.overflow='hidden';showAuthMessage('');document.getElementById('authEmail').focus()}
+function closeAuth(){authOverlay.hidden=true;document.body.style.overflow=''}
+accountBtn.addEventListener('click',openAuth);
+document.getElementById('authClose').addEventListener('click',closeAuth);
+authOverlay.addEventListener('click',event=>{if(event.target===authOverlay)closeAuth()});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!authOverlay.hidden)closeAuth()});
+function renderAuthSession(session){const user=session?.user;authForms.hidden=!!user;authUser.hidden=!user;accountBtn.textContent=user?'Minha conta':'Entrar';if(user)document.getElementById('authUserEmail').textContent=user.email||'Conta conectada';}
+async function setupReaderAuth(){
+ const config=window.SELO_AUTH_CONFIG||{};
+ if(!config.url||!config.anonKey||config.url.includes('SEU_PROJETO')||config.anonKey.includes('SUA_CHAVE')){showAuthMessage('A área de contas está preparada. Falta conectar o projeto de autenticação da editora.');return}
+ if(!window.supabase?.createClient){showAuthMessage('Não foi possível carregar o serviço de contas. Atualize a página.');return}
+ authClient=window.supabase.createClient(config.url,config.anonKey);
+ const {data:{session}}=await authClient.auth.getSession();renderAuthSession(session);
+ authClient.auth.onAuthStateChange((_event,nextSession)=>renderAuthSession(nextSession));
+}
+function readerCredentials(){return {email:document.getElementById('authEmail').value.trim(),password:document.getElementById('authPassword').value}}
+document.getElementById('authSignUp').addEventListener('click',async()=>{if(!authClient)return showAuthMessage('A configuração das contas ainda não foi concluída.');const {email,password}=readerCredentials();if(!email||password.length<6)return showAuthMessage('Informe um e-mail válido e uma senha com pelo menos 6 caracteres.');const {data,error}=await authClient.auth.signUp({email,password});showAuthMessage(error?error.message:(data.session?'Conta criada com sucesso!':'Enviamos um link de confirmação para seu e-mail.'))});
+document.getElementById('authSignIn').addEventListener('click',async()=>{if(!authClient)return showAuthMessage('A configuração das contas ainda não foi concluída.');const {email,password}=readerCredentials();const {data,error}=await authClient.auth.signInWithPassword({email,password});if(error)return showAuthMessage('Não foi possível entrar. Confira seu e-mail e senha.');renderAuthSession(data.session);showAuthMessage('Você entrou na sua conta.')});
+document.getElementById('authGoogle').addEventListener('click',async()=>{if(!authClient)return showAuthMessage('O login Google ainda precisa ser conectado no painel de autenticação.');const {error}=await authClient.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.origin}});if(error)showAuthMessage(error.message)});
+document.getElementById('authForgot').addEventListener('click',async()=>{if(!authClient)return showAuthMessage('A configuração das contas ainda não foi concluída.');const email=document.getElementById('authEmail').value.trim();if(!email)return showAuthMessage('Digite seu e-mail primeiro.');const {error}=await authClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+'/redefinir-senha.html'});showAuthMessage(error?'Não foi possível enviar o e-mail de recuperação.':'Se o endereço estiver cadastrado, você receberá um link para redefinir a senha.')});
+document.getElementById('authLogout').addEventListener('click',async()=>{if(authClient)await authClient.auth.signOut();renderAuthSession(null);showAuthMessage('Você saiu da sua conta.')});
+setupReaderAuth();
+
 const menu=document.getElementById('menu'),nav=document.getElementById('nav');
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});
 const puller=document.getElementById('universePuller');let pullStart=null,pullAngle=0,draggedGesture=false,universeOpening=false,openTimer=null;
