@@ -27,7 +27,7 @@
     <button class="auth-close" id="checkoutClose" type="button" aria-label="Fechar">×</button>
     <section id="readerLoginPanel">
       <h2 id="checkoutModalTitle">Entre para continuar</h2>
-      <p>Faça login aqui mesmo. Você não será enviado para outra página e sua escolha de plano será mantida.</p>
+      <p>Faça login para continuar. Assim que sua conta for confirmada, abriremos diretamente o pagamento seguro da Asaas.</p>
       <form id="readerLoginForm">
         <label for="readerLoginEmail">E-mail da sua conta</label>
         <input id="readerLoginEmail" type="email" autocomplete="email" required>
@@ -41,22 +41,6 @@
         </div>
       </form>
     </section>
-    <section id="readerPaymentPanel" hidden>
-      <h2>Dados para pagamento</h2>
-      <p>O pagamento será associado à conta de leitor abaixo.</p>
-      <p id="checkoutAccount" style="font-weight:800;overflow-wrap:anywhere"></p>
-      <form id="checkoutForm">
-        <label for="checkoutCpf">CPF</label>
-        <input id="checkoutCpf" name="cpf" type="text" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="000.000.000-00" required>
-        <label for="checkoutPhone">Telefone com DDD</label>
-        <input id="checkoutPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="15" placeholder="(11) 99999-9999" required>
-        <p class="auth-status" id="checkoutStatus" role="status" aria-live="polite"></p>
-        <div class="auth-buttons">
-          <button type="button" id="checkoutCancel">Cancelar</button>
-          <button class="auth-login" type="submit" id="checkoutSubmit">Continuar</button>
-        </div>
-      </form>
-    </section>
   </section>
 </div>
 
@@ -65,15 +49,13 @@
 <script>
 const host=document.getElementById("plans"),status=document.getElementById("status");
 const checkoutModal=document.getElementById("checkoutModal");
-const checkoutStatus=document.getElementById("checkoutStatus");
-const checkoutForm=document.getElementById("checkoutForm");
 const checkoutQuery=new URLSearchParams(window.location.search);
 const checkoutMethods=["PIX","CREDIT_CARD"];
 const resumedPlan=checkoutQuery.get("checkoutPlan");
 const resumedMethod=checkoutQuery.get("checkoutMethod");
 let authClient=null;
 let pendingCheckout=(resumedPlan&&checkoutMethods.includes(resumedMethod))?{planId:resumedPlan,method:resumedMethod}:null;
-let currentSession=null;
+let checkoutInProgress=false;
 const checkoutAuthReturn=checkoutQuery.get("checkoutAuthReturn")==="1";
 const config=window.SELO_AUTH_CONFIG||{};
 if(config.url&&config.anonKey&&window.supabase?.createClient){
@@ -81,51 +63,55 @@ if(config.url&&config.anonKey&&window.supabase?.createClient){
 }
 function money(c){return (c/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
 function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-const readerLoginPanel=document.getElementById("readerLoginPanel");
-const readerPaymentPanel=document.getElementById("readerPaymentPanel");
 const readerLoginStatus=document.getElementById("readerLoginStatus");
 if(checkoutAuthReturn&&pendingCheckout){
   checkoutModal.hidden=false;
-  readerLoginStatus.textContent="Concluindo seu login seguro. Sua escolha foi mantida.";
+  readerLoginStatus.textContent="Login concluído. Preparando seu pagamento...";
 }
 function clearCheckoutReturnParams(){
   const url=new URL(window.location.href);
   ["checkoutPlan","checkoutMethod","checkoutAuthReturn"].forEach(key=>url.searchParams.delete(key));
   window.history.replaceState({},document.title,url.pathname+url.search+url.hash);
 }
-function closeCheckout(){checkoutModal.hidden=true;pendingCheckout=null;readerLoginStatus.textContent="";checkoutStatus.textContent=""}
+function closeCheckout(){checkoutModal.hidden=true;pendingCheckout=null;readerLoginStatus.textContent=""}
 document.getElementById("checkoutClose").addEventListener("click",closeCheckout);
-document.getElementById("checkoutCancel").addEventListener("click",closeCheckout);
 checkoutModal.addEventListener("click",event=>{if(event.target===checkoutModal)closeCheckout()});
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!checkoutModal.hidden)closeCheckout()});
-function showPaymentPanel(session){
-  currentSession=session;
-  if(checkoutAuthReturn)clearCheckoutReturnParams();
-  readerLoginPanel.hidden=true;
-  readerPaymentPanel.hidden=false;
-  document.getElementById("checkoutAccount").textContent=session.user?.email||"Conta de leitor";
-  checkoutStatus.textContent=pendingCheckout?.method==="PIX"?"Pagamento mensal via Pix.":"Cobrança recorrente mensal no cartão.";
-  document.getElementById("checkoutCpf").focus();
+async function startPayment(session){
+  if(!pendingCheckout||checkoutInProgress)return;
+  checkoutInProgress=true;
+  checkoutModal.hidden=false;
+  readerLoginStatus.textContent="Conta confirmada. Criando seu pagamento seguro...";
+  try{
+    if(!authClient)throw new Error("Não foi possível conectar à sua conta. Atualize a página e tente novamente.");
+    if(!session?.access_token)throw new Error("Sua sessão expirou. Entre novamente para continuar.");
+    const response=await fetch("/api/billing/checkout",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},
+      body:JSON.stringify(pendingCheckout)
+    });
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.error||"Não foi possível iniciar a contratação.");
+    if(!data.url||!data.url.startsWith("https://"))throw new Error("O Asaas não retornou um link de pagamento válido.");
+    clearCheckoutReturnParams();
+    window.location.assign(data.url);
+  }catch(error){
+    readerLoginStatus.textContent=error.message||"Falha ao iniciar o pagamento.";
+    checkoutInProgress=false;
+  }
 }
 async function continueCheckout(planId,method){
   pendingCheckout={planId,method};
   checkoutModal.hidden=false;
-  readerLoginPanel.hidden=false;
-  readerPaymentPanel.hidden=true;
   readerLoginStatus.textContent="Verificando sua conta...";
-  if(!authClient){
-    readerLoginStatus.textContent="Não foi possível conectar ao serviço de contas. Atualize a página e tente novamente.";
-    return;
-  }
+  if(!authClient){readerLoginStatus.textContent="Não foi possível conectar ao serviço de contas. Atualize a página e tente novamente.";return}
   try{
     const {data,error}=await authClient.auth.getSession();
     if(error)throw error;
-    if(data.session?.access_token){showPaymentPanel(data.session);return}
-    readerLoginStatus.textContent="Entre com seu e-mail e senha para continuar. Você permanecerá nesta página.";
+    if(data.session?.access_token){await startPayment(data.session);return}
+    readerLoginStatus.textContent="Entre com seu e-mail e senha ou use o Google. Você seguirá diretamente para o pagamento.";
     document.getElementById("readerLoginEmail").focus();
-  }catch(error){
-    readerLoginStatus.textContent="Não foi possível verificar sua sessão. Tente novamente.";
-  }
+  }catch(error){readerLoginStatus.textContent="Não foi possível verificar sua sessão. Tente novamente."}
 }
 document.getElementById("readerLoginForm").addEventListener("submit",async event=>{
   event.preventDefault();
@@ -137,31 +123,24 @@ document.getElementById("readerLoginForm").addEventListener("submit",async event
     const {data,error}=await authClient.auth.signInWithPassword({email,password});
     if(error)throw error;
     if(!data.session)throw new Error("Não foi possível iniciar a sessão. Confira sua conta.");
-    showPaymentPanel(data.session);
-  }catch(error){
-    readerLoginStatus.textContent=error.message==="Invalid login credentials"?"E-mail ou senha incorretos. Confira os dados e tente novamente.":(error.message||"Não foi possível entrar.");
-  }finally{button.disabled=false}
+    await startPayment(data.session);
+  }catch(error){readerLoginStatus.textContent=error.message==="Invalid login credentials"?"E-mail ou senha incorretos. Confira os dados e tente novamente.":(error.message||"Não foi possível entrar.")}
+  finally{button.disabled=false}
 });
 document.getElementById("readerGoogleLogin").addEventListener("click",async()=>{
   if(!authClient){readerLoginStatus.textContent="O serviço de contas não está disponível. Atualize a página e tente novamente.";return}
   if(!pendingCheckout){readerLoginStatus.textContent="Escolha um plano antes de entrar.";return}
   const button=document.getElementById("readerGoogleLogin");
   button.disabled=true;
-  readerLoginStatus.textContent="Abrindo o login Google. Depois da confirmação você voltará diretamente a esta contratação.";
+  readerLoginStatus.textContent="Abrindo o login Google. Depois da confirmação você voltará diretamente ao pagamento.";
   const redirect=new URL(window.location.pathname,window.location.origin);
   redirect.searchParams.set("checkoutPlan",pendingCheckout.planId);
   redirect.searchParams.set("checkoutMethod",pendingCheckout.method);
   redirect.searchParams.set("checkoutAuthReturn","1");
   try{
-    const {error}=await authClient.auth.signInWithOAuth({
-      provider:"google",
-      options:{redirectTo:redirect.toString(),queryParams:{prompt:"select_account"}}
-    });
+    const {error}=await authClient.auth.signInWithOAuth({provider:"google",options:{redirectTo:redirect.toString(),queryParams:{prompt:"select_account"}}});
     if(error)throw error;
-  }catch(error){
-    readerLoginStatus.textContent=error.message||"Não foi possível iniciar o login Google.";
-    button.disabled=false;
-  }
+  }catch(error){readerLoginStatus.textContent=error.message||"Não foi possível iniciar o login Google.";button.disabled=false}
 });
 document.getElementById("readerCreateAccount").addEventListener("click",async()=>{
   const email=document.getElementById("readerLoginEmail").value.trim();
@@ -171,45 +150,10 @@ document.getElementById("readerCreateAccount").addEventListener("click",async()=
   try{
     const {data,error}=await authClient.auth.signUp({email,password});
     if(error)throw error;
-    if(data.session)showPaymentPanel(data.session);
-    else readerLoginStatus.textContent="Conta criada. Confirme o e-mail pelo link enviado e depois entre aqui mesmo para continuar.";
+    if(data.session)await startPayment(data.session);
+    else readerLoginStatus.textContent="Conta criada. Confirme o e-mail pelo link enviado e depois entre aqui para abrir o pagamento.";
   }catch(error){readerLoginStatus.textContent=error.message||"Não foi possível criar sua conta."}
   finally{button.disabled=false}
-});
-
-document.getElementById("checkoutCpf").addEventListener("input",event=>{
-  const digits=event.target.value.replace(/\D/g,"").slice(0,11);
-  event.target.value=digits.replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d{1,2})$/,"$1-$2");
-});
-document.getElementById("checkoutPhone").addEventListener("input",event=>{
-  const digits=event.target.value.replace(/\D/g,"").slice(0,11);
-  event.target.value=digits.length>10?digits.replace(/(\d{2})(\d{5})(\d{4})/,"($1) $2-$3"):digits.replace(/(\d{2})(\d{4})(\d{0,4})/,"($1) $2-$3");
-});
-checkoutForm.addEventListener("submit",async event=>{
-  event.preventDefault();
-  if(!pendingCheckout)return;
-  const submit=document.getElementById("checkoutSubmit");
-  submit.disabled=true;
-  checkoutStatus.textContent="Verificando sua conta e preparando o pagamento...";
-  try{
-    if(!authClient)throw new Error("Não foi possível conectar à sua conta. Atualize a página e tente novamente.");
-    if(!currentSession?.access_token)throw new Error("Sua sessão expirou. Entre novamente nesta janela para continuar.");
-    document.getElementById("checkoutAccount").textContent=currentSession.user?.email||"Conta de leitor";
-    const cpf=document.getElementById("checkoutCpf").value.replace(/\D/g,"");
-    const phone=document.getElementById("checkoutPhone").value.replace(/\D/g,"");
-    const response=await fetch("/api/billing/checkout",{
-      method:"POST",
-      headers:{"Content-Type":"application/json","Authorization":"Bearer "+currentSession.access_token},
-      body:JSON.stringify({...pendingCheckout,cpf,phone})
-    });
-    const data=await response.json().catch(()=>({}));
-    if(!response.ok)throw new Error(data.error||"Não foi possível iniciar a contratação.");
-    if(!data.url||!data.url.startsWith("https://"))throw new Error("O Asaas não retornou um link de pagamento válido.");
-    window.location.assign(data.url);
-  }catch(error){
-    checkoutStatus.textContent=error.message||"Falha ao iniciar o pagamento.";
-    submit.disabled=false;
-  }
 });
 async function load(){
   try{
@@ -218,36 +162,24 @@ async function load(){
     const data=await r.json(),plans=data.plans||[];
     if(!plans.length){host.innerHTML="";status.textContent="Estamos preparando os planos de assinatura. Em breve você poderá escolher como apoiar a Selo Cavalcanti.";return}
     host.innerHTML=plans.map(p=>'<article class="plan '+(p.highlight?"highlight":"")+'>'+(p.highlight?'<span class="ribbon">Destaque</span>':"")+'<h2>'+safe(p.name)+'</h2><p class="desc">'+safe(p.description)+'</p><div class="price">'+money(p.priceCents)+'</div><div class="period">por '+(p.interval==="YEARLY"?"ano":"mês")+'</div><ul class="features">'+p.features.map(x=>'<li>'+safe(x)+'</li>').join("")+'</ul><div class="checkout-actions"><button type="button" class="choose" data-checkout data-plan="'+safe(p.id)+'" data-method="PIX">Assinar com Pix</button><button type="button" class="choose secondary" data-checkout data-plan="'+safe(p.id)+'" data-method="CREDIT_CARD">Assinar com cartão</button></div></article>').join("");
-    status.textContent="Escolha um plano e uma forma de pagamento. O Asaas abrirá a página segura para você concluir a contratação.";
-    // Cada botão recebe seu próprio evento após ser renderizado.
-    host.querySelectorAll("[data-checkout]").forEach(button=>{
-      button.addEventListener("click",()=>continueCheckout(button.dataset.plan,button.dataset.method));
-    });
-  }catch{
-    host.innerHTML="";
-    status.textContent="Não foi possível carregar os planos agora. Tente novamente mais tarde.";
-  }
+    status.textContent="Escolha um plano e uma forma de pagamento. Após o login, você será enviado diretamente ao checkout seguro da Asaas.";
+    host.querySelectorAll("[data-checkout]").forEach(button=>button.addEventListener("click",()=>continueCheckout(button.dataset.plan,button.dataset.method)));
+  }catch{host.innerHTML="";status.textContent="Não foi possível carregar os planos agora. Tente novamente mais tarde."}
 }
-
-// A autenticação acontece dentro desta página; a seleção do plano é preservada.
 if(authClient){
   authClient.auth.onAuthStateChange((_event,session)=>{
-    if(session&&pendingCheckout&&!checkoutModal.hidden&&readerPaymentPanel.hidden)showPaymentPanel(session);
+    if(session&&pendingCheckout&&!checkoutModal.hidden&&!checkoutInProgress)startPayment(session);
   });
   if(checkoutAuthReturn&&pendingCheckout){
     authClient.auth.getSession().then(({data,error})=>{
       if(error)throw error;
-      if(data.session)showPaymentPanel(data.session);
-      else readerLoginStatus.textContent="Conclua o login Google para continuar. O plano escolhido continua salvo.";
-    }).catch(()=>{
-      readerLoginStatus.textContent="Não foi possível recuperar a sessão. Tente entrar novamente nesta janela.";
-    });
+      if(data.session)startPayment(data.session);
+      else readerLoginStatus.textContent="Não foi possível recuperar a sessão. Entre novamente para continuar.";
+    }).catch(()=>{readerLoginStatus.textContent="Não foi possível recuperar a sessão. Tente entrar novamente."});
   }
 }
 load();
 window.addEventListener("pageshow",()=>{
-  if(new URLSearchParams(location.search).get("checkout")==="success"){
-    status.textContent="Recebemos o retorno do Asaas. O acesso será liberado após a confirmação segura do pagamento.";
-  }
+  if(new URLSearchParams(location.search).get("checkout")==="success")status.textContent="Recebemos o retorno do Asaas. O acesso será liberado após a confirmação segura do pagamento.";
 });
 </script></body></html>
