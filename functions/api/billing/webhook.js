@@ -1,4 +1,4 @@
-import { asaasRequest, getEnvironment, json, plusOneMonthAndGrace } from "./_shared.js";
+import { getEnvironment, json, plusOneMonthAndGrace } from "./_shared.js";
 
 function safeEqual(a, b) {
   if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
@@ -7,7 +7,7 @@ function safeEqual(a, b) {
   return result === 0;
 }
 
-async function resolveMapping(env, payment) {
+async function getMapping(env, payment) {
   if (payment.paymentLink) {
     const byLink = await env.COMICS_IMAGES.get("billing:checkout:" + payment.paymentLink, "json");
     if (byLink) return byLink;
@@ -16,95 +16,128 @@ async function resolveMapping(env, payment) {
     const bySubscription = await env.COMICS_IMAGES.get("billing:subscription:" + payment.subscription, "json");
     if (bySubscription) return bySubscription;
   }
+  if (payment.customer) {
+    const byCustomer = await env.COMICS_IMAGES.get("billing:customer:" + payment.customer, "json");
+    if (byCustomer) return byCustomer;
+  }
+  if (payment.externalReference) {
+    const byReference = await env.COMICS_IMAGES.get("billing:order:" + payment.externalReference, "json");
+    if (byReference) return byReference;
+  }
   return null;
+}
+
+async function activate(env, mapping, details) {
+  const now = new Date();
+  const entitlement = {
+    userId: mapping.userId,
+    email: mapping.email,
+    planId: mapping.planId,
+    planName: mapping.planName,
+    method: mapping.method,
+    status: "active",
+    asaasSubscriptionId: details.subscriptionId || null,
+    asaasCustomerId: details.customerId || null,
+    lastPaymentId: details.paymentId || ("checkout:" + mapping.checkoutId),
+    activeUntil: plusOneMonthAndGrace(details.dueDate || now.toISOString().slice(0, 10)),
+    updatedAt: now.toISOString(),
+    environment: mapping.environment
+  };
+  await env.COMICS_IMAGES.put("billing:entitlement:" + mapping.userId, JSON.stringify(entitlement));
+  if (details.customerId) {
+    await env.COMICS_IMAGES.put("billing:customer:" + details.customerId, JSON.stringify(mapping), { expirationTtl: 60 * 60 * 24 * 400 });
+  }
+  if (details.subscriptionId) {
+    await env.COMICS_IMAGES.put("billing:subscription:" + details.subscriptionId, JSON.stringify(mapping), { expirationTtl: 60 * 60 * 24 * 400 });
+  }
+  if (details.paymentId) {
+    await env.COMICS_IMAGES.put("billing:payment:" + details.paymentId, JSON.stringify({
+      userId: mapping.userId, email: mapping.email, status: "CONFIRMED",
+      subscription: details.subscriptionId || null, updatedAt: now.toISOString()
+    }), { expirationTtl: 60 * 60 * 24 * 400 });
+  }
 }
 
 export async function onRequestPost({ request, env }) {
   if (!env.COMICS_IMAGES) return json({ error: "Armazenamento indisponível." }, 503);
-
   const config = getEnvironment(env, request);
   if (config.error) return json({ error: config.error }, 503);
 
   const token = env.ASAAS_WEBHOOK_TOKEN;
   const suppliedToken = request.headers.get("asaas-access-token") || "";
-  if (config.name === "production" && !token) {
-    return json({ error: "O token de autenticação do Webhook ainda não está configurado." }, 503);
-  }
-  if (token && !safeEqual(suppliedToken, token)) {
-    return json({ error: "Notificação não autenticada." }, 401);
-  }
+  if (config.name === "production" && !token) return json({ error: "O token de autenticação do Webhook ainda não está configurado." }, 503);
+  if (token && !safeEqual(suppliedToken, token)) return json({ error: "Notificação não autenticada." }, 401);
 
   let payload;
-  try {
-    payload = await request.json();
-  } catch {
-    return json({ error: "JSON inválido." }, 400);
-  }
+  try { payload = await request.json(); }
+  catch { return json({ error: "JSON inválido." }, 400); }
 
   const eventId = String(payload.id || "");
   const event = String(payload.event || "");
-  const incoming = payload.payment || {};
-  const paymentId = String(incoming.id || "");
-  if (!eventId || !event || !paymentId) return json({ error: "Evento incompleto." }, 400);
-
+  if (!eventId || !event) return json({ error: "Evento incompleto." }, 400);
   const eventKey = "billing:event:" + eventId;
-  const handled = await env.COMICS_IMAGES.get(eventKey);
-  if (handled) return json({ ok: true, duplicate: true });
+  if (await env.COMICS_IMAGES.get(eventKey)) return json({ ok: true, duplicate: true });
 
   try {
-    const payment = await asaasRequest(config, "/payments/" + encodeURIComponent(paymentId));
-    const mapping = await resolveMapping(env, payment) || await resolveMapping(env, incoming);
-
-    if (mapping && payment.subscription) {
-      await env.COMICS_IMAGES.put(
-        "billing:subscription:" + payment.subscription,
-        JSON.stringify(mapping),
-        { expirationTtl: 60 * 60 * 24 * 400 }
-      );
-    }
-
-    if (mapping && ["PAYMENT_CONFIRMED", "PAYMENT_RECEIVED"].includes(event)) {
-      if (!["CONFIRMED", "RECEIVED"].includes(String(payment.status || ""))) {
-        return json({ ok: true, ignored: "Pagamento ainda não confirmado no Asaas." });
+    if (event === "CHECKOUT_PAID") {
+      const checkout = payload.checkout || {};
+      const checkoutId = String(checkout.id || "");
+      if (!checkoutId || String(checkout.status || "") !== "PAID") {
+        return json({ ok: true, ignored: "Checkout ainda não está pago." });
       }
-
-      const entitlement = {
-        userId: mapping.userId,
-        planId: mapping.planId,
-        planName: mapping.planName,
-        method: mapping.method,
-        status: "active",
-        asaasSubscriptionId: payment.subscription || null,
-        asaasCustomerId: payment.customer || null,
-        lastPaymentId: payment.id,
-        activeUntil: plusOneMonthAndGrace(payment.dueDate),
-        updatedAt: new Date().toISOString(),
-        environment: config.name
-      };
-
-      await env.COMICS_IMAGES.put(
-        "billing:entitlement:" + mapping.userId,
-        JSON.stringify(entitlement)
-      );
-      await env.COMICS_IMAGES.put(
-        "billing:payment:" + payment.id,
-        JSON.stringify({ event, status: payment.status, userId: mapping.userId, paymentLink: payment.paymentLink || null, subscription: payment.subscription || null, updatedAt: new Date().toISOString() }),
-        { expirationTtl: 60 * 60 * 24 * 400 }
-      );
-    }
-
-    if (mapping && ["PAYMENT_REFUNDED", "PAYMENT_PARTIALLY_REFUNDED", "PAYMENT_CHARGEBACK_REQUESTED", "PAYMENT_RECEIVED_IN_CASH_UNDONE"].includes(event)) {
-      const key = "billing:entitlement:" + mapping.userId;
-      const current = await env.COMICS_IMAGES.get(key, "json");
-      if (current && current.lastPaymentId === payment.id) {
-        current.status = "revoked";
-        current.revokedAt = new Date().toISOString();
-        current.revocationReason = event;
-        await env.COMICS_IMAGES.put(key, JSON.stringify(current));
+      const mapping = await env.COMICS_IMAGES.get("billing:checkout:" + checkoutId, "json");
+      if (!mapping) return json({ error: "Checkout pago ainda sem vínculo interno; o Asaas pode reenviar o evento." }, 503);
+      await activate(env, mapping, {
+        customerId: checkout.customer || null,
+        dueDate: new Date().toISOString().slice(0, 10),
+        paymentId: null,
+        subscriptionId: null
+      });
+    } else if (event === "SUBSCRIPTION_CREATED" || event === "SUBSCRIPTION_UPDATED") {
+      const subscription = payload.subscription || {};
+      const customerId = String(subscription.customer || "");
+      const mapping = customerId ? await env.COMICS_IMAGES.get("billing:customer:" + customerId, "json") : null;
+      if (mapping && subscription.id) {
+        await env.COMICS_IMAGES.put("billing:subscription:" + subscription.id, JSON.stringify(mapping), { expirationTtl: 60 * 60 * 24 * 400 });
+        const current = await env.COMICS_IMAGES.get("billing:entitlement:" + mapping.userId, "json");
+        if (current?.status === "active") {
+          current.asaasSubscriptionId = subscription.id;
+          current.updatedAt = new Date().toISOString();
+          await env.COMICS_IMAGES.put("billing:entitlement:" + mapping.userId, JSON.stringify(current));
+        }
+      }
+    } else if (event.startsWith("PAYMENT_")) {
+      const incoming = payload.payment || {};
+      if (!incoming.id) return json({ error: "Evento de cobrança sem identificador." }, 400);
+      const mapping = await getMapping(env, incoming);
+      if (mapping && ["PAYMENT_CONFIRMED", "PAYMENT_RECEIVED"].includes(event)) {
+        const statusResponse = await fetch(config.baseUrl + "/payments/" + encodeURIComponent(incoming.id), {
+          headers: { access_token: config.apiKey, Accept: "application/json" }
+        });
+        const payment = await statusResponse.json().catch(() => ({}));
+        if (!statusResponse.ok) throw new Error("Não foi possível confirmar a cobrança diretamente no Asaas.");
+        if (!["CONFIRMED", "RECEIVED"].includes(String(payment.status || ""))) {
+          return json({ ok: true, ignored: "Pagamento ainda não confirmado no Asaas." });
+        }
+        await activate(env, mapping, {
+          customerId: payment.customer || incoming.customer || null,
+          subscriptionId: payment.subscription || incoming.subscription || null,
+          paymentId: payment.id,
+          dueDate: payment.dueDate
+        });
+      } else if (mapping && ["PAYMENT_REFUNDED", "PAYMENT_PARTIALLY_REFUNDED", "PAYMENT_CHARGEBACK_REQUESTED", "PAYMENT_RECEIVED_IN_CASH_UNDONE"].includes(event)) {
+        const key = "billing:entitlement:" + mapping.userId;
+        const current = await env.COMICS_IMAGES.get(key, "json");
+        if (current && (current.lastPaymentId === incoming.id || current.asaasSubscriptionId === incoming.subscription)) {
+          current.status = "revoked";
+          current.revokedAt = new Date().toISOString();
+          current.revocationReason = event;
+          await env.COMICS_IMAGES.put(key, JSON.stringify(current));
+        }
       }
     }
 
-    await env.COMICS_IMAGES.put(eventKey, "1", { expirationTtl: 60 * 60 * 24 * 30 });
+    await env.COMICS_IMAGES.put(eventKey, "1", { expirationTtl: 60 * 60 * 24 * 60 });
     return json({ ok: true });
   } catch (error) {
     return json({ error: error.message || "Falha ao processar notificação." }, 502);
