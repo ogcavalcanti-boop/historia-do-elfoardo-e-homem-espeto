@@ -125,7 +125,7 @@ export async function onRequestPost({ request, env }) {
 
     mapping.checkoutId = checkoutId;
     await env.COMICS_IMAGES.put(prefix + "checkout:" + checkoutId, JSON.stringify(mapping), { expirationTtl: 60 * 60 * 24 * 400 });
-    await env.COMICS_IMAGES.put("billing:order:" + externalReference, JSON.stringify(mapping), { expirationTtl: 60 * 60 * 24 * 400 });
+    await env.COMICS_IMAGES.put(prefix + "order:" + externalReference, JSON.stringify(mapping), { expirationTtl: 60 * 60 * 24 * 400 });
 
     return json({
       url: checkoutUrl,
@@ -134,7 +134,7 @@ export async function onRequestPost({ request, env }) {
     });
   } catch (error) {
     await env.COMICS_IMAGES.delete(rateKey).catch(() => {});
-    await env.COMICS_IMAGES.delete("billing:order:" + externalReference).catch(() => {});
+    await env.COMICS_IMAGES.delete(prefix + "order:" + externalReference).catch(() => {});
     return json({ error: error.message || "Não foi possível iniciar o pagamento." }, 502);
   }
 }
