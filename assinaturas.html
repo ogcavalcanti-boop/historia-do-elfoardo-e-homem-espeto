@@ -25,7 +25,8 @@
   <section class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
     <button class="auth-close" id="authClose" type="button" aria-label="Fechar">×</button>
     <h2 id="authModalTitle">Entre para assinar</h2>
-    <p>Use sua conta de leitor da Selo Cavalcanti. Depois do login, voltaremos para a contratação do plano escolhido.</p>
+    <p>Use sua conta de leitor da Selo Cavalcanti. Você também pode entrar diretamente com o Google.</p>
+    <button class="choose secondary" id="authGoogle" type="button" style="width:100%;margin:12px 0 16px">Continuar com Google</button>
     <label for="readerEmail">E-mail</label>
     <input id="readerEmail" type="email" autocomplete="email" placeholder="seu@email.com">
     <label for="readerPassword">Senha</label>
@@ -103,6 +104,7 @@ async function authenticateAndContinue(createAccount){
 }
 document.getElementById("authLogin").addEventListener("click",()=>authenticateAndContinue(false));
 document.getElementById("authSignup").addEventListener("click",()=>authenticateAndContinue(true));
+document.getElementById("authGoogle").addEventListener("click",async()=>{if(!authClient){authStatus.textContent="A autenticação não está configurada.";return}authStatus.textContent="Redirecionando para o Google…";const {error}=await authClient.auth.signInWithOAuth({provider:"google",options:{redirectTo:window.location.origin+window.location.pathname}});if(error)authStatus.textContent="Não foi possível iniciar o Google: "+error.message});
 async function load(){
   try{
     const r=await fetch("/api/plans",{cache:"no-store"});
