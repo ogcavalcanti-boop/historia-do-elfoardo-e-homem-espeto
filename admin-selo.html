@@ -69,6 +69,33 @@ h1{font-size:clamp(42px,6vw,68px);letter-spacing:-.055em}
 @media(max-width:800px){.cover-list{grid-template-columns:repeat(3,minmax(0,1fr))}.editor-stats{grid-template-columns:1fr 1fr 1fr}}
 @media(max-width:540px){.top{position:relative}.editor-nav{top:0;position:relative;gap:4px}.editor-nav a{padding:10px 8px;font-size:8px}.wrap{width:calc(100% - 28px);margin-top:28px}.cover-list{grid-template-columns:repeat(2,minmax(0,1fr))}.editor-stats{gap:7px}.stat-card{padding:12px}.stat-card strong{font-size:21px}.stat-card span{font-size:8px}}
 
+
+/* Projeto literário privado: romance */
+.romance-panel{background:#f7f0eb!important;color:#473b3b!important;border:1px solid #ead8d2!important;box-shadow:0 18px 50px #00000012}
+.romance-panel .eyebrow{color:#a76f78}
+.romance-panel h2,.romance-panel h3{color:#493c3c}
+.romance-panel p,.romance-panel .hint{color:#796b68}
+.romance-panel .asset{background:#fffaf7;border:1px solid #eadbd5;color:#493c3c}
+.romance-panel .asset label,.romance-panel label{color:#80666a}
+.romance-panel input:not([type=file]),.romance-panel textarea{display:block;width:100%;min-height:44px;padding:12px;background:#fff;color:#493c3c;border:1px solid #e3cfca;border-radius:3px;font:13px "DM Sans",sans-serif}
+.romance-panel textarea{min-height:150px;resize:vertical;line-height:1.7}
+.romance-panel input[type=file]{width:100%;padding:10px;background:#fff;border:1px dashed #d9bfc0;color:#796b68}
+.romance-panel input:focus,.romance-panel textarea:focus{outline:2px solid #c38e96;outline-offset:1px}
+.romance-panel .preview{background:linear-gradient(135deg,#f4e7e2,#ead9d4);border-color:#e2cfca;color:#927b78;aspect-ratio:16/9}
+.romance-panel .preview.portrait{aspect-ratio:3/4;max-height:280px}
+.romance-panel .btn{background:#a96f79;color:white;border-radius:3px}
+.romance-panel .btn.secondary{background:transparent;border:1px solid #c7a6a5;color:#79565d}
+.romance-panel .btn.danger{background:#8c4d58;color:white}
+.romance-panel .status{color:#796b68}
+.romance-panel .status.good{color:#477b5b}.romance-panel .status.bad{color:#a33f4c}
+.romance-panel .romance-lock{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #dfc6c3;background:#fdf7f4;color:#855d63;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.romance-panel .romance-intro{max-width:780px;color:#766966}
+.romance-panel .romance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.romance-panel .romance-character{display:grid;grid-template-columns:minmax(150px,.7fr) minmax(0,1.3fr);gap:16px;align-items:start}
+.romance-panel .romance-character .preview{grid-row:span 2}
+.romance-panel .romance-foot{border-top:1px solid #eadbd5;padding-top:15px;margin-top:20px;color:#887875;font-size:10px;line-height:1.7}
+@media(max-width:680px){.romance-panel .romance-grid{grid-template-columns:1fr}.romance-panel .romance-character{grid-template-columns:1fr}.romance-panel .romance-character .preview{grid-row:auto;max-width:240px}}
+
 </style>
 </head>
 <body>
@@ -80,7 +107,7 @@ h1{font-size:clamp(42px,6vw,68px);letter-spacing:-.055em}
 <div class="eyebrow">Painel independente · identidade da editora</div>
 <h1>Editor da Selo Cavalcanti</h1>
 <p class="lead">Gerencie a identidade visual, o puxador de Taboas City, o cenário, as publicações extras e as capas da página institucional — tudo em um só lugar. As HQs, páginas e capítulos permanecem no painel próprio.</p>
-<nav class="editor-nav" aria-label="Navegação do editor"><a href="#visual">Identidade visual</a><a href="#catalogo">Publicações</a><a href="#capas">Capas em destaque</a></nav>
+<nav class="editor-nav" aria-label="Navegação do editor"><a href="#visual">Identidade visual</a><a href="#catalogo">Publicações</a><a href="#capas">Capas em destaque</a><a href="#romance">Projeto secreto · Romance</a></nav>
 <section class="panel login" id="loginPanel">
 <h2>Acesso restrito</h2><p>Entre com a senha de editor para administrar as imagens da Selo Cavalcanti.</p>
 <div class="field"><label for="password">Senha de editor</label><input id="password" type="password" autocomplete="current-password"></div>
@@ -129,6 +156,32 @@ h1{font-size:clamp(42px,6vw,68px);letter-spacing:-.055em}
 <div class="status" id="coversStatus" aria-live="polite"></div>
 <div class="cover-list" id="coversList"><div class="empty">As capas cadastradas aparecerão aqui.</div></div>
 </section>
+
+<section class="panel romance-panel" id="romance">
+<div class="panel-head"><div><div class="eyebrow">Novo universo · projeto literário</div><h2>Antes Que Você Fosse Embora</h2></div><span class="romance-lock">🔒 Rascunho privado · não publicado</span></div>
+<p class="romance-intro">Um espaço reservado para desenvolver o romance sem exibi-lo no site, no catálogo ou na página de universos. Aqui você pode trocar a capa, preparar os cenários, montar o elenco e editar as biografias enquanto a história ainda está sendo planejada.</p>
+<div class="asset" style="margin-bottom:16px">
+<label for="romanceTitle">Título do livro</label><input id="romanceTitle" maxlength="120" value="Antes Que Você Fosse Embora">
+<label for="romancePremise">Apresentação / premissa</label><textarea id="romancePremise" maxlength="6000" placeholder="A ideia central do romance..."></textarea>
+<div class="hint">A premissa inicial já está preenchida com o encontro de Gabriel e Helena na cafeteria em um dia de chuva.</div>
+</div>
+<div class="romance-grid">
+<article class="asset"><h3>Capa provisória</h3><div class="preview" id="romanceCoverPreview"><span>Nenhuma capa enviada</span></div><label for="romanceCoverFile">Enviar capa do livro</label><input id="romanceCoverFile" type="file" accept="image/png,image/jpeg,image/webp"><button class="btn" id="romanceCoverUpload" type="button">Salvar capa</button><button class="btn secondary" id="romanceCoverDelete" type="button">Remover capa</button><div class="status" id="romanceCoverStatus" aria-live="polite"></div></article>
+<article class="asset"><h3>Imagem de fundo do universo</h3><div class="preview" id="romanceBackgroundPreview"><span>Nenhum cenário enviado</span></div><label for="romanceBackgroundFile">Enviar cenário / imagem de fundo</label><input id="romanceBackgroundFile" type="file" accept="image/png,image/jpeg,image/webp"><button class="btn" id="romanceBackgroundUpload" type="button">Salvar imagem de fundo</button><button class="btn secondary" id="romanceBackgroundDelete" type="button">Remover imagem</button><div class="status" id="romanceBackgroundStatus" aria-live="polite"></div></article>
+</div>
+<div class="eyebrow" style="margin:24px 0 12px">Os dois protagonistas</div>
+<article class="asset romance-character" style="margin-bottom:16px">
+<div><h3>Gabriel Martins · 26 anos</h3><div class="preview portrait" id="romanceGabrielPreview"><span>Retrato de Gabriel</span></div><label for="romanceGabrielFile">Imagem do personagem</label><input id="romanceGabrielFile" type="file" accept="image/png,image/jpeg,image/webp"><button class="btn" id="romanceGabrielUpload" type="button">Salvar imagem de Gabriel</button><button class="btn secondary" id="romanceGabrielDelete" type="button">Remover imagem</button><div class="status" id="romanceGabrielStatus" aria-live="polite"></div></div>
+<div><label for="romanceGabrielBio">Biografia de Gabriel</label><textarea id="romanceGabrielBio" maxlength="6000"></textarea><div class="hint">Arquiteto. Reservado, observador e teimoso. Depois de um término que aconteceu três anos antes, passou a evitar novos envolvimentos. Seu arco é aprender que nem tudo pode ser controlado — principalmente o que sente.</div></div>
+</article>
+<article class="asset romance-character">
+<div><h3>Helena Duarte · 24 anos</h3><div class="preview portrait" id="romanceHelenaPreview"><span>Retrato de Helena</span></div><label for="romanceHelenaFile">Imagem da personagem</label><input id="romanceHelenaFile" type="file" accept="image/png,image/jpeg,image/webp"><button class="btn" id="romanceHelenaUpload" type="button">Salvar imagem de Helena</button><button class="btn secondary" id="romanceHelenaDelete" type="button">Remover imagem</button><div class="status" id="romanceHelenaStatus" aria-live="polite"></div></div>
+<div><label for="romanceHelenaBio">Biografia de Helena</label><textarea id="romanceHelenaBio" maxlength="6000"></textarea><div class="hint">Professora de literatura. Espontânea, sensível e comunicativa. Está tentando recomeçar depois de um relacionamento doloroso. Teme ser abandonada e precisa descobrir que não deve se sacrificar para merecer amor.</div></div>
+</article>
+<div class="asset" style="margin-top:16px"><label for="romanceNotes">Anotações privadas do projeto</label><textarea id="romanceNotes" maxlength="6000" placeholder="Ideias, cenas, personagens secundários, dúvidas e decisões para desenvolver depois..."></textarea></div>
+<div class="row" style="margin-top:16px"><button class="btn" id="romanceSave" type="button">Salvar planejamento do romance</button><span class="status" id="romanceSaveStatus" aria-live="polite"></span></div>
+<div class="romance-foot">Privacidade: os arquivos deste projeto ficam em uma área separada do armazenamento público das HQs. As imagens não entram na galeria pública, e os endpoints de leitura exigem a senha do editor. Nada será adicionado ao catálogo público até uma decisão de lançamento.</div>
+</section>
 <div class="row" style="justify-content:flex-end;margin-top:18px"><button class="btn secondary" id="refreshBtn" type="button">Atualizar imagens</button><button class="btn secondary" id="logoutBtn" type="button">Sair do editor</button></div>
 </div>
 </main>
@@ -168,7 +221,21 @@ $('publicationForm').addEventListener('submit',async event=>{event.preventDefaul
 async function loadItems(){const data=await api("/api/admin/list");items=data.items||[];render()}
 function bindPreview(inputId,previewId,label){$(inputId).addEventListener('change',()=>{const file=$(inputId).files[0];if(!file)return;if(!['image/png','image/jpeg','image/webp'].includes(file.type)){status($(previewId).parentElement.querySelector('.status')||$('heroStatus'),'Formato inválido. Use PNG, JPG ou WEBP.','bad');return}const reader=new FileReader();reader.onload=()=>{$(previewId).innerHTML='<img src="'+reader.result+'" alt="Prévia de '+label+'">'};reader.readAsDataURL(file)})}
 bindPreview('heroFile','heroPreview','arte de abertura');bindPreview('pullerFile','pullerPreview','puxador');bindPreview('cityFile','cityPreview','cenário de Taboas City');
-async function login(){secret=$("password").value;if(!secret){status($("loginStatus"),"Digite sua senha.","bad");return}status($("loginStatus"),"Verificando...");$("loginBtn").disabled=true;try{await loadItems();await loadPublications();$("loginPanel").hidden=true;$("editor").hidden=false;status($("loginStatus"),"")}catch(error){secret="";status($("loginStatus"),error.message,"bad")}finally{$("loginBtn").disabled=false}}
+
+const romanceDefaults={"premise":"Em uma cafeteria, numa tarde chuvosa, Gabriel conhece Helena. O encontro parece casual, até que, três dias depois, ele a encontra chorando. A aproximação dos dois abre espaço para um romance sobre encontros inesperados, despedidas, segredos e o medo de perder alguém antes mesmo de aprender a ficar. Helena o ensina a sentir novamente; Gabriel aprende que não pode controlar tudo.","gabrielBio":"Gabriel Martins tem 26 anos e trabalha como arquiteto. Reservado, observador e um pouco teimoso, costuma prestar atenção aos detalhes que outras pessoas deixam passar. Há três anos, depois do fim de um relacionamento, decidiu manter distância de novos envolvimentos. É mais confortável organizar o mundo em projetos e linhas precisas do que lidar com sentimentos imprevisíveis. O encontro com Helena começa a desmontar essa segurança. Ao longo da história, Gabriel precisará aprender que amar também significa aceitar o que não pode controlar.","helenaBio":"Helena Duarte tem 24 anos e é professora de literatura. Espontânea, sensível e comunicativa, encontra nas palavras uma forma de compreender o mundo e as pessoas. Depois de um relacionamento doloroso, tenta recomeçar sem deixar que o medo de ser abandonada escolha seu futuro. Helena demonstra carinho com facilidade, mas às vezes oferece mais de si do que deveria para não perder alguém. Sua jornada será entender que não precisa se sacrificar para ser amada — e que vulnerabilidade não é o mesmo que fraqueza."};
+let romanceProject={status:"private-draft",title:"Antes Que Você Fosse Embora",premise:"",gabrielBio:"",helenaBio:"",notes:"",images:{}};
+const romanceObjectUrls={};
+function romanceSetPreview(role,elementId,empty){const box=$(elementId);if(!box)return;if(romanceObjectUrls[role]){URL.revokeObjectURL(romanceObjectUrls[role]);delete romanceObjectUrls[role]}const image=romanceProject.images?.[role];if(!image?.id){box.innerHTML='<span>'+empty+'</span>';return}box.innerHTML='<span>Carregando imagem privada…</span>';fetch('/api/admin/romance-image/'+encodeURIComponent(image.id),{headers:{Authorization:'Bearer '+secret},cache:'no-store'}).then(response=>{if(!response.ok)throw new Error('Não foi possível carregar a imagem.');return response.blob()}).then(blob=>{const url=URL.createObjectURL(blob);romanceObjectUrls[role]=url;box.innerHTML='<img src="'+url+'" alt="Prévia privada">'}).catch(error=>{box.textContent=error.message})}
+function renderRomanceImages(){romanceSetPreview('cover','romanceCoverPreview','Nenhuma capa enviada');romanceSetPreview('background','romanceBackgroundPreview','Nenhum cenário enviado');romanceSetPreview('gabriel','romanceGabrielPreview','Retrato de Gabriel');romanceSetPreview('helena','romanceHelenaPreview','Retrato de Helena')}
+async function loadRomance(){const data=await api('/api/admin/romance');romanceProject=data.project||romanceProject;romanceProject.images=romanceProject.images||{};$('romanceTitle').value=romanceProject.title||'Antes Que Você Fosse Embora';$('romancePremise').value=romanceProject.premise||romanceDefaults.premise;$('romanceGabrielBio').value=romanceProject.gabrielBio||romanceDefaults.gabrielBio;$('romanceHelenaBio').value=romanceProject.helenaBio||romanceDefaults.helenaBio;$('romanceNotes').value=romanceProject.notes||'';renderRomanceImages()}
+async function saveRomance(){const button=$('romanceSave');button.disabled=true;status($('romanceSaveStatus'),'Salvando planejamento privado…');try{const data=await api('/api/admin/romance',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:$('romanceTitle').value,premise:$('romancePremise').value,gabrielBio:$('romanceGabrielBio').value,helenaBio:$('romanceHelenaBio').value,notes:$('romanceNotes').value})});romanceProject=data.project;status($('romanceSaveStatus'),'Planejamento salvo. Continua privado.','good')}catch(error){status($('romanceSaveStatus'),error.message,'bad')}finally{button.disabled=false}}
+async function uploadRomanceImage(role,inputId,statusId,buttonId){const file=$(inputId).files[0];if(!file){status($(statusId),'Escolha uma imagem primeiro.','bad');return}if(file.size>20*1024*1024){status($(statusId),'A imagem deve ter até 20 MB.','bad');return}const button=$(buttonId);button.disabled=true;status($(statusId),'Enviando para o espaço privado…');try{const form=new FormData();form.append('file',file);form.append('role',role);const data=await api('/api/admin/romance-upload',{method:'POST',body:form});romanceProject=data.project;renderRomanceImages();$(inputId).value='';status($(statusId),'Imagem salva no projeto privado.','good')}catch(error){status($(statusId),error.message,'bad')}finally{button.disabled=false}}
+async function deleteRomanceImage(role,statusId){const image=romanceProject.images?.[role];if(!image?.id){status($(statusId),'Não há imagem para remover.');return}if(!confirm('Remover esta imagem do projeto privado?'))return;try{await api('/api/admin/romance-image/'+encodeURIComponent(image.id),{method:'DELETE'});await loadRomance();status($(statusId),'Imagem removida.','good')}catch(error){status($(statusId),error.message,'bad')}}
+$('romanceSave').addEventListener('click',saveRomance);
+[['cover','romanceCoverFile','romanceCoverStatus','romanceCoverUpload'],['background','romanceBackgroundFile','romanceBackgroundStatus','romanceBackgroundUpload'],['gabriel','romanceGabrielFile','romanceGabrielStatus','romanceGabrielUpload'],['helena','romanceHelenaFile','romanceHelenaStatus','romanceHelenaUpload']].forEach(([role,input,statusId,button])=>$(button).addEventListener('click',()=>uploadRomanceImage(role,input,statusId,button)));
+[['cover','romanceCoverStatus','romanceCoverDelete'],['background','romanceBackgroundStatus','romanceBackgroundDelete'],['gabriel','romanceGabrielStatus','romanceGabrielDelete'],['helena','romanceHelenaStatus','romanceHelenaDelete']].forEach(([role,statusId,button])=>$(button).addEventListener('click',()=>deleteRomanceImage(role,statusId)));
+
+async function login(){secret=$("password").value;if(!secret){status($("loginStatus"),"Digite sua senha.","bad");return}status($("loginStatus"),"Verificando...");$("loginBtn").disabled=true;try{await loadItems();await loadPublications();await loadRomance();$("loginPanel").hidden=true;$("editor").hidden=false;status($("loginStatus"),"")}catch(error){secret="";status($("loginStatus"),error.message,"bad")}finally{$("loginBtn").disabled=false}}
 $("loginBtn").addEventListener("click",login);$("password").addEventListener("keydown",event=>{if(event.key==="Enter")login()});
 async function upload(file,type,title,replaceType,statusId,button){
 if(!file){status($(statusId),"Escolha uma imagem primeiro.","bad");return}
@@ -194,7 +261,7 @@ try{for(const file of files){const title=file.name.replace(/\.[^.]+$/,"");status
 });
 async function removeImage(id){const image=items.find(item=>item.id===id);if(!image||!confirm("Remover esta imagem da página institucional?"))return;try{await api("/api/admin/delete/"+encodeURIComponent(id),{method:"DELETE"});items=items.filter(item=>item.id!==id);render()}catch(error){alert(error.message)}}
 $("refreshBtn").addEventListener("click",async()=>{try{await loadItems()}catch(error){alert(error.message)}});
-$("logoutBtn").addEventListener("click",()=>{secret="";items=[];$("password").value="";$("editor").hidden=true;$("loginPanel").hidden=false;status($("loginStatus"),"Você saiu do editor.")});
+$("logoutBtn").addEventListener("click",()=>{Object.values(romanceObjectUrls).forEach(url=>URL.revokeObjectURL(url));Object.keys(romanceObjectUrls).forEach(key=>delete romanceObjectUrls[key]);secret="";items=[];$("password").value="";$("editor").hidden=true;$("loginPanel").hidden=false;status($("loginStatus"),"Você saiu do editor.")});
 </script>
 </body>
 </html>
