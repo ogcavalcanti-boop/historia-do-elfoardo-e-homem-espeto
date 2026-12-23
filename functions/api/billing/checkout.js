@@ -84,10 +84,16 @@ export async function onRequestPost({ request, env }) {
   try {
     const created = await asaasRequest(config, "/checkouts", "POST", payload);
     const checkoutId = String(created.id || "");
-    const checkoutBase = "https://asaas.com/checkoutSession/show?id=";
-    const checkoutUrl = checkoutId ? checkoutBase + encodeURIComponent(checkoutId) : null;
-    if (!checkoutId || typeof checkoutUrl !== "string" || !checkoutUrl.startsWith("https://")) {
-      throw new Error("O Asaas não retornou um checkout válido. Nenhum pagamento foi iniciado.");
+    // O Asaas retorna o link correto do ambiente: Sandbox ou Produção.
+    // Não montar manualmente em asaas.com, pois isso envia sessões Sandbox ao site de Produção.
+    const checkoutUrl = typeof created.link === "string" ? created.link : null;
+    let checkoutHost = "";
+    try { checkoutHost = new URL(checkoutUrl).hostname; } catch {}
+    const validHost = config.name === "sandbox"
+      ? checkoutHost === "sandbox.asaas.com"
+      : checkoutHost === "asaas.com";
+    if (!checkoutId || !checkoutUrl || !validHost) {
+      throw new Error("O Asaas não retornou um link de checkout válido para o ambiente " + config.name + ". Nenhum pagamento foi iniciado.");
     }
 
     mapping.checkoutId = checkoutId;
