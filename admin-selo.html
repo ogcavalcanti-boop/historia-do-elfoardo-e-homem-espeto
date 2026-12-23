@@ -96,6 +96,23 @@ h1{font-size:clamp(42px,6vw,68px);letter-spacing:-.055em}
 .romance-panel .romance-foot{border-top:1px solid #eadbd5;padding-top:15px;margin-top:20px;color:#887875;font-size:10px;line-height:1.7}
 @media(max-width:680px){.romance-panel .romance-grid{grid-template-columns:1fr}.romance-panel .romance-character{grid-template-columns:1fr}.romance-panel .romance-character .preview{grid-row:auto;max-width:240px}}
 
+
+/* Navegação lateral do editor */
+.editor-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start;margin-top:18px}
+.editor-sidebar{position:sticky;top:92px;align-self:start;padding:16px 12px;background:linear-gradient(160deg,#22262e,#191d23);border:1px solid var(--line);box-shadow:0 18px 45px #0002}
+.sidebar-label{padding:4px 10px 14px;color:var(--gold);font:800 9px "Manrope";letter-spacing:.2em}
+.editor-sidebar .editor-nav{display:flex;flex-direction:column;gap:5px;margin:0;padding:0;background:none;border:0;position:static;backdrop-filter:none}
+.editor-sidebar .editor-nav a{display:flex;align-items:center;gap:11px;padding:13px 11px;border:1px solid transparent;color:#c9c8c3;font-size:10px;letter-spacing:.07em;line-height:1.4}
+.editor-sidebar .editor-nav a:hover,.editor-sidebar .editor-nav a.active{background:#d4ad7814;border-color:#d4ad7850;color:#f0d2a4}
+.editor-sidebar .editor-nav a[hidden]{display:none}
+.sidebar-note{border-top:1px solid var(--line);margin:14px 8px 0;padding:13px 2px 2px;color:#858b95;font-size:10px;line-height:1.6}
+.editor-content{min-width:0}
+.editor-content>.panel{margin-top:0;margin-bottom:18px}
+.editor-content>.panel[hidden]{display:none!important}
+.editor-layout .editor-nav a span{letter-spacing:inherit}
+@media(max-width:850px){.editor-layout{grid-template-columns:1fr}.editor-sidebar{position:static;padding:10px}.editor-sidebar .editor-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar-note{display:none}}
+@media(max-width:520px){.editor-sidebar .editor-nav{grid-template-columns:1fr 1fr}.editor-sidebar .editor-nav a{font-size:9px;padding:11px 8px}.editor-layout{gap:12px}}
+
 </style>
 </head>
 <body>
@@ -107,7 +124,6 @@ h1{font-size:clamp(42px,6vw,68px);letter-spacing:-.055em}
 <div class="eyebrow">Painel independente · identidade da editora</div>
 <h1>Editor da Selo Cavalcanti</h1>
 <p class="lead">Gerencie a identidade visual, o puxador de Taboas City, o cenário, as publicações extras e as capas da página institucional — tudo em um só lugar. As HQs, páginas e capítulos permanecem no painel próprio.</p>
-<nav class="editor-nav" aria-label="Navegação do editor"><a href="#visual">Identidade visual</a><a href="#catalogo">Publicações</a><a href="#capas">Capas em destaque</a><a href="#romance" id="romanceNav" hidden>Projeto secreto · Romance</a></nav>
 <section class="panel login" id="loginPanel">
 <h2>Acesso restrito</h2><p>Entre com a senha de editor para administrar as imagens da Selo Cavalcanti.</p>
 <div class="field"><label for="password">Senha de editor</label><input id="password" type="password" autocomplete="current-password"></div>
@@ -115,7 +131,7 @@ h1{font-size:clamp(42px,6vw,68px);letter-spacing:-.055em}
 </section>
 <div id="editor" hidden>
 <div class="editor-stats" aria-live="polite"><div class="stat-card"><strong id="statImages">0</strong><span>Imagens cadastradas</span></div><div class="stat-card"><strong id="statCovers">0</strong><span>Capas em destaque</span></div><div class="stat-card"><strong id="statPublications">0</strong><span>Publicações extras</span></div></div>
-<section class="panel" id="visual">
+<div class="editor-layout"><aside class="editor-sidebar"><div class="sidebar-label">MENU DO EDITOR</div><nav class="editor-nav" aria-label="Funções do editor"><a href="#visual" data-editor-section="visual">◈ <span>Identidade visual</span></a><a href="#catalogo" data-editor-section="catalogo">▤ <span>Histórias e publicações</span></a><a href="#capas" data-editor-section="capas">▧ <span>Capas em destaque</span></a><a href="#romance" id="romanceNav" data-editor-section="romance" hidden>♡ <span>Projeto secreto · Romance</span></a></nav><div class="sidebar-note">Escolha uma função para abrir somente essa área.</div></aside><div class="editor-content"><section class="panel" id="visual">
 <div class="panel-head"><div><div class="eyebrow">Primeira tela</div><h2>Arte de abertura</h2></div><span class="status" id="brandStatus"></span></div>
 <p>A abertura mantém a identidade visual básica da editora. O puxador é uma peça independente: você envia a imagem que aparece dentro do formato orgânico, sem precisar recortá-la.</p>
 <div class="grid">
@@ -182,7 +198,7 @@ h1{font-size:clamp(42px,6vw,68px);letter-spacing:-.055em}
 <div class="row" style="margin-top:16px"><button class="btn" id="romanceSave" type="button">Salvar planejamento do romance</button><span class="status" id="romanceSaveStatus" aria-live="polite"></span></div>
 <div class="romance-foot">Privacidade: os arquivos deste projeto ficam em uma área separada do armazenamento público das HQs. As imagens não entram na galeria pública, e os endpoints de leitura exigem a senha do editor. Nada será adicionado ao catálogo público até uma decisão de lançamento.</div>
 </section>
-<div class="row" style="justify-content:flex-end;margin-top:18px"><button class="btn secondary" id="refreshBtn" type="button">Atualizar imagens</button><button class="btn secondary" id="logoutBtn" type="button">Sair do editor</button></div>
+</div></div><div class="row" style="justify-content:flex-end;margin-top:18px"><button class="btn secondary" id="refreshBtn" type="button">Atualizar imagens</button><button class="btn secondary" id="logoutBtn" type="button">Sair do editor</button></div>
 </div>
 </main>
 <script>
@@ -235,7 +251,9 @@ $('romanceSave').addEventListener('click',saveRomance);
 [['cover','romanceCoverFile','romanceCoverStatus','romanceCoverUpload'],['background','romanceBackgroundFile','romanceBackgroundStatus','romanceBackgroundUpload'],['background2','romanceBackground2File','romanceBackground2Status','romanceBackground2Upload'],['background3','romanceBackground3File','romanceBackground3Status','romanceBackground3Upload'],['gabriel','romanceGabrielFile','romanceGabrielStatus','romanceGabrielUpload'],['helena','romanceHelenaFile','romanceHelenaStatus','romanceHelenaUpload']].forEach(([role,input,statusId,button])=>$(button).addEventListener('click',()=>uploadRomanceImage(role,input,statusId,button)));
 [['cover','romanceCoverStatus','romanceCoverDelete'],['background','romanceBackgroundStatus','romanceBackgroundDelete'],['background2','romanceBackground2Status','romanceBackground2Delete'],['background3','romanceBackground3Status','romanceBackground3Delete'],['gabriel','romanceGabrielStatus','romanceGabrielDelete'],['helena','romanceHelenaStatus','romanceHelenaDelete']].forEach(([role,statusId,button])=>$(button).addEventListener('click',()=>deleteRomanceImage(role,statusId)));
 
-async function login(){secret=$("password").value;if(!secret){status($("loginStatus"),"Digite sua senha.","bad");return}status($("loginStatus"),"Verificando...");$("loginBtn").disabled=true;try{await loadItems();await loadPublications();await loadRomance();$("loginPanel").hidden=true;$("editor").hidden=false;$("romanceNav").hidden=false;status($("loginStatus"),"")}catch(error){secret="";status($("loginStatus"),error.message,"bad")}finally{$("loginBtn").disabled=false}}
+function activateEditorSection(id){const allowed=['visual','catalogo','capas','romance'];if(!allowed.includes(id))id='visual';allowed.forEach(key=>{const section=$(key);if(section)section.hidden=key!==id});document.querySelectorAll('[data-editor-section]').forEach(link=>link.classList.toggle('active',link.dataset.editorSection===id));}
+document.querySelectorAll('[data-editor-section]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();activateEditorSection(link.dataset.editorSection)}));
+async function login(){secret=$("password").value;if(!secret){status($("loginStatus"),"Digite sua senha.","bad");return}status($("loginStatus"),"Verificando...");$("loginBtn").disabled=true;try{await loadItems();await loadPublications();await loadRomance();$("loginPanel").hidden=true;$("editor").hidden=false;$("romanceNav").hidden=false;activateEditorSection('visual');status($("loginStatus"),"")}catch(error){secret="";status($("loginStatus"),error.message,"bad")}finally{$("loginBtn").disabled=false}}
 $("loginBtn").addEventListener("click",login);$("password").addEventListener("keydown",event=>{if(event.key==="Enter")login()});
 async function upload(file,type,title,replaceType,statusId,button){
 if(!file){status($(statusId),"Escolha uma imagem primeiro.","bad");return}
@@ -261,7 +279,7 @@ try{for(const file of files){const title=file.name.replace(/\.[^.]+$/,"");status
 });
 async function removeImage(id){const image=items.find(item=>item.id===id);if(!image||!confirm("Remover esta imagem da página institucional?"))return;try{await api("/api/admin/delete/"+encodeURIComponent(id),{method:"DELETE"});items=items.filter(item=>item.id!==id);render()}catch(error){alert(error.message)}}
 $("refreshBtn").addEventListener("click",async()=>{try{await loadItems()}catch(error){alert(error.message)}});
-$("logoutBtn").addEventListener("click",()=>{Object.values(romanceObjectUrls).forEach(url=>URL.revokeObjectURL(url));Object.keys(romanceObjectUrls).forEach(key=>delete romanceObjectUrls[key]);secret="";items=[];$("password").value="";$("romanceNav").hidden=true;$("editor").hidden=true;$("loginPanel").hidden=false;status($("loginStatus"),"Você saiu do editor.")});
+$("logoutBtn").addEventListener("click",()=>{Object.values(romanceObjectUrls).forEach(url=>URL.revokeObjectURL(url));Object.keys(romanceObjectUrls).forEach(key=>delete romanceObjectUrls[key]);secret="";items=[];$("password").value="";$("romanceNav").hidden=true;activateEditorSection("visual");$("editor").hidden=true;$("loginPanel").hidden=false;status($("loginStatus"),"Você saiu do editor.")});
 </script>
 </body>
 </html>
