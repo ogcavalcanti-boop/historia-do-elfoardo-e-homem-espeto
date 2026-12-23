@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#202329">
+<title>Editor da Selo Cavalcanti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#202329;--panel:#292e35;--panel2:#242930;--ink:#f0ece4;--muted:#b2b0aa;--line:#ffffff20;--gold:#c39a61;--wine:#a95763}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}
+.top{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100% - 1120px)/2));gap:15px}.brand{font:800 12px "Manrope";letter-spacing:.2em}.top-links{display:flex;align-items:center;gap:22px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.top-links a:hover{color:var(--gold)}
+.wrap{width:min(1120px,calc(100% - 36px));margin:48px auto 90px}.eyebrow{font:800 10px "Manrope";letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}h1{font:700 clamp(40px,6vw,64px)/1 "Playfair Display";margin:14px 0 12px;letter-spacing:-.04em}.lead{max-width:690px;color:var(--muted);font-size:13px;line-height:1.85;margin:0 0 28px}
+.panel{background:var(--panel);border:1px solid var(--line);padding:clamp(18px,3vw,28px);margin-top:18px}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}.panel h2{font:700 24px "Playfair Display";margin:4px 0 9px}.panel p{max-width:720px;color:var(--muted);font-size:12px;line-height:1.8;margin:0 0 18px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.asset{background:var(--panel2);border:1px solid var(--line);padding:15px;min-width:0}.asset h3{font:700 16px "Manrope";margin:0 0 10px}.preview{aspect-ratio:16/9;background:#171b20;border:1px solid #ffffff26;background-position:center;background-size:cover;display:grid;place-items:center;color:#898984;font-size:10px;text-align:center;overflow:hidden}.preview img{width:100%;height:100%;object-fit:cover}.preview.logo{aspect-ratio:16/9;background-image:linear-gradient(135deg,#363a41,#171b20)}.asset label{display:block;font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#d7d0c2;margin:14px 0 7px}.asset input[type=file],.upload-line input[type=file]{width:100%;font-size:11px;color:var(--muted)}.hint{font-size:10px;line-height:1.65;color:#969894;margin-top:8px}.btn{border:0;background:var(--gold);color:#202329;padding:12px 16px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.btn:hover{filter:brightness(1.08)}.btn:disabled{opacity:.45;cursor:wait}.btn.secondary{background:transparent;border:1px solid #ffffff45;color:var(--ink)}.btn.danger{background:#8e414c;color:#fff}.asset .btn{width:100%;margin-top:13px}.status{min-height:17px;margin-top:9px;font-size:11px;color:var(--muted)}.status.good{color:#b6d39b}.status.bad{color:#e7a2a2}
+.login{max-width:470px}.field{display:grid;gap:7px;margin:14px 0}.field label{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#d7d0c2}.field input{background:#171b20;color:#fff;border:1px solid #ffffff32;padding:13px;width:100%;min-height:44px}.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.cover-upload{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:end}.cover-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:20px}.cover-item{border:1px solid var(--line);background:var(--panel2);padding:8px;min-width:0}.cover-item img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;background:#171b20}.cover-item strong{display:block;font-size:11px;line-height:1.45;margin:9px 2px 8px;overflow-wrap:anywhere}.cover-item .btn{width:100%;padding:9px 6px;font-size:8px}.empty{padding:24px;border:1px dashed #ffffff38;color:var(--muted);font-size:11px;text-align:center;line-height:1.7;grid-column:1/-1}
+@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}.cover-list{grid-template-columns:repeat(3,minmax(0,1fr))}.top{padding:0 18px}.top-links{gap:12px;font-size:9px}}
+@media(max-width:540px){.top{height:auto;min-height:70px;align-items:flex-start;padding:18px;flex-direction:column}.top-links{width:100%;justify-content:space-between}.wrap{margin:32px auto 60px}.grid{grid-template-columns:1fr}.cover-upload{grid-template-columns:1fr}.cover-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="/">SELO CAVALCANTI</a>
+<nav class="top-links"><a href="/admin.html">Painel das HQs</a><a href="/">Ver site ↗</a></nav>
+</header>
+<main class="wrap">
+<div class="eyebrow">Painel independente · identidade da editora</div>
+<h1>Editor da Selo Cavalcanti</h1>
+<p class="lead">Esta área controla somente a página institucional da editora. As capas e páginas dos capítulos continuam no painel das HQs e não são alteradas aqui.</p>
+<section class="panel login" id="loginPanel">
+<h2>Acesso restrito</h2><p>Entre com a senha de editor para administrar as imagens da Selo Cavalcanti.</p>
+<div class="field"><label for="password">Senha de editor</label><input id="password" type="password" autocomplete="current-password"></div>
+<div class="row"><button class="btn" id="loginBtn">Entrar</button><span class="status" id="loginStatus" aria-live="polite"></span></div>
+</section>
+<div id="editor" hidden>
+<section class="panel">
+<div class="panel-head"><div><div class="eyebrow">Primeira tela</div><h2>Logo e arte de abertura</h2></div><span class="status" id="brandStatus"></span></div>
+<p>A logo e a arte da primeira tela representam a editora inteira. Use uma imagem de fundo que não dependa de personagens ou elementos exclusivos de uma única publicação.</p>
+<div class="grid">
+<article class="asset"><h3>Logo oficial</h3><div class="preview logo" id="logoPreview"><span>Logo ainda não enviada</span></div><label for="logoFile">Arquivo da logo</label><input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp"><div class="hint">PNG transparente recomendado. A logo aparece no centro da abertura e no cabeçalho.</div><button class="btn" id="logoSave">Salvar logo</button><div class="status" id="logoStatus" aria-live="polite"></div></article>
+<article class="asset"><h3>Arte de abertura</h3><div class="preview" id="heroPreview"><span>Arte principal ainda não enviada</span></div><label for="heroFile">Imagem de fundo</label><input id="heroFile" type="file" accept="image/png,image/jpeg,image/webp"><div class="hint">Preferência por 16:9 ou mais largo, com espaço visual para a logo. A imagem se ajusta ao celular sem deformar.</div><button class="btn" id="heroSave">Salvar arte</button><div class="status" id="heroStatus" aria-live="polite"></div></article>
+<article class="asset"><h3>Fundo de Taboas City</h3><div class="preview" id="cityPreview"><span>Cenário de Taboas City ainda não enviado</span></div><label for="cityFile">Imagem do cenário</label><input id="cityFile" type="file" accept="image/png,image/jpeg,image/webp"><div class="hint">Esta imagem aparece atrás do texto ao lado das capas na seção de universos. É independente do fundo da primeira tela.</div><button class="btn" id="citySave">Salvar fundo da cidade</button><div class="status" id="cityStatus" aria-live="polite"></div></article>
+</div>
+</section>
+<section class="panel">
+<div class="eyebrow">Publicações em destaque</div><h2>Capas da pilha / carrossel</h2>
+<p>Adicione aqui as capas que aparecem sobrepostas na página inicial. A ordem é a ordem de envio: a primeira fica à frente, a seguinte aparece parcialmente atrás. Ao avançar o carrossel, elas trocam de posição. Esta galeria é separada das capas internas cadastradas no painel das HQs.</p>
+<form id="coversForm">
+<div class="cover-upload"><div class="field"><label for="coversFiles">Selecionar uma ou mais capas</label><input id="coversFiles" type="file" accept="image/png,image/jpeg,image/webp" multiple><div class="hint">Selecione várias capas ao mesmo tempo. Os arquivos serão enviados em ordem alfabética pelo nome e adicionados ao final da sequência.</div></div><button class="btn" id="coversSave" type="submit">Adicionar capas</button></div>
+</form>
+<div class="status" id="coversStatus" aria-live="polite"></div>
+<div class="cover-list" id="coversList"><div class="empty">As capas cadastradas aparecerão aqui.</div></div>
+</section>
+<div class="row" style="justify-content:flex-end;margin-top:18px"><button class="btn secondary" id="refreshBtn" type="button">Atualizar imagens</button><button class="btn secondary" id="logoutBtn" type="button">Sair do editor</button></div>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let secret="",items=[];
+function status(el,message,kind=""){el.textContent=message;el.className="status "+kind}
+function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
+async function api(path,options={}){const headers=new Headers(options.headers||{});headers.set("Authorization","Bearer "+secret);const response=await fetch(path,{...options,headers,cache:"no-store"});let data={};try{data=await response.json()}catch{}if(!response.ok)throw new Error(data.error||"Não foi possível concluir a operação.");return data}
+function findLatest(type){return items.filter(item=>item.imageType===type).sort((a,b)=>String(b.createdAt||"").localeCompare(String(a.createdAt||"")))[0]}
+function showPreview(id,item,emptyText){const box=$(id);if(!box)return;box.innerHTML=item?'<img src="'+item.url+'" alt="Prévia da imagem">':'<span>'+emptyText+'</span>'}
+function render(){
+showPreview("logoPreview",findLatest("brand-logo"),"Logo ainda não enviada");
+showPreview("heroPreview",findLatest("brand-hero"),"Arte principal ainda não enviada");
+showPreview("cityPreview",findLatest("selo-city-background"),"Cenário de Taboas City ainda não enviado");
+const covers=items.filter(item=>item.imageType==="selo-cover").sort((a,b)=>String(a.createdAt||"").localeCompare(String(b.createdAt||"")));
+$("coversList").innerHTML=covers.length?covers.map((item,index)=>'<article class="cover-item"><img src="'+item.url+'" alt="Capa '+(index+1)+'" loading="lazy"><strong>'+(index+1)+'. '+escapeHtml(item.title||"Capa da publicação")+'</strong><button class="btn danger" type="button" data-remove-cover="'+escapeHtml(item.id)+'">Remover capa</button></article>').join(""):'<div class="empty">Nenhuma capa adicionada. As imagens não serão puxadas automaticamente do painel das HQs: adicione aqui as capas que deseja exibir na homepage.</div>';
+document.querySelectorAll("[data-remove-cover]").forEach(button=>button.addEventListener("click",()=>removeImage(button.dataset.removeCover)));
+}
+async function loadItems(){const data=await api("/api/admin/list");items=data.items||[];render()}
+async function login(){secret=$("password").value;if(!secret){status($("loginStatus"),"Digite sua senha.","bad");return}status($("loginStatus"),"Verificando...");$("loginBtn").disabled=true;try{await loadItems();$("loginPanel").hidden=true;$("editor").hidden=false;status($("loginStatus"),"")}catch(error){secret="";status($("loginStatus"),error.message,"bad")}finally{$("loginBtn").disabled=false}}
+$("loginBtn").addEventListener("click",login);$("password").addEventListener("keydown",event=>{if(event.key==="Enter")login()});
+async function upload(file,type,title,replaceType,statusId,button){
+if(!file){status($(statusId),"Escolha uma imagem primeiro.","bad");return}
+if(file.size<=0||file.size>20*1024*1024){status($(statusId),"Use uma imagem de até 20 MB.","bad");return}
+button.disabled=true;status($(statusId),"Enviando imagem...");
+try{
+const form=new FormData();form.append("file",file);form.append("issue","Identidade Selo Cavalcanti");form.append("page",type==="selo-cover"?"cover":"brand");form.append("title",title);form.append("chapter","1");form.append("imageType",type);
+const result=await api("/api/admin/upload",{method:"POST",body:form});
+const previous=replaceType?items.filter(item=>item.imageType===replaceType):[];
+items.push({...result,imageType:type,issue:"Identidade Selo Cavalcanti",createdAt:new Date().toISOString()});
+for(const old of previous){try{await api("/api/admin/delete/"+encodeURIComponent(old.id),{method:"DELETE"});items=items.filter(item=>item.id!==old.id)}catch(error){console.warn("A imagem antiga permaneceu salva:",error)}}
+render();status($(statusId),"Imagem salva na identidade da editora.","good");return true;
+}catch(error){status($(statusId),error.message,"bad");return false}
+finally{button.disabled=false}
+}
+$("logoSave").addEventListener("click",()=>upload($("logoFile").files[0],"brand-logo","Logo Selo Cavalcanti","brand-logo","logoStatus",$("logoSave")));
+$("heroSave").addEventListener("click",()=>upload($("heroFile").files[0],"brand-hero","Arte de abertura Selo Cavalcanti","brand-hero","heroStatus",$("heroSave")));
+$("citySave").addEventListener("click",()=>upload($("cityFile").files[0],"selo-city-background","Fundo da seção Taboas City","selo-city-background","cityStatus",$("citySave")));
+$("coversForm").addEventListener("submit",async event=>{
+event.preventDefault();const input=$("coversFiles");const files=[...input.files];if(!files.length){status($("coversStatus"),"Selecione pelo menos uma capa.","bad");return}
+const collator=new Intl.Collator("pt-BR",{numeric:true,sensitivity:"base"});files.sort((a,b)=>collator.compare(a.name,b.name));const button=$("coversSave");button.disabled=true;let done=0;
+try{for(const file of files){const title=file.name.replace(/\.[^.]+$/,"");status($("coversStatus"),"Enviando "+(done+1)+" de "+files.length+" · "+file.name);const form=new FormData();form.append("file",file);form.append("issue","Capas da homepage Selo Cavalcanti");form.append("page","cover");form.append("title",title);form.append("chapter","1");form.append("imageType","selo-cover");const result=await api("/api/admin/upload",{method:"POST",body:form});items.push({...result,imageType:"selo-cover",title,createdAt:new Date().toISOString()});done++;render()}status($("coversStatus"),done+" capa(s) adicionada(s) à pilha.","good");input.value=""}catch(error){status($("coversStatus"),done+" capa(s) enviada(s). Falha: "+error.message,"bad")}finally{button.disabled=false}
+});
+async function removeImage(id){const image=items.find(item=>item.id===id);if(!image||!confirm("Remover esta imagem da página institucional?"))return;try{await api("/api/admin/delete/"+encodeURIComponent(id),{method:"DELETE"});items=items.filter(item=>item.id!==id);render()}catch(error){alert(error.message)}}
+$("refreshBtn").addEventListener("click",async()=>{try{await loadItems()}catch(error){alert(error.message)}});
+$("logoutBtn").addEventListener("click",()=>{secret="";items=[];$("password").value="";$("editor").hidden=true;$("loginPanel").hidden=false;status($("loginStatus"),"Você saiu do editor.")});
+</script>
+</body>
+</html>
