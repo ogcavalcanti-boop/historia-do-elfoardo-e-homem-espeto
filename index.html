@@ -93,6 +93,33 @@ nav.open{display:flex}
 .universe-copy h3{font-size:33px}
 .footer-links{display:grid;grid-template-columns:1fr 1fr}
 }
+
+/* Atmosfera de HQ: textura de impressão, luz em movimento e pequenos acentos */
+body{background-color:#171a20;background-image:radial-gradient(circle at 12% 18%,#c2768210 0 1px,transparent 1.8px),radial-gradient(circle at 82% 68%,#d1ad7910 0 1px,transparent 1.8px);background-size:17px 17px,23px 23px}
+.hero{background:radial-gradient(ellipse at 78% 48%,#403842 0%,#252832 35%,#171a20 74%),linear-gradient(135deg,#171a20,#252832)}
+.hero:before{opacity:.72;background:
+radial-gradient(circle,#e4c7a72b 0 1px,transparent 1.7px) 0 0/12px 12px,
+repeating-linear-gradient(112deg,transparent 0 74px,#d6b28b08 75px 77px,transparent 78px 145px),
+linear-gradient(115deg,transparent 0 48%,#c2768218 48.1%,transparent 68%),
+radial-gradient(ellipse at 18% 80%,#8d53602b,transparent 42%);
+animation:comicDrift 24s ease-in-out infinite alternate}
+.hero:after{height:2px;background:linear-gradient(90deg,transparent,#c2768270 18%,#d1ad7970 52%,transparent);box-shadow:0 0 18px #c2768230}
+.section{background-color:#191c23;background-image:radial-gradient(circle,#e7d6c51a 0 1px,transparent 1.5px),radial-gradient(ellipse at 88% 12%,#a75f6c14,transparent 38%);background-size:15px 15px,auto}
+.section-heading h2{position:relative}
+.section-heading h2:after{content:"";display:block;width:58px;height:3px;margin-top:15px;background:linear-gradient(90deg,#c27682,#d1ad79);transform:skewX(-28deg);transform-origin:left}
+.universe{position:relative;box-shadow:0 22px 65px #080a0e55, inset 0 0 0 1px #ffffff0a;background-image:linear-gradient(135deg,#30323c,#20242b),radial-gradient(circle,#fff2 0 1px,transparent 1.5px);background-size:auto,13px 13px}
+.cover-card.front{animation:coverBreathe 6.5s ease-in-out infinite}
+.universe-info:before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:repeating-linear-gradient(118deg,transparent 0 105px,#ffffff08 106px 107px,transparent 108px 190px);mix-blend-mode:screen;animation:lightSweep 18s linear infinite}
+.about{background-color:#20242b;background-image:radial-gradient(circle,#e8d7c51a 0 1px,transparent 1.5px),linear-gradient(115deg,transparent 0 65%,#c2768210 65.1%,transparent 82%);background-size:16px 16px,auto}
+.principle{position:relative;transition:transform .25s,border-color .25s}
+.principle:hover{transform:translateY(-4px);border-color:#c9a574}
+.button{box-shadow:0 7px 22px #080a0e30}
+.button:hover{box-shadow:0 10px 28px #080a0e55}
+@keyframes comicDrift{from{background-position:0 0,0 0,0 0,0 0}to{background-position:22px -18px,-30px 24px,18px 0,0 0}}
+@keyframes coverBreathe{0%,100%{filter:drop-shadow(0 16px 22px #080a0e28)}50%{filter:drop-shadow(0 22px 27px #080a0e55)}}
+@keyframes lightSweep{0%{transform:translateX(-9%);opacity:.35}50%{opacity:.8}100%{transform:translateX(9%);opacity:.35}}
+@media(prefers-reduced-motion:reduce){.hero:before,.universe-info:before,.cover-card.front{animation:none!important}}
+
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
