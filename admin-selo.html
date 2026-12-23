@@ -17,6 +17,58 @@
 @media(max-width:800px){.grid{grid-template-columns:1fr 1fr}.cover-list{grid-template-columns:repeat(3,minmax(0,1fr))}.top{padding:0 18px}.top-links{gap:12px;font-size:9px}}
 @media(max-width:540px){.top{height:auto;min-height:70px;align-items:flex-start;padding:18px;flex-direction:column}.top-links{width:100%;justify-content:space-between}.wrap{margin:32px auto 60px}.grid{grid-template-columns:1fr}.cover-upload{grid-template-columns:1fr}.cover-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .asset input:not([type=file]){display:block;width:100%;min-height:42px;padding:11px 12px;background:#171b20;color:#f0ece4;border:1px solid #ffffff32;font:12px "DM Sans",sans-serif}.asset input:focus{outline:2px solid #c39a61;outline-offset:1px}
+
+/* Refinamento do painel administrativo */
+:root{--bg:#17191e;--panel:#22262e;--panel2:#1b1f26;--gold:#d4ad78;--line:#ffffff18;--muted:#aeb3bd}
+body{background:radial-gradient(ellipse at 80% -15%,#59402a44,transparent 38%),var(--bg)}
+.top{position:sticky;top:0;z-index:20;background:#17191eeb;backdrop-filter:blur(18px);height:72px;padding-inline:max(24px,calc((100% - 1180px)/2))}
+.brand{font-size:13px;letter-spacing:.24em}.top-links{font-size:10px}
+.wrap{width:min(1180px,calc(100% - 40px));margin:42px auto 100px}
+h1{font-size:clamp(42px,6vw,68px);letter-spacing:-.055em}
+.lead{font-size:14px;max-width:760px}
+.editor-nav{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 32px;padding:10px;background:#ffffff08;border:1px solid var(--line);position:sticky;top:72px;z-index:10;backdrop-filter:blur(12px)}
+.editor-nav a{padding:11px 14px;color:#d2d0ca;font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;border:1px solid transparent}
+.editor-nav a:hover{border-color:#d4ad7855;color:var(--gold);background:#d4ad7810}
+.panel{border-radius:3px;padding:clamp(20px,3vw,32px);margin-top:20px;box-shadow:0 18px 55px #00000014;scroll-margin-top:150px}
+.panel h2{font-size:27px}.panel p{font-size:13px;max-width:800px}
+.panel-head{align-items:center}
+.eyebrow{font-size:10px;letter-spacing:.22em}
+.grid{gap:16px}
+.asset{border-radius:3px;padding:17px;background:linear-gradient(145deg,#20242c,#1a1e25);border-color:#ffffff1c;transition:border-color .2s,transform .2s}
+.asset:hover{border-color:#d4ad7855;transform:translateY(-2px)}
+.asset h3{font-size:15px;line-height:1.4}
+.preview{border-radius:2px;aspect-ratio:16/9;background-color:#11151a}
+.preview img{transition:transform .35s}.preview:hover img{transform:scale(1.025)}
+.asset label,.field label{font-size:10px;letter-spacing:.13em}
+.asset input:not([type=file]),.field input{border-radius:2px;background:#13171d;border-color:#ffffff27}
+.asset input[type=file],.field input[type=file]{padding:9px;background:#13171d;border:1px dashed #ffffff35;min-height:44px}
+.asset input:focus,.field input:focus{outline:2px solid #d4ad78}
+.btn{border-radius:2px;min-height:42px;transition:filter .2s,transform .2s}
+.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.btn.secondary{border-color:#ffffff38}
+.status{font-size:11px;line-height:1.5}
+.cover-list{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.cover-item{border-radius:2px;padding:10px;border-color:#ffffff20;transition:border-color .2s,transform .2s}
+.cover-item:hover{border-color:#d4ad7877;transform:translateY(-2px)}
+.cover-item img{border-radius:1px}
+.cover-item strong{font-size:11px;min-height:32px}
+.cover-item .btn{min-height:36px}
+.empty{border-radius:2px;padding:32px}
+.editor-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.stat-card{padding:16px 18px;background:#ffffff08;border:1px solid var(--line)}
+.stat-card strong{display:block;font:700 26px "Manrope";color:var(--gold)}
+.stat-card span{display:block;margin-top:4px;font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pub-actions{display:flex;gap:6px;margin-top:12px}
+.pub-actions .btn{flex:1;padding:8px 5px;font-size:8px}
+#publicationForm .asset{min-width:0}
+#pubDescription{width:100%;min-height:42px}
+#coverSearch{max-width:340px;margin:12px 0 0}
+.helper-line{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.tag{display:inline-flex;padding:5px 8px;border:1px solid #d4ad7855;color:var(--gold);font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+[hidden]{display:none!important}
+@media(max-width:800px){.cover-list{grid-template-columns:repeat(3,minmax(0,1fr))}.editor-stats{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:540px){.top{position:relative}.editor-nav{top:0;position:relative;gap:4px}.editor-nav a{padding:10px 8px;font-size:8px}.wrap{width:calc(100% - 28px);margin-top:28px}.cover-list{grid-template-columns:repeat(2,minmax(0,1fr))}.editor-stats{gap:7px}.stat-card{padding:12px}.stat-card strong{font-size:21px}.stat-card span{font-size:8px}}
+
 </style>
 </head>
 <body>
@@ -27,14 +79,16 @@
 <main class="wrap">
 <div class="eyebrow">Painel independente · identidade da editora</div>
 <h1>Editor da Selo Cavalcanti</h1>
-<p class="lead">Esta área controla somente a página institucional da editora. As capas e páginas dos capítulos continuam no painel das HQs e não são alteradas aqui.</p>
+<p class="lead">Gerencie a identidade visual, o puxador de Taboas City, o cenário, as publicações extras e as capas da página institucional — tudo em um só lugar. As HQs, páginas e capítulos permanecem no painel próprio.</p>
+<nav class="editor-nav" aria-label="Navegação do editor"><a href="#visual">Identidade visual</a><a href="#catalogo">Publicações</a><a href="#capas">Capas em destaque</a></nav>
 <section class="panel login" id="loginPanel">
 <h2>Acesso restrito</h2><p>Entre com a senha de editor para administrar as imagens da Selo Cavalcanti.</p>
 <div class="field"><label for="password">Senha de editor</label><input id="password" type="password" autocomplete="current-password"></div>
 <div class="row"><button class="btn" id="loginBtn">Entrar</button><span class="status" id="loginStatus" aria-live="polite"></span></div>
 </section>
 <div id="editor" hidden>
-<section class="panel">
+<div class="editor-stats" aria-live="polite"><div class="stat-card"><strong id="statImages">0</strong><span>Imagens cadastradas</span></div><div class="stat-card"><strong id="statCovers">0</strong><span>Capas em destaque</span></div><div class="stat-card"><strong id="statPublications">0</strong><span>Publicações extras</span></div></div>
+<section class="panel" id="visual">
 <div class="panel-head"><div><div class="eyebrow">Primeira tela</div><h2>Arte de abertura</h2></div><span class="status" id="brandStatus"></span></div>
 <p>A abertura mantém a identidade visual básica da editora. O puxador é uma peça independente: você envia a imagem que aparece dentro do formato orgânico, sem precisar recortá-la.</p>
 <div class="grid">
@@ -44,7 +98,7 @@
 </div>
 </section>
 
-<section class="panel">
+<section class="panel" id="catalogo">
 <div class="eyebrow">Catálogo expansível</div><h2>Adicionar publicação ou universo</h2>
 <p>Cadastre novas histórias para aparecerem abaixo da publicação em destaque. O cadastro não altera a HQ existente.</p>
 <form id="publicationForm">
@@ -57,13 +111,21 @@
 </div>
 <div class="row" style="margin-top:14px"><button class="btn" type="submit" id="pubSave">Adicionar ao catálogo</button><span class="status" id="pubStatus" aria-live="polite"></span></div>
 </form><div id="pubList" class="cover-list"></div>
+<div class="asset" id="pubEditor" hidden style="margin-top:18px"><h3 id="pubEditorTitle">Editar publicação</h3><div class="grid">
+<div><label for="editPubTitle">Título</label><input id="editPubTitle" maxlength="90"></div>
+<div><label for="editPubUniverse">Universo / coleção</label><input id="editPubUniverse" maxlength="90"></div>
+<div><label for="editPubHref">Endereço interno</label><input id="editPubHref" maxlength="180"></div>
+<div><label for="editPubCover">URL da capa</label><input id="editPubCover" maxlength="400"></div>
+<div style="grid-column:1/-1"><label for="editPubDescription">Sinopse</label><input id="editPubDescription" maxlength="260"></div>
+</div><div class="row" style="margin-top:14px"><button class="btn" id="pubEditSave" type="button">Salvar alterações</button><button class="btn secondary" id="pubEditCancel" type="button">Cancelar</button><span class="status" id="pubEditStatus"></span></div></div>
 </section>
-<section class="panel">
+<section class="panel" id="capas">
 <div class="eyebrow">Publicações em destaque</div><h2>Capas da pilha / carrossel</h2>
 <p>Adicione aqui as capas que aparecem sobrepostas na página inicial. A ordem é a ordem de envio: a primeira fica à frente, a seguinte aparece parcialmente atrás. Ao avançar o carrossel, elas trocam de posição. Esta galeria é separada das capas internas cadastradas no painel das HQs.</p>
 <form id="coversForm">
 <div class="cover-upload"><div class="field"><label for="coversFiles">Selecionar uma ou mais capas</label><input id="coversFiles" type="file" accept="image/png,image/jpeg,image/webp" multiple><div class="hint">Selecione várias capas ao mesmo tempo. Os arquivos serão enviados em ordem alfabética pelo nome e adicionados ao final da sequência.</div></div><button class="btn" id="coversSave" type="submit">Adicionar capas</button></div>
 </form>
+<div class="helper-line"><span class="tag">Ordem de envio = ordem do carrossel</span><input id="coverSearch" placeholder="Buscar capa pelo nome..." aria-label="Buscar capa"></div>
 <div class="status" id="coversStatus" aria-live="polite"></div>
 <div class="cover-list" id="coversList"><div class="empty">As capas cadastradas aparecerão aqui.</div></div>
 </section>
@@ -85,14 +147,27 @@ showPreview("cityPreview",findLatest("selo-city-background"),"Cenário de Taboas
 const covers=items.filter(item=>item.imageType==="selo-cover").sort((a,b)=>String(a.createdAt||"").localeCompare(String(b.createdAt||"")));
 $("coversList").innerHTML=covers.length?covers.map((item,index)=>'<article class="cover-item"><img src="'+item.url+'" alt="Capa '+(index+1)+'" loading="lazy"><strong>'+(index+1)+'. '+escapeHtml(item.title||"Capa da publicação")+'</strong><button class="btn danger" type="button" data-remove-cover="'+escapeHtml(item.id)+'">Remover capa</button></article>').join(""):'<div class="empty">Nenhuma capa adicionada. As imagens não serão puxadas automaticamente do painel das HQs: adicione aqui as capas que deseja exibir na homepage.</div>';
 document.querySelectorAll("[data-remove-cover]").forEach(button=>button.addEventListener("click",()=>removeImage(button.dataset.removeCover)));
+const coversCount=items.filter(item=>item.imageType==="selo-cover").length;
+$("statImages").textContent=items.length;
+$("statCovers").textContent=coversCount;
+$("statPublications").textContent=publications.length;
+filterCovers();
 }
 
 let publications=[];
 async function loadPublications(){const response=await fetch('/api/publications',{cache:'no-store'});const data=await response.json();publications=data.publications||[];renderPublications()}
-function renderPublications(){const host=$('pubList');if(!host)return;host.innerHTML=publications.length?publications.map((p,i)=>'<article class="cover-item"><strong>'+escapeHtml(p.title)+'</strong><small>'+escapeHtml(p.universe||'Publicação')+'</small><button class="btn danger" type="button" data-pub-remove="'+i+'">Remover do catálogo</button></article>').join(''):'<div class="empty">Nenhuma publicação adicional cadastrada.</div>';host.querySelectorAll('[data-pub-remove]').forEach(btn=>btn.addEventListener('click',async()=>{publications.splice(Number(btn.dataset.pubRemove),1);await savePublications()}))}
-async function savePublications(){try{const result=await api('/api/admin/publications',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({publications})});publications=result.publications||publications;renderPublications();status($('pubStatus'),'Catálogo atualizado.','good')}catch(error){status($('pubStatus'),error.message,'bad')}}
+function renderPublications(){const host=$('pubList');if(!host)return;host.innerHTML=publications.length?publications.map((p,i)=>'<article class="cover-item"><strong>'+escapeHtml(p.title)+'</strong><small>'+escapeHtml(p.universe||'Publicação')+'</small><div class="pub-actions"><button class="btn secondary" type="button" data-pub-edit="'+i+'">Editar</button><button class="btn danger" type="button" data-pub-remove="'+i+'">Remover</button></div></article>').join(''):'<div class="empty">Nenhuma publicação adicional cadastrada.</div>';host.querySelectorAll('[data-pub-edit]').forEach(btn=>btn.addEventListener('click',()=>editPublication(Number(btn.dataset.pubEdit))));host.querySelectorAll('[data-pub-remove]').forEach(btn=>btn.addEventListener('click',async()=>{const index=Number(btn.dataset.pubRemove);if(!confirm('Remover "'+publications[index].title+'" do catálogo?'))return;const previous=[...publications];publications.splice(index,1);await savePublications(previous)}));$("statPublications").textContent=publications.length}
+async function savePublications(previous=null){try{const result=await api('/api/admin/publications',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({publications})});publications=result.publications||publications;renderPublications();status($('pubStatus'),'Catálogo atualizado.','good');return true}catch(error){if(previous)publications=previous;renderPublications();status($('pubStatus'),error.message,'bad');return false}}
+let editingPublication=-1;
+function editPublication(index){const p=publications[index];if(!p)return;editingPublication=index;$('editPubTitle').value=p.title||'';$('editPubUniverse').value=p.universe||'';$('editPubHref').value=p.href||'';$('editPubCover').value=p.cover||'';$('editPubDescription').value=p.description||'';$('pubEditor').hidden=false;$('pubEditorTitle').textContent='Editar: '+p.title;$('pubEditStatus').textContent='';$('pubEditor').scrollIntoView({behavior:'smooth',block:'center'});}
+$('pubEditCancel').addEventListener('click',()=>{$('pubEditor').hidden=true;editingPublication=-1});
+$('pubEditSave').addEventListener('click',async()=>{if(editingPublication<0)return;const href=$('editPubHref').value.trim();if(!href.startsWith('/')||href.startsWith('//')){status($('pubEditStatus'),'Use um caminho interno começando com /.','bad');return}const previous=[...publications];publications[editingPublication]={title:$('editPubTitle').value.trim(),universe:$('editPubUniverse').value.trim(),href,cover:$('editPubCover').value.trim(),description:$('editPubDescription').value.trim()};const ok=await savePublications(previous);if(ok){$('pubEditor').hidden=true;editingPublication=-1}});
+function filterCovers(){const term=($('coverSearch')?.value||'').trim().toLocaleLowerCase('pt-BR');document.querySelectorAll('#coversList .cover-item').forEach(card=>{card.hidden=!!term&&!card.textContent.toLocaleLowerCase('pt-BR').includes(term)})}
+$('coverSearch').addEventListener('input',filterCovers);
 $('publicationForm').addEventListener('submit',async event=>{event.preventDefault();const title=$('pubTitle').value.trim(),universe=$('pubUniverse').value.trim(),href=$('pubHref').value.trim(),description=$('pubDescription').value.trim();let cover=$('pubCover').value.trim();if(!href.startsWith('/')||href.startsWith('//')){status($('pubStatus'),'Use um caminho interno começando com /.','bad');return}const file=$('pubCoverFile').files[0];if(file){const form=new FormData();form.append('file',file);form.append('issue','Capas do catálogo Selo Cavalcanti');form.append('page','cover');form.append('title',title);form.append('chapter','1');form.append('imageType','selo-publication-cover');try{status($('pubStatus'),'Enviando capa...');const uploaded=await api('/api/admin/upload',{method:'POST',body:form});cover=uploaded.url}catch(error){status($('pubStatus'),error.message,'bad');return}}publications.push({title,universe,href,cover,description});await savePublications();$('publicationForm').reset()});
 async function loadItems(){const data=await api("/api/admin/list");items=data.items||[];render()}
+function bindPreview(inputId,previewId,label){$(inputId).addEventListener('change',()=>{const file=$(inputId).files[0];if(!file)return;if(!['image/png','image/jpeg','image/webp'].includes(file.type)){status($(previewId).parentElement.querySelector('.status')||$('heroStatus'),'Formato inválido. Use PNG, JPG ou WEBP.','bad');return}const reader=new FileReader();reader.onload=()=>{$(previewId).innerHTML='<img src="'+reader.result+'" alt="Prévia de '+label+'">'};reader.readAsDataURL(file)})}
+bindPreview('heroFile','heroPreview','arte de abertura');bindPreview('pullerFile','pullerPreview','puxador');bindPreview('cityFile','cityPreview','cenário de Taboas City');
 async function login(){secret=$("password").value;if(!secret){status($("loginStatus"),"Digite sua senha.","bad");return}status($("loginStatus"),"Verificando...");$("loginBtn").disabled=true;try{await loadItems();await loadPublications();$("loginPanel").hidden=true;$("editor").hidden=false;status($("loginStatus"),"")}catch(error){secret="";status($("loginStatus"),error.message,"bad")}finally{$("loginBtn").disabled=false}}
 $("loginBtn").addEventListener("click",login);$("password").addEventListener("keydown",event=>{if(event.key==="Enter")login()});
 async function upload(file,type,title,replaceType,statusId,button){
