@@ -1,4 +1,4 @@
-import { asaasRequest, authenticateReader, getActivePlan, getEnvironment, json } from "./_shared.js";
+import { asaasRequest, authenticateReader, emailEntitlementKey, getActivePlan, getEnvironment, json } from "./_shared.js";
 
 function validCpf(value) {
   const cpf = String(value || "").replace(/\D/g, "");
@@ -58,7 +58,8 @@ export async function onRequestPost({ request, env }) {
   }
 
   const entitlementKey = "billing:entitlement:" + user.id;
-  const existing = await env.COMICS_IMAGES.get(entitlementKey, "json").catch(() => null);
+  let existing = await env.COMICS_IMAGES.get(entitlementKey, "json").catch(() => null);
+  if (!existing && user.email) existing = await env.COMICS_IMAGES.get(await emailEntitlementKey(user.email), "json").catch(() => null);
   if (existing?.status === "active" && Date.parse(existing.activeUntil || "") > Date.now()) {
     return json({ error: "Sua conta já possui uma assinatura ativa. Não criamos uma segunda cobrança." }, 409);
   }
