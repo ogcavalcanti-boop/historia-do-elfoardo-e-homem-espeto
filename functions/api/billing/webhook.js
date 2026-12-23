@@ -107,6 +107,7 @@ export async function onRequestPost({ request, env }) {
           current.asaasSubscriptionId = subscription.id;
           current.updatedAt = new Date().toISOString();
           await env.COMICS_IMAGES.put(prefix + "entitlement:" + mapping.userId, JSON.stringify(current));
+          if (mapping.email) await env.COMICS_IMAGES.put(await emailEntitlementKey(mapping.email, prefix), JSON.stringify(current));
         }
       }
     } else if (event.startsWith("PAYMENT_")) {
@@ -136,6 +137,16 @@ export async function onRequestPost({ request, env }) {
           current.revokedAt = new Date().toISOString();
           current.revocationReason = event;
           await env.COMICS_IMAGES.put(key, JSON.stringify(current));
+          if (mapping.email) {
+            const emailKey = await emailEntitlementKey(mapping.email, prefix);
+            const emailCurrent = await env.COMICS_IMAGES.get(emailKey, "json");
+            if (emailCurrent) {
+              emailCurrent.status = "revoked";
+              emailCurrent.revokedAt = current.revokedAt;
+              emailCurrent.revocationReason = event;
+              await env.COMICS_IMAGES.put(emailKey, JSON.stringify(emailCurrent));
+            }
+          }
         }
       }
     }
