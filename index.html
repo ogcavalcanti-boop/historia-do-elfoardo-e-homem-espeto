@@ -237,6 +237,7 @@ footer{background:linear-gradient(180deg,#1a070bf5,#100306fa)}
 .auth-terms{color:#8f8587;font-size:9px;line-height:1.6;margin:15px 0 0}
 .auth-user{padding:14px;background:#ffffff0b;border:1px solid #ffffff24}
 .auth-user p{font-size:12px;overflow-wrap:anywhere}
+.profile-heading{display:flex;align-items:center;gap:14px;margin-bottom:18px}.profile-avatar-wrap{width:66px;height:66px;flex:0 0 66px;border-radius:50%;overflow:hidden;border:2px solid #c9a574;background:#27151a;display:grid;place-items:center}.profile-avatar{width:100%;height:100%;object-fit:cover}.profile-avatar-fallback{font:700 22px "Playfair Display";color:#e3c18f}.profile-kicker{font:800 8px "Manrope"!important;letter-spacing:.16em;color:#c9a574;margin:0 0 6px}.profile-heading strong{font-size:12px;overflow-wrap:anywhere}.profile-file{height:auto;padding:10px;font-size:10px}.profile-help{font-size:9px;color:#a99b9a;margin:6px 0 12px}.auth-user .auth-primary{margin-top:14px}
 @media(max-width:800px){.account-btn{padding:9px 12px}.auth-dialog{padding:28px 22px}.auth-dialog h2{font-size:28px}}
 
 
@@ -311,9 +312,28 @@ footer{background:linear-gradient(180deg,#1a070bf5,#100306fa)}
       <button class="auth-forgot" id="authForgot" type="button">Esqueci minha senha</button>
     </div>
     <div class="auth-user" id="authUser" hidden>
-      <p>Você está conectado como:</p>
-      <strong id="authUserEmail"></strong>
-      <button class="auth-secondary" id="authLogout" type="button" style="margin-top:18px">Sair da conta</button>
+      <div class="profile-heading">
+        <div class="profile-avatar-wrap">
+          <img id="profileAvatarPreview" class="profile-avatar" alt="Foto de perfil" hidden>
+          <span id="profileAvatarFallback" class="profile-avatar-fallback">SC</span>
+        </div>
+        <div><p class="profile-kicker">SEU PERFIL DE LEITOR</p><strong id="authUserEmail"></strong></div>
+      </div>
+      <label class="auth-label" for="profileName">Nome de exibição</label>
+      <input class="auth-input" id="profileName" maxlength="60" placeholder="Como quer ser chamado?">
+      <label class="auth-label" for="profileReaderType">Tipo de leitor</label>
+      <select class="auth-input" id="profileReaderType">
+        <option>Leitor casual</option>
+        <option>Leitor frequente</option>
+        <option>Fã de quadrinhos</option>
+        <option>Colecionador</option>
+      </select>
+      <label class="auth-label" for="profileAvatarFile">Foto de perfil</label>
+      <input class="auth-input profile-file" id="profileAvatarFile" type="file" accept="image/png,image/jpeg,image/webp">
+      <p class="profile-help">JPG, PNG ou WebP · máximo de 2 MB.</p>
+      <button class="auth-primary" id="profileSave" type="button">Salvar perfil</button>
+      <p class="auth-message" id="profileMessage" role="status" aria-live="polite"></p>
+      <button class="auth-secondary" id="authLogout" type="button" style="margin-top:12px">Sair da conta</button>
     </div>
     <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
     <p class="auth-terms">Ao continuar, você concorda com os termos de uso e a política de privacidade da editora.</p>
@@ -333,7 +353,45 @@ accountBtn.addEventListener('click',openAuth);
 document.getElementById('authClose').addEventListener('click',closeAuth);
 authOverlay.addEventListener('click',event=>{if(event.target===authOverlay)closeAuth()});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!authOverlay.hidden)closeAuth()});
-function renderAuthSession(session){const user=session?.user;authForms.hidden=!!user;authUser.hidden=!user;accountBtn.textContent=user?'Minha conta':'Entrar';if(user)document.getElementById('authUserEmail').textContent=user.email||'Conta conectada';}
+let currentReaderUser=null;
+function renderAuthSession(session){const user=session?.user;currentReaderUser=user||null;authForms.hidden=!!user;authUser.hidden=!user;accountBtn.textContent=user?'Meu perfil':'Entrar';if(user){document.getElementById('authUserEmail').textContent=user.email||'Conta conectada';loadReaderProfile(user)}}
+async function loadReaderProfile(user){
+ const nameInput=document.getElementById('profileName'),typeInput=document.getElementById('profileReaderType');
+ const fallback=document.getElementById('profileAvatarFallback'),avatar=document.getElementById('profileAvatarPreview');
+ nameInput.value=user.user_metadata?.full_name||user.user_metadata?.name||user.user_metadata?.display_name||'';
+ typeInput.value='Leitor casual';fallback.textContent=(nameInput.value.trim().slice(0,1)||'L').toUpperCase();avatar.hidden=true;fallback.hidden=false;
+ const {data,error}=await authClient.from('reader_profiles').select('display_name,reader_type,avatar_url').eq('id',user.id).maybeSingle();
+ if(error){document.getElementById('profileMessage').textContent='Não foi possível carregar os dados salvos. Você ainda pode editar e salvar.';return}
+ if(data){nameInput.value=data.display_name||nameInput.value;typeInput.value=data.reader_type||'Leitor casual';if(data.avatar_url){avatar.src=data.avatar_url;avatar.hidden=false;fallback.hidden=true}}
+ fallback.textContent=(nameInput.value.trim().slice(0,1)||'L').toUpperCase();
+}
+document.getElementById('profileName').addEventListener('input',event=>{const fallback=document.getElementById('profileAvatarFallback');fallback.textContent=(event.target.value.trim().slice(0,1)||'L').toUpperCase()});
+document.getElementById('profileAvatarFile').addEventListener('change',event=>{const file=event.target.files?.[0];if(!file)return;if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>2*1024*1024){event.target.value='';document.getElementById('profileMessage').textContent='Escolha JPG, PNG ou WebP de até 2 MB.';return}const url=URL.createObjectURL(file),img=document.getElementById('profileAvatarPreview');img.src=url;img.hidden=false;document.getElementById('profileAvatarFallback').hidden=true;document.getElementById('profileMessage').textContent='Foto pronta para salvar.'});
+document.getElementById('profileSave').addEventListener('click',async()=>{
+ if(!authClient||!currentReaderUser)return;
+ const button=document.getElementById('profileSave'),message=document.getElementById('profileMessage'),name=document.getElementById('profileName').value.trim(),readerType=document.getElementById('profileReaderType').value,fileInput=document.getElementById('profileAvatarFile'),file=fileInput.files?.[0];
+ if(!name){message.textContent='Informe um nome para seu perfil.';return}
+ if(name.length>60){message.textContent='O nome deve ter no máximo 60 caracteres.';return}
+ button.disabled=true;button.textContent='Salvando…';message.textContent='';
+ try{
+  let avatarUrl=null;
+  const {data:existing}=await authClient.from('reader_profiles').select('avatar_url').eq('id',currentReaderUser.id).maybeSingle();
+  avatarUrl=existing?.avatar_url||null;
+  if(file){
+   const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg',path=currentReaderUser.id+'/avatar.'+ext;
+   const {error:uploadError}=await authClient.storage.from('reader-avatars').upload(path,file,{upsert:true,contentType:file.type,cacheControl:'3600'});
+   if(uploadError)throw uploadError;
+   const {data:urlData}=authClient.storage.from('reader-avatars').getPublicUrl(path);
+   avatarUrl=urlData.publicUrl+'?v='+Date.now();
+  }
+  const {error}=await authClient.from('reader_profiles').upsert({id:currentReaderUser.id,display_name:name,reader_type:readerType,avatar_url:avatarUrl,updated_at:new Date().toISOString()});
+  if(error)throw error;
+  await authClient.auth.updateUser({data:{display_name:name}});
+  if(avatarUrl){const avatar=document.getElementById('profileAvatarPreview');avatar.src=avatarUrl;avatar.hidden=false;document.getElementById('profileAvatarFallback').hidden=true}
+  fileInput.value='';message.textContent='Perfil salvo com sucesso!';
+ }catch(error){message.textContent='Não foi possível salvar: '+(error.message||'verifique sua conexão e tente novamente.')}
+ finally{button.disabled=false;button.textContent='Salvar perfil'}
+});
 async function setupReaderAuth(){
  const config=window.SELO_AUTH_CONFIG||{};
  if(!config.url||!config.anonKey||config.url.includes('SEU_PROJETO')||config.anonKey.includes('SUA_CHAVE')){showAuthMessage('A área de contas está preparada. Falta conectar o projeto de autenticação da editora.');return}
