@@ -98,6 +98,21 @@ export async function onRequestPost({ request, env }) {
     payload.subscription = { cycle: "MONTHLY", nextDueDate: nextDueDate() };
   }
 
+  const mapping = {
+    userId: user.id,
+    email: user.email.toLowerCase(),
+    planId: plan.id,
+    planName: plan.name,
+    priceCents: Number(plan.priceCents),
+    method,
+    checkoutId: null,
+    externalReference,
+    environment: config.name,
+    createdAt: new Date().toISOString()
+  };
+  // Persiste o vínculo antes de chamar a Asaas para evitar checkout pago sem dono interno.
+  await env.COMICS_IMAGES.put("billing:order:" + externalReference, JSON.stringify(mapping), { expirationTtl: 60 * 60 * 24 * 400 });
+
   try {
     const created = await asaasRequest(config, "/checkouts", "POST", payload);
     const checkoutId = String(created.id || "");
@@ -107,18 +122,7 @@ export async function onRequestPost({ request, env }) {
       throw new Error("O Asaas não retornou um checkout válido. Nenhum pagamento foi iniciado.");
     }
 
-    const mapping = {
-      userId: user.id,
-      email: user.email.toLowerCase(),
-      planId: plan.id,
-      planName: plan.name,
-      priceCents: Number(plan.priceCents),
-      method,
-      checkoutId,
-      externalReference,
-      environment: config.name,
-      createdAt: new Date().toISOString()
-    };
+    mapping.checkoutId = checkoutId;
     await env.COMICS_IMAGES.put("billing:checkout:" + checkoutId, JSON.stringify(mapping), { expirationTtl: 60 * 60 * 24 * 400 });
     await env.COMICS_IMAGES.put("billing:order:" + externalReference, JSON.stringify(mapping), { expirationTtl: 60 * 60 * 24 * 400 });
 
@@ -129,6 +133,7 @@ export async function onRequestPost({ request, env }) {
     });
   } catch (error) {
     await env.COMICS_IMAGES.delete(rateKey).catch(() => {});
+    await env.COMICS_IMAGES.delete("billing:order:" + externalReference).catch(() => {});
     return json({ error: error.message || "Não foi possível iniciar o pagamento." }, 502);
   }
 }
