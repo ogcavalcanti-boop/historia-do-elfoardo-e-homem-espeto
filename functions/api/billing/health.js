@@ -1,6 +1,11 @@
 import { getEnvironment, json } from "./_shared.js";
 
 export async function onRequestGet({ request, env }) {
+  const authorization = request.headers.get("Authorization") || "";
+  if (!env.EDITOR_PASSWORD || authorization !== "Bearer " + env.EDITOR_PASSWORD) {
+    return json({ error: "Acesso não autorizado." }, 401);
+  }
+
   const config = getEnvironment(env, request);
   return json({
     environment: config.name,
