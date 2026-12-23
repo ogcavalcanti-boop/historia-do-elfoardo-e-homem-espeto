@@ -44,7 +44,7 @@ if(config.url&&config.anonKey&&window.supabase?.createClient){
 }
 function money(c){return (c/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
 function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function openAuth(planId,method){pendingCheckout={planId,method};authStatus.textContent="";authModal.hidden=false;document.getElementById("readerEmail").focus()}
+function openAuth(planId,method){pendingCheckout={planId,method};authStatus.textContent="";authModal.hidden=false}
 function closeAuth(){authModal.hidden=true}
 document.getElementById("authClose").addEventListener("click",closeAuth);
 authModal.addEventListener("click",event=>{if(event.target===authModal)closeAuth()});
@@ -71,7 +71,7 @@ async function continueCheckout(planId,method){
     buttons.forEach(b=>b.disabled=false);
   }
 }
-document.getElementById("authGoogle").addEventListener("click",async()=>{if(!authClient){authStatus.textContent="A autenticação não está configurada.";return}authStatus.textContent="Redirecionando para o Google…";const {error}=await authClient.auth.signInWithOAuth({provider:"google",options:{redirectTo:window.location.origin+window.location.pathname}});if(error)authStatus.textContent="Não foi possível iniciar o Google: "+error.message});
+document.getElementById("authGoogle").addEventListener("click",async()=>{if(!authClient){authStatus.textContent="A autenticação não está configurada.";return}if(!pendingCheckout){authStatus.textContent="Volte e escolha um plano antes de continuar.";return}sessionStorage.setItem("selo_pending_checkout",JSON.stringify(pendingCheckout));authStatus.textContent="Redirecionando para o Google…";const {error}=await authClient.auth.signInWithOAuth({provider:"google",options:{redirectTo:window.location.origin+window.location.pathname}});if(error){sessionStorage.removeItem("selo_pending_checkout");authStatus.textContent="Não foi possível iniciar o Google: "+error.message}});
 async function load(){
   try{
     const r=await fetch("/api/plans",{cache:"no-store"});
@@ -87,4 +87,5 @@ async function load(){
   }
 }
 load();
+(async()=>{try{if(!authClient)return;const {data:{session}}=await authClient.auth.getSession();const saved=sessionStorage.getItem("selo_pending_checkout");if(session?.access_token&&saved){sessionStorage.removeItem("selo_pending_checkout");const choice=JSON.parse(saved);pendingCheckout=null;await continueCheckout(choice.planId,choice.method)}}catch(error){status.textContent=error.message||"Não foi possível retomar sua contratação."}})();
 </script></body></html>
