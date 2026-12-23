@@ -2,7 +2,7 @@ import { asaasRequest, authenticateReader, getActivePlan, getEnvironment, json }
 
 function validCpf(value) {
   const cpf = String(value || "").replace(/\D/g, "");
-  if (cpf.length !== 11 || /^(\d)\\1{10}$/.test(cpf)) return false;
+  if (cpf.length !== 11 || /^(\d)\1{10}$/.test(cpf)) return false;
   let sum = 0;
   for (let i = 0; i < 9; i++) sum += Number(cpf[i]) * (10 - i);
   let digit = (sum * 10) % 11;
