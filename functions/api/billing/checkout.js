@@ -76,9 +76,9 @@ export async function onRequestPost({ request, env }) {
     minutesToExpire: 60,
     externalReference,
     callback: {
-      successUrl: "https://taboas-city-comics.pages.dev/assinaturas.html?checkout=success",
-      cancelUrl: "https://taboas-city-comics.pages.dev/assinaturas.html?checkout=canceled",
-      expiredUrl: "https://taboas-city-comics.pages.dev/assinaturas.html?checkout=expired"
+      successUrl: new URL("/assinaturas.html?checkout=success", request.url).toString(),
+      cancelUrl: new URL("/assinaturas.html?checkout=canceled", request.url).toString(),
+      expiredUrl: new URL("/assinaturas.html?checkout=expired", request.url).toString()
     },
     items: [{
       name: "Selo Cavalcanti - " + plan.name,
@@ -100,7 +100,8 @@ export async function onRequestPost({ request, env }) {
   try {
     const created = await asaasRequest(config, "/checkouts", "POST", payload);
     const checkoutId = String(created.id || "");
-    const checkoutUrl = created.link || created.url;
+    const checkoutBase = config.name === "sandbox" ? "https://sandbox.asaas.com/checkoutSession/show?id=" : "https://asaas.com/checkoutSession/show?id=";
+    const checkoutUrl = checkoutId ? checkoutBase + encodeURIComponent(checkoutId) : null;
     if (!checkoutId || typeof checkoutUrl !== "string" || !checkoutUrl.startsWith("https://")) {
       throw new Error("O Asaas não retornou um checkout válido. Nenhum pagamento foi iniciado.");
     }
