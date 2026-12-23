@@ -88,10 +88,19 @@ export function plusOneMonthAndGrace(dateString) {
 }
 
 
-export async function emailEntitlementKey(email) {
+export async function emailEntitlementKey(email, prefix = "billing:") {
   const normalized = String(email || "").trim().toLowerCase();
   const bytes = new TextEncoder().encode(normalized);
   const digest = await crypto.subtle.digest("SHA-256", bytes);
   const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
-  return "billing:entitlement-email:" + hash;
+  return prefix + "entitlement-email:" + hash;
+}
+
+
+export function billingKeyPrefix(env, request) {
+  const branch = String(env.CF_PAGES_BRANCH || "");
+  const host = new URL(request.url).hostname;
+  const isPreview = branch ? branch !== "main" : host !== "taboas-city-comics.pages.dev";
+  // Preview and Production share the app KV namespace; isolate all billing records.
+  return isPreview ? "sandbox:billing:" : "billing:";
 }
