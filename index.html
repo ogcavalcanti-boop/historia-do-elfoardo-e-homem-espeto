@@ -179,6 +179,13 @@ footer{background:linear-gradient(180deg,#1a070bf5,#100306fa)}
 .publication-card .publication-link{display:inline-flex;margin-top:15px;font:800 9px "Manrope";letter-spacing:.14em;text-transform:uppercase;color:#f0d2a4}
 @media(max-width:800px){.other-publications{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.other-publications{grid-template-columns:1fr}.publication-card{min-height:190px}}
+
+/* Remoção definitiva dos raios e faixas diagonais do tema */
+.hero:before{background:radial-gradient(circle,#ef303a2a 0 1.2px,transparent 1.8px) 0 0/17px 17px,radial-gradient(ellipse at 18% 80%,#8d53601c,transparent 42%)!important}
+#universos.section:before{background:radial-gradient(circle,#ef303a22 0 1px,transparent 1.7px) 0 0/18px 18px,linear-gradient(180deg,#25060bd9,#160306ed)!important;background-attachment:scroll!important}
+.universe-info:before{content:none!important;display:none!important}
+.about{background-image:radial-gradient(circle,#e8d7c510 0 1px,transparent 1.5px),linear-gradient(120deg,#21070bf0,#321016ed 52%,#1a070bf2)!important;background-size:16px 16px,auto!important}
+
 </style>
 </head>
 <body>
