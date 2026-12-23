@@ -122,6 +122,13 @@ animation:comicDrift 24s ease-in-out infinite alternate}
 
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 
+
+/* Unifica o fundo do catálogo: a textura atravessa toda a largura, sem painel chapado no centro */
+#universos.section{background:transparent!important}
+#universos.section .section-heading{position:relative}
+#universos.section .universe{background-color:#261016;background-image:linear-gradient(135deg,#32131bdc,#1c0b11e8),radial-gradient(circle,#ffffff0a 0 1px,transparent 1.5px);background-size:auto,14px 14px}
+.universe-puller.is-opening{transition:transform .42s cubic-bezier(.2,.8,.2,1),filter .42s;transform:rotate(4deg) scale(1.01);transform-origin:100% 50%}
+
 /* Fundo inspirado na retícula e nos raios clássicos das HQs */
 body{position:relative;isolation:isolate;background:#190306}
 body:before{content:"";position:fixed;inset:-2%;z-index:-1;pointer-events:none;background:
@@ -186,15 +193,18 @@ footer{background:linear-gradient(180deg,#1a070bf5,#100306fa)}
 <script>
 const menu=document.getElementById('menu'),nav=document.getElementById('nav');
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});
-const puller=document.getElementById('universePuller');let pullStart=null,pullAngle=0,draggedGesture=false,universeOpening=false;
+const puller=document.getElementById('universePuller');let pullStart=null,pullAngle=0,draggedGesture=false,universeOpening=false,openTimer=null;
 function pullLimit(){return 125}
-function openTaboas(){if(universeOpening)return;universeOpening=true;puller.classList.remove('is-dragging','is-recoiling');puller.style.setProperty('--pull-angle','15deg');puller.classList.add('is-opening');setTimeout(()=>{window.location.href='/universos/taboas-city/'},520)}
+function resetPuller(){universeOpening=false;pullStart=null;pullAngle=0;draggedGesture=false;if(openTimer)clearTimeout(openTimer);puller.classList.remove('is-dragging','is-recoiling','is-opening');puller.style.setProperty('--pull-angle','0deg')}
+function openTaboas(){if(universeOpening)return;universeOpening=true;puller.classList.remove('is-dragging','is-recoiling');puller.style.setProperty('--pull-angle','4deg');puller.classList.add('is-opening');openTimer=setTimeout(()=>{window.location.assign('/universos/taboas-city/')},420)}
 puller.addEventListener('pointerdown',event=>{if(universeOpening)return;pullStart={x:event.clientX,y:event.clientY};pullAngle=0;draggedGesture=false;puller.classList.remove('is-recoiling');puller.classList.add('is-dragging');puller.setPointerCapture(event.pointerId)});
-puller.addEventListener('pointermove',event=>{if(!pullStart||universeOpening)return;const dx=Math.min(0,event.clientX-pullStart.x);const progress=Math.min(1,Math.abs(dx)/pullLimit());pullAngle=progress*13;if(Math.abs(dx)>7)draggedGesture=true;puller.style.setProperty('--pull-angle',pullAngle+'deg');if(Math.abs(dx)>=pullLimit())openTaboas()});
+puller.addEventListener('pointermove',event=>{if(!pullStart||universeOpening)return;const dx=Math.min(0,event.clientX-pullStart.x);const progress=Math.min(1,Math.abs(dx)/pullLimit());pullAngle=progress*6;if(Math.abs(dx)>7)draggedGesture=true;puller.style.setProperty('--pull-angle',pullAngle+'deg');if(Math.abs(dx)>=pullLimit())openTaboas()});
 function finishPull(){if(!pullStart)return;pullStart=null;if(universeOpening)return;puller.classList.remove('is-dragging');puller.classList.add('is-recoiling');puller.style.setProperty('--pull-angle','0deg');pullAngle=0;setTimeout(()=>{puller.classList.remove('is-recoiling');draggedGesture=false},760)}
 puller.addEventListener('pointerup',finishPull);puller.addEventListener('pointercancel',finishPull);
 puller.addEventListener('click',event=>{if(draggedGesture||universeOpening){event.preventDefault();return}openTaboas()});
 puller.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openTaboas()}});
+window.addEventListener('pageshow',resetPuller);
+window.addEventListener('pagehide',()=>{if(openTimer)clearTimeout(openTimer)});
 
 document.getElementById('year').textContent=new Date().getFullYear();
 let seloCovers=[],activeCover=0,coverTimer=null;
