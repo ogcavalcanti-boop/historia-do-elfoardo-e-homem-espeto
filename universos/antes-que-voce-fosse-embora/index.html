@@ -38,5 +38,41 @@ helena:"Helena Duarte tem 24 anos e é professora de literatura. Espontânea, se
 };
 document.getElementById("gabrielBio").textContent=bios.gabriel;
 document.getElementById("helenaBio").textContent=bios.helena;
+
+async function loadPublicRomanceImages(){
+  const slots=[
+    ["cover","heroArt","Algumas histórias começam quando a chuva cai."],
+    ["background","scene1","O primeiro encontro"],
+    ["background2","scene2","Entre lembranças"],
+    ["background3","scene3","O que fica"],
+    ["gabriel","gabrielPortrait",null],
+    ["helena","helenaPortrait",null]
+  ];
+  await Promise.all(slots.map(async ([role,id,label])=>{
+    const host=document.getElementById(id);
+    if(!host)return;
+    try{
+      const response=await fetch("/api/romance-public-image/"+role,{cache:"no-store"});
+      if(!response.ok)return;
+      const blob=await response.blob();
+      if(!blob.type.startsWith("image/"))return;
+      const url=URL.createObjectURL(blob);
+      const img=document.createElement("img");
+      img.src=url;
+      img.alt=label||("Retrato de "+(role==="gabriel"?"Gabriel":"Helena"));
+      if(id==="heroArt"){
+        host.querySelector("img")?.remove();
+        host.prepend(img);
+      }else if(id.startsWith("scene")){
+        host.querySelector("img")?.remove();
+        host.prepend(img);
+      }else{
+        host.querySelector("img")?.remove();
+        host.append(img);
+      }
+    }catch(error){console.warn("Imagem pública indisponível:",role,error)}
+  }));
+}
+loadPublicRomanceImages();
 </script>
 </body></html>
