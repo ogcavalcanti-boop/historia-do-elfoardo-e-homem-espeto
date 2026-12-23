@@ -35,9 +35,9 @@
 <div id="editor" hidden>
 <section class="panel">
 <div class="panel-head"><div><div class="eyebrow">Primeira tela</div><h2>Arte de abertura</h2></div><span class="status" id="brandStatus"></span></div>
-<p>A primeira tela usa somente a arte de fundo, sem uma logo sobreposta no centro. O nome da editora já pode fazer parte da própria composição da imagem.</p>
+<p>A abertura mantém a identidade visual básica da editora. O puxador é uma peça independente: você envia a imagem que aparece dentro do formato orgânico, sem precisar recortá-la.</p>
 <div class="grid">
-<article class="asset"><h3>Arte de abertura</h3><div class="preview" id="heroPreview"><span>Arte principal ainda não enviada</span></div><label for="heroFile">Imagem de fundo</label><input id="heroFile" type="file" accept="image/png,image/jpeg,image/webp"><div class="hint">Preferência por 16:9 ou mais largo. A imagem se ajusta ao celular sem deformar.</div><button class="btn" id="heroSave">Salvar arte</button><div class="status" id="heroStatus" aria-live="polite"></div></article>
+<article class="asset"><h3>Imagem do puxador · Taboas City</h3><div class="preview" id="pullerPreview"><span>O puxador aparecerá em branco até você enviar uma imagem</span></div><label for="pullerFile">Imagem que invade a tela</label><input id="pullerFile" type="file" accept="image/png,image/jpeg,image/webp"><div class="hint">A imagem será recortada visualmente pelo formato orgânico do puxador. Envie a arte inteira; não precisa criar o recorte. Preferência por imagem vertical ou quadrada.</div><button class="btn" id="pullerSave">Salvar imagem do puxador</button><div class="status" id="pullerStatus" aria-live="polite"></div></article>
 <article class="asset"><h3>Fundo de Taboas City</h3><div class="preview" id="cityPreview"><span>Cenário de Taboas City ainda não enviado</span></div><label for="cityFile">Imagem do cenário</label><input id="cityFile" type="file" accept="image/png,image/jpeg,image/webp"><div class="hint">Esta imagem aparece atrás do texto ao lado das capas na seção de universos. É independente do fundo da primeira tela.</div><button class="btn" id="citySave">Salvar fundo da cidade</button><div class="status" id="cityStatus" aria-live="polite"></div></article>
 </div>
 </section>
@@ -62,7 +62,7 @@ async function api(path,options={}){const headers=new Headers(options.headers||{
 function findLatest(type){return items.filter(item=>item.imageType===type).sort((a,b)=>String(b.createdAt||"").localeCompare(String(a.createdAt||"")))[0]}
 function showPreview(id,item,emptyText){const box=$(id);if(!box)return;box.innerHTML=item?'<img src="'+item.url+'" alt="Prévia da imagem">':'<span>'+emptyText+'</span>'}
 function render(){
-showPreview("heroPreview",findLatest("brand-hero"),"Arte principal ainda não enviada");
+showPreview("pullerPreview",findLatest("selo-puller"),"O puxador aparecerá em branco até você enviar uma imagem");
 showPreview("cityPreview",findLatest("selo-city-background"),"Cenário de Taboas City ainda não enviado");
 const covers=items.filter(item=>item.imageType==="selo-cover").sort((a,b)=>String(a.createdAt||"").localeCompare(String(b.createdAt||"")));
 $("coversList").innerHTML=covers.length?covers.map((item,index)=>'<article class="cover-item"><img src="'+item.url+'" alt="Capa '+(index+1)+'" loading="lazy"><strong>'+(index+1)+'. '+escapeHtml(item.title||"Capa da publicação")+'</strong><button class="btn danger" type="button" data-remove-cover="'+escapeHtml(item.id)+'">Remover capa</button></article>').join(""):'<div class="empty">Nenhuma capa adicionada. As imagens não serão puxadas automaticamente do painel das HQs: adicione aqui as capas que deseja exibir na homepage.</div>';
@@ -85,7 +85,7 @@ render();status($(statusId),"Imagem salva na identidade da editora.","good");ret
 }catch(error){status($(statusId),error.message,"bad");return false}
 finally{button.disabled=false}
 }
-$("heroSave").addEventListener("click",()=>upload($("heroFile").files[0],"brand-hero","Arte de abertura Selo Cavalcanti","brand-hero","heroStatus",$("heroSave")));
+$("pullerSave").addEventListener("click",()=>upload($("pullerFile").files[0],"selo-puller","Imagem do puxador Taboas City","selo-puller","pullerStatus",$("pullerSave")));
 $("citySave").addEventListener("click",()=>upload($("cityFile").files[0],"selo-city-background","Fundo da seção Taboas City","selo-city-background","cityStatus",$("citySave")));
 $("coversForm").addEventListener("submit",async event=>{
 event.preventDefault();const input=$("coversFiles");const files=[...input.files];if(!files.length){status($("coversStatus"),"Selecione pelo menos uma capa.","bad");return}
