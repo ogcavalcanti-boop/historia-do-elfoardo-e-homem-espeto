@@ -2,10 +2,10 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="index,follow">
 <meta name="theme-color" content="#f5ece8">
-<meta name="description" content="Universo privado em desenvolvimento: Antes Que Você Fosse Embora.">
-<title>Antes Que Você Fosse Embora · Coleção privada</title>
+<meta name="description" content="Conheça Antes Que Você Fosse Embora, um romance original da Selo Cavalcanti.">
+<title>Antes Que Você Fosse Embora · Selo Cavalcanti</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -17,53 +17,26 @@
 </style>
 </head>
 <body>
-<header class="top"><a class="brand" href="/">SELO CAVALCANTI · COLEÇÕES</a><a href="/admin-selo.html">Voltar ao editor ↗</a></header>
-<section id="loginPanel" class="login">
-<div class="kicker">Acesso reservado · projeto em desenvolvimento</div><h2>Antes Que Você Fosse Embora</h2><p>Entre com a senha de editor para abrir este universo privado.</p>
-<input id="password" type="password" autocomplete="current-password" placeholder="Senha de editor">
-<button class="btn" id="loginBtn">Entrar no universo</button><div class="status" id="loginStatus" role="status"></div>
-</section>
-<main id="universe" hidden>
+<header class="top"><a class="brand" href="/">SELO CAVALCANTI · UNIVERSOS</a><nav style="display:flex;gap:18px;flex-wrap:wrap;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase"><a href="#historia">A história</a><a href="#personagens">Personagens</a><a href="/">Voltar à editora ↗</a></nav></header>
+<main id="universe">
 <section class="hero wrap">
-<div class="hero-copy"><div class="kicker">Um romance · Universo em construção</div><h1 id="heroTitle">Antes Que Você Fosse Embora</h1><p id="heroPremise">Uma história sobre encontros, despedidas, segredos e o medo de perder alguém.</p><div class="actions"><a class="btn" href="#personagens">Conhecer os protagonistas</a><button class="btn secondary" id="editToggle">Editar este universo</button></div></div>
+<div class="hero-copy"><div class="kicker">Romance original · Selo Cavalcanti</div><h1 id="heroTitle">Antes Que Você Fosse Embora</h1><p id="heroPremise">Uma história sobre encontros, despedidas, segredos e o medo de perder alguém.</p><div class="actions"><a class="btn" href="#personagens">Conhecer os protagonistas</a></div></div>
 <div class="hero-art" id="heroArt"><span>Algumas histórias começam quando a chuva cai.</span></div>
 </section>
 <section class="section"><div class="wrap"><div class="section-head"><div class="kicker">O coração da história</div><h2>Há encontros que mudam tudo.</h2><p id="premiseLong">Gabriel conhece Helena em uma cafeteria numa tarde chuvosa. Três dias depois, os caminhos dos dois se cruzam novamente — desta vez, quando ela está chorando.</p></div><div class="scenes"><div class="scene" id="scene1"><span>O primeiro encontro</span></div><div class="scene" id="scene2"><span>Entre lembranças</span></div><div class="scene" id="scene3"><span>O que fica</span></div></div></div></section>
-<section class="section" id="personagens"><div class="wrap"><div class="section-head"><div class="kicker">Personagens centrais</div><h2>Duas vidas. Um encontro.</h2><p>Dois protagonistas que chegam a essa história carregando feridas diferentes — e aprendem, juntos, que amar também exige coragem.</p></div><div class="story-grid">
+<section class="section" id="historia"><div class="wrap"><div class="section-head"><div class="kicker">A história</div><h2>Às vezes, tudo começa por acaso.</h2><p>Uma cafeteria. Uma tarde chuvosa. Dois desconhecidos que não imaginavam que aquele encontro continuaria ecoando muito depois de a chuva passar.</p><p>Gabriel Martins cruza o caminho de Helena Duarte em um dia comum. Três dias depois, ele a encontra novamente — mas agora ela está chorando. O que parecia apenas uma coincidência começa a abrir espaço para conversas, lembranças e sentimentos que nenhum dos dois planejava enfrentar.</p><p>Entre aproximações e afastamentos, os dois descobrem que algumas pessoas chegam quando menos esperamos — e que amar alguém também significa encarar aquilo que tentamos esconder de nós mesmos.</p></div><div class="notes">Um romance sobre recomeços, vulnerabilidade, medo de perder e a coragem de permanecer.\n\nEsta página apresenta o universo e os protagonistas. A narrativa completa será construída capítulo por capítulo.</div></div></section><section class="section" id="personagens"><div class="wrap"><div class="section-head"><div class="kicker">Personagens centrais</div><h2>Duas vidas. Um encontro.</h2><p>Dois protagonistas que chegam a essa história carregando feridas diferentes — e aprendem, juntos, que amar também exige coragem.</p></div><div class="story-grid">
 <article class="character"><div class="portrait" id="gabrielPortrait"></div><div class="character-copy"><div class="kicker">26 anos · Arquiteto</div><h3>Gabriel Martins</h3><p id="gabrielBio"></p></div></article>
 <article class="character"><div class="portrait" id="helenaPortrait"></div><div class="character-copy"><div class="kicker">24 anos · Professora de literatura</div><h3>Helena Duarte</h3><p id="helenaBio"></p></div></article>
 </div></div></section>
-<section class="section"><div class="wrap"><div class="section-head"><div class="kicker">Caderno de criação</div><h2>O que ainda vamos descobrir.</h2><p>Este espaço reúne as ideias e decisões que ainda estão sendo desenvolvidas para o universo.</p></div><div class="notes" id="notesView">As anotações do projeto aparecerão aqui.</div></div></section>
-<section class="editor wrap" id="editorPanel"><div class="section-head"><div class="kicker">Oficina do universo</div><h2>Editar a coleção.</h2><p>As alterações são salvas no rascunho privado. Nada daqui é publicado no catálogo público.</p></div>
-<div class="fields">
-<div class="field full"><label for="titleInput">Título</label><input id="titleInput" maxlength="120"></div>
-<div class="field full"><label for="premiseInput">Premissa / apresentação</label><textarea id="premiseInput" maxlength="6000"></textarea></div>
-<div class="field"><label for="gabrielInput">Biografia · Gabriel</label><textarea id="gabrielInput" maxlength="6000"></textarea></div>
-<div class="field"><label for="helenaInput">Biografia · Helena</label><textarea id="helenaInput" maxlength="6000"></textarea></div>
-<div class="field full"><label for="notesInput">Anotações privadas</label><textarea id="notesInput" maxlength="12000"></textarea></div>
-</div>
-<div class="upload-grid">
-<div class="upload"><label>Capa do livro</label><input id="fileCover" type="file" accept="image/png,image/jpeg,image/webp"><button class="btn" data-upload="cover">Enviar capa</button></div>
-<div class="upload"><label>Fundo principal</label><input id="fileBackground" type="file" accept="image/png,image/jpeg,image/webp"><button class="btn" data-upload="background">Enviar fundo</button></div>
-<div class="upload"><label>Fundo alternativo</label><input id="fileBackground2" type="file" accept="image/png,image/jpeg,image/webp"><button class="btn" data-upload="background2">Enviar fundo</button></div>
-<div class="upload"><label>Cenário secundário</label><input id="fileBackground3" type="file" accept="image/png,image/jpeg,image/webp"><button class="btn" data-upload="background3">Enviar cenário</button></div>
-<div class="upload"><label>Retrato de Gabriel</label><input id="fileGabriel" type="file" accept="image/png,image/jpeg,image/webp"><button class="btn" data-upload="gabriel">Enviar retrato</button></div>
-<div class="upload"><label>Retrato de Helena</label><input id="fileHelena" type="file" accept="image/png,image/jpeg,image/webp"><button class="btn" data-upload="helena">Enviar retrato</button></div>
-</div>
-<div class="actions"><button class="btn" id="saveBtn">Salvar alterações</button><button class="btn secondary" id="closeEditor">Fechar edição</button></div><div class="status" id="editStatus" role="status"></div>
-</section>
+<section class="section"><div class="wrap"><div class="section-head"><div class="kicker">Caderno de criação</div><h2>O que ainda vamos descobrir.</h2><p>Este espaço reúne as ideias e decisões que ainda estão sendo desenvolvidas para o universo.</p></div><div class="notes" id="notesView">Um romance sobre recomeços, encontros inesperados e a coragem de amar sem garantias.</div></div></section>
 </main>
-<footer><div class="wrap">SELO CAVALCANTI · UM UNIVERSO PARTICULAR EM CONSTRUÇÃO</div></footer>
+<footer><div class="wrap">SELO CAVALCANTI · HISTÓRIAS QUE FICAM</div></footer>
 <script>
-const $=id=>document.getElementById(id);let secret="",project={images:{}};
-const defaults={premise:"Gabriel conhece Helena em uma cafeteria numa tarde chuvosa. Três dias depois, reencontra a garota chorando. A partir daí, começa uma história sobre encontros, despedidas, segredos e o medo de perder alguém.",gabrielBio:"Gabriel Martins tem 26 anos e trabalha como arquiteto. Reservado, observador e teimoso, aprendeu a manter as pessoas a uma distância segura depois de um relacionamento que terminou três anos antes. Ele prefere planejar cada detalhe da vida a lidar com o inesperado. O encontro com Helena começa a desmontar essa proteção. Sua jornada será aceitar que não pode controlar tudo — muito menos aquilo que sente.",helenaBio:"Helena Duarte tem 24 anos e é professora de literatura. Espontânea, sensível e comunicativa, costuma encontrar palavras para os sentimentos dos outros, mas nem sempre para os próprios. Depois de um relacionamento doloroso, tenta recomeçar enquanto convive com o medo de ser abandonada. Gabriel a desafia a confiar novamente. Sua jornada será entender que não precisa se sacrificar para ser amada — e que vulnerabilidade não é o mesmo que fraqueza."};
-function api(path,options={}){return fetch(path,{...options,headers:{...(options.headers||{}),Authorization:"Bearer "+secret}}).then(async r=>{const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"Não foi possível concluir a operação.");return d})}
-function setImage(role,hostId,empty){const host=$(hostId);host.innerHTML="";const item=project.images?.[role];if(!item?.id){host.textContent=empty;return}fetch("/api/admin/romance-image/"+encodeURIComponent(item.id),{headers:{Authorization:"Bearer "+secret},cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Imagem indisponível");return r.blob()}).then(blob=>{const img=document.createElement("img");img.src=URL.createObjectURL(blob);img.alt=role==="cover"?"Capa do livro":"Imagem do universo";host.prepend(img)}).catch(()=>{host.textContent=empty})}
-function paint(){const title=project.title||"Antes Que Você Fosse Embora",premise=project.premise||defaults.premise;$("heroTitle").textContent=title;$("heroPremise").textContent=premise;$("premiseLong").textContent=premise;$("gabrielBio").textContent=project.gabrielBio||defaults.gabrielBio;$("helenaBio").textContent=project.helenaBio||defaults.helenaBio;$("notesView").textContent=project.notes||"As anotações do projeto aparecerão aqui.";$("titleInput").value=title;$("premiseInput").value=project.premise||defaults.premise;$("gabrielInput").value=project.gabrielBio||defaults.gabrielBio;$("helenaInput").value=project.helenaBio||defaults.helenaBio;$("notesInput").value=project.notes||"";setImage("cover","heroArt","A capa provisória será criada aqui.");setImage("background","scene1","O primeiro encontro");setImage("background2","scene2","Entre lembranças");setImage("background3","scene3","O que fica");setImage("gabriel","gabrielPortrait","Retrato de Gabriel");setImage("helena","helenaPortrait","Retrato de Helena")}
-async function login(){secret=$("password").value;if(!secret){$("loginStatus").textContent="Digite sua senha de editor.";return}$("loginBtn").disabled=true;$("loginStatus").textContent="Verificando acesso…";try{const d=await api("/api/admin/romance");project=d.project||{images:{}};project.images=project.images||{};$("loginPanel").hidden=true;$("universe").hidden=false;paint()}catch(e){secret="";$("loginStatus").textContent=e.message}finally{$("loginBtn").disabled=false}}
-$("loginBtn").addEventListener("click",login);$("password").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
-$("editToggle").addEventListener("click",()=>{$("editorPanel").classList.add("open");$("editorPanel").scrollIntoView({behavior:"smooth"})});$("closeEditor").addEventListener("click",()=>$("editorPanel").classList.remove("open"));
-$("saveBtn").addEventListener("click",async()=>{const b=$("saveBtn");b.disabled=true;$("editStatus").textContent="Salvando rascunho privado…";try{const d=await api("/api/admin/romance",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:$("titleInput").value,premise:$("premiseInput").value,gabrielBio:$("gabrielInput").value,helenaBio:$("helenaInput").value,notes:$("notesInput").value})});project=d.project;paint();$("editStatus").textContent="Alterações salvas no universo privado."}catch(e){$("editStatus").textContent=e.message}finally{b.disabled=false}});
-document.querySelectorAll("[data-upload]").forEach(b=>b.addEventListener("click",async()=>{const role=b.dataset.upload,input=$("file"+role[0].toUpperCase()+role.slice(1)),file=input.files?.[0];if(!file){$("editStatus").textContent="Escolha uma imagem primeiro.";return}if(file.size>20*1024*1024){$("editStatus").textContent="A imagem deve ter até 20 MB.";return}b.disabled=true;$("editStatus").textContent="Enviando imagem privada…";try{const form=new FormData();form.append("file",file);form.append("role",role);const d=await api("/api/admin/romance-upload",{method:"POST",body:form});project=d.project;paint();input.value="";$("editStatus").textContent="Imagem adicionada ao universo privado."}catch(e){$("editStatus").textContent=e.message}finally{b.disabled=false}}));
+const bios={
+gabriel:"Gabriel Martins tem 26 anos e trabalha como arquiteto. Reservado, observador e teimoso, aprendeu a manter as pessoas a uma distância segura depois de um relacionamento que terminou três anos antes. Ele prefere planejar cada detalhe da vida a lidar com o inesperado. O encontro com Helena começa a desmontar essa proteção. Sua jornada será aceitar que não pode controlar tudo — muito menos aquilo que sente.",
+helena:"Helena Duarte tem 24 anos e é professora de literatura. Espontânea, sensível e comunicativa, costuma encontrar palavras para os sentimentos dos outros, mas nem sempre para os próprios. Depois de um relacionamento doloroso, tenta recomeçar enquanto convive com o medo de ser abandonada. Gabriel a desafia a confiar novamente. Sua jornada será entender que não precisa se sacrificar para ser amada — e que vulnerabilidade não é o mesmo que fraqueza."
+};
+document.getElementById("gabrielBio").textContent=bios.gabriel;
+document.getElementById("helenaBio").textContent=bios.helena;
 </script>
 </body></html>
