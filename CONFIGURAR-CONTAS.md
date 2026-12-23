@@ -2,42 +2,30 @@
 
 A tela de conta já está integrada ao site. Para ativar os cadastros reais, falta criar e conectar o projeto gratuito de autenticação.
 
-## 1. Criar o projeto Supabase
-1. Acesse https://supabase.com e crie uma conta (pode usar seu Google).
-2. Clique em **New project**.
-3. Nome: **Selo Cavalcanti**.
-4. Crie uma senha forte para o banco e guarde-a em local seguro.
-5. Escolha a região mais próxima disponível e aguarde a criação.
+## 1. Projeto Supabase já criado
+O projeto **Selo Cavalcanti** já existe e está ativo. Não crie outro projeto nem altere `auth-config.js`: a URL e a chave pública já estão conectadas.
 
-## 2. Copiar os dados para o site
-1. No projeto, abra **Project Settings → API** (ou **Connect**, conforme a interface).
-2. Copie **Project URL**.
-3. Copie a chave pública **anon / publishable**.
-4. Abra o arquivo `auth-config.js` deste repositório.
-5. Substitua `https://SEU_PROJETO.supabase.co` e `SUA_CHAVE_ANON_PUBLIC` pelos valores reais e salve.
+## 2. URL de retorno do site
+No Supabase, abra **Authentication → URL Configuration** e configure:
+- **Site URL:** `https://taboas-city-comics.pages.dev`
+- **Redirect URLs:** `https://taboas-city-comics.pages.dev/**`
 
-**Importante:** nunca use nem publique a chave `service_role` ou qualquer segredo privado.
+O botão Google foi ajustado para retornar sempre ao endereço oficial publicado, mesmo quando a página é aberta em ambiente local.
 
-## 3. Ativar cadastro por e-mail
-1. No Supabase, abra **Authentication → Providers → Email**.
-2. Mantenha Email habilitado.
-3. Em **Authentication → URL Configuration**, defina:
-   - Site URL: `https://taboas-city-comics.pages.dev`
-   - Redirect URLs: `https://taboas-city-comics.pages.dev/**`
-4. Para entrega confiável dos e-mails de confirmação e recuperação, configure SMTP próprio em **Authentication → SMTP Settings**. Sem SMTP próprio, o envio padrão pode ser limitado.
+## 3. Habilitar Google OAuth (etapa ainda necessária)
+O log real do Supabase registra `provider is not enabled` em `/authorize`. Isso confirma que o provedor Google ainda está desabilitado no projeto.
 
-## 4. Ativar login Google
-1. No Google Cloud Console: https://console.cloud.google.com/
-2. Crie um projeto chamado **Selo Cavalcanti Login**.
-3. Configure a tela de consentimento OAuth (tipo External; nome do app: Selo Cavalcanti).
-4. Crie uma credencial **OAuth Client ID → Web application**.
-5. Em **Authorized JavaScript origins**, adicione:
-   `https://taboas-city-comics.pages.dev`
-6. No Supabase, abra **Authentication → Providers → Google** e copie o **Callback URL** exibido.
-7. Cole esse callback em **Authorized redirect URIs** na credencial Google.
-8. Copie o Google Client ID e Client Secret para os campos Google do Supabase e habilite o provedor.
+1. Acesse https://console.cloud.google.com/ e crie ou selecione um projeto Google Cloud.
+2. Configure a tela de consentimento OAuth com o nome **Selo Cavalcanti**.
+3. Crie uma credencial **OAuth Client ID → Web application**.
+4. Em **Authorized JavaScript origins**, adicione `https://taboas-city-comics.pages.dev`.
+5. No painel Supabase, abra **Authentication → Providers → Google** e copie o **Callback URL** exibido.
+6. Cadastre esse endereço em **Authorized redirect URIs** na credencial Google Cloud.
+7. Copie o **Client ID** e o **Client Secret** gerados pelo Google para os campos correspondentes no provedor Google do Supabase e habilite o provedor.
 
-O segredo Google fica somente no painel Supabase. Nunca o coloque no GitHub ou em `auth-config.js`.
+**Segurança:** o Client Secret deve ficar somente no painel Supabase. Nunca o coloque no GitHub, no HTML ou em `auth-config.js`.
+
+Sem o Client ID e o Client Secret do Google, não é possível habilitar o provedor por código do site. Essa credencial precisa ser criada na conta Google que controla o OAuth.
 
 ## 5. Testar
 - Cadastre uma conta com e-mail e senha.
