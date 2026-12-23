@@ -27,14 +27,7 @@
     <h2 id="authModalTitle">Entre para assinar</h2>
     <p>Use sua conta de leitor da Selo Cavalcanti. Você também pode entrar diretamente com o Google.</p>
     <button class="choose secondary" id="authGoogle" type="button" style="width:100%;margin:12px 0 16px">Continuar com Google</button>
-    <label for="readerEmail">E-mail</label>
-    <input id="readerEmail" type="email" autocomplete="email" placeholder="seu@email.com">
-    <label for="readerPassword">Senha</label>
-    <input id="readerPassword" type="password" autocomplete="current-password" placeholder="Mínimo de 6 caracteres">
-    <div class="auth-buttons">
-      <button class="auth-login" id="authLogin" type="button">Entrar</button>
-      <button class="auth-signup" id="authSignup" type="button">Criar conta</button>
-    </div>
+    <p>Como você entrou com o Google, não precisa de senha. Toque no botão acima para confirmar sua conta e continuar com a assinatura.</p>
     <p class="auth-status" id="authStatus" role="status" aria-live="polite"></p>
   </section>
 </div>
@@ -78,32 +71,6 @@ async function continueCheckout(planId,method){
     buttons.forEach(b=>b.disabled=false);
   }
 }
-async function authenticateAndContinue(createAccount){
-  if(!authClient){authStatus.textContent="A autenticação não está configurada.";return}
-  const email=document.getElementById("readerEmail").value.trim();
-  const password=document.getElementById("readerPassword").value;
-  if(!email||password.length<6){authStatus.textContent="Informe e-mail válido e senha com pelo menos 6 caracteres.";return}
-  const buttons=[document.getElementById("authLogin"),document.getElementById("authSignup")];
-  buttons.forEach(b=>b.disabled=true);
-  try{
-    let result;
-    if(createAccount){
-      result=await authClient.auth.signUp({email,password});
-      if(result.error)throw result.error;
-      if(!result.data.session){authStatus.textContent="Conta criada. Confirme seu e-mail e depois entre para continuar.";return}
-    }else{
-      result=await authClient.auth.signInWithPassword({email,password});
-      if(result.error)throw result.error;
-    }
-    const pending=pendingCheckout;
-    closeAuth();
-    if(pending)await continueCheckout(pending.planId,pending.method);
-  }catch(error){
-    authStatus.textContent=createAccount?(error.message||"Não foi possível criar sua conta."):"Não foi possível entrar. Confira seu e-mail e senha.";
-  }finally{buttons.forEach(b=>b.disabled=false)}
-}
-document.getElementById("authLogin").addEventListener("click",()=>authenticateAndContinue(false));
-document.getElementById("authSignup").addEventListener("click",()=>authenticateAndContinue(true));
 document.getElementById("authGoogle").addEventListener("click",async()=>{if(!authClient){authStatus.textContent="A autenticação não está configurada.";return}authStatus.textContent="Redirecionando para o Google…";const {error}=await authClient.auth.signInWithOAuth({provider:"google",options:{redirectTo:window.location.origin+window.location.pathname}});if(error)authStatus.textContent="Não foi possível iniciar o Google: "+error.message});
 async function load(){
   try{
