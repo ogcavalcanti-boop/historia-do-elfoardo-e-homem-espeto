@@ -151,10 +151,40 @@ footer{background:linear-gradient(180deg,#1a070bf5,#100306fa)}
 @keyframes comicBurst{0%{background-position:center,0 0,0 0,center}100%{background-position:center,11px -8px,0 0,center}}
 @media(prefers-reduced-motion:reduce){body:before{animation:none!important}}
 
+
+.hero{background-color:#21070b;background-image:radial-gradient(ellipse at 52% 48%,#65101a 0%,#32070d 52%,#160306 100%)}
+.hero-art{position:absolute;inset:0;z-index:-1;pointer-events:none;background-position:center;background-size:cover;opacity:.22;mix-blend-mode:screen;mask-image:linear-gradient(90deg,transparent,#000 18%,#000 84%,transparent)}
+.hero:after{z-index:0;pointer-events:none;background:linear-gradient(90deg,#160306b8 0%,#16030655 52%,#16030618 100%),linear-gradient(0deg,#1603069c,transparent 45%);height:auto;inset:0}
+.hero-content{z-index:2}.universe-puller{z-index:3}
+#universos.section{position:relative;isolation:isolate;background:transparent!important}
+#universos.section:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle,#ef303a22 0 1px,transparent 1.7px) 0 0/18px 18px,repeating-conic-gradient(from -8deg at 50% 45%,transparent 0deg 12deg,#a90f1b20 12.3deg 13.8deg,transparent 14.1deg 26deg),linear-gradient(180deg,#25060bd9,#160306ed);background-attachment:fixed}
+.universe{border-color:#ffffff36;box-shadow:0 22px 70px #08020555}
+.covers-side{background:linear-gradient(145deg,#42121cdd,#260910ee)}
+.universe-info{background:#171116}
+.universe-scene{filter:saturate(.88)}
+.universe-info:before{content:"";position:absolute;z-index:1;inset:-30% auto -30% -30%;width:75%;background:linear-gradient(105deg,transparent 35%,#ffffff10 48%,transparent 62%);transform:translateX(-70%);animation:comicLightSweep 12s ease-in-out infinite;pointer-events:none}
+@keyframes comicLightSweep{0%,35%{transform:translateX(-70%)}75%,100%{transform:translateX(170%)}}
+@media(max-width:800px){#universos.section:before{background-attachment:scroll}.universe{grid-template-columns:1fr}.covers-side{padding:24px 20px}.cover-stage{height:320px}.universe-info{min-height:420px}.universe-copy{padding:28px 22px}}
+@media(max-width:540px){.hero{min-height:760px;height:820px}.universe{grid-template-columns:1fr}.covers-side{min-height:350px}.cover-stage{height:285px}.universe-info{min-height:440px}.universe-copy h3{font-size:clamp(34px,10vw,48px)}.universe-copy p{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.universe-info:before{animation:none}}
+
+.other-publications{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.publication-card{position:relative;min-height:230px;overflow:hidden;border:1px solid #ffffff30;background:linear-gradient(135deg,#351019,#1b090e);display:flex;flex-direction:column;justify-content:flex-end;padding:24px;isolation:isolate;transition:transform .3s,border-color .3s}
+.publication-card:hover{transform:translateY(-5px);border-color:#d5a16c}
+.publication-card:before{content:"";position:absolute;inset:0;z-index:-2;background-position:center;background-size:cover;opacity:.34;transition:transform .6s}
+.publication-card:hover:before{transform:scale(1.06)}
+.publication-card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#120408ed,transparent 85%)}
+.publication-card small{font:800 9px "Manrope";letter-spacing:.2em;text-transform:uppercase;color:#d7ac82}
+.publication-card h3{font:700 clamp(24px,3vw,34px)/1.02 "Playfair Display";margin:9px 0}
+.publication-card p{font-size:12px;line-height:1.7;color:#e0d6d1;margin:0;max-width:440px}
+.publication-card .publication-link{display:inline-flex;margin-top:15px;font:800 9px "Manrope";letter-spacing:.14em;text-transform:uppercase;color:#f0d2a4}
+@media(max-width:800px){.other-publications{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.other-publications{grid-template-columns:1fr}.publication-card{min-height:190px}}
 </style>
 </head>
 <body>
 <section class="hero" id="inicio">
+<div class="hero-art" id="heroArt" aria-hidden="true"></div>
 <header class="wrap">
 <a class="brand" href="/" aria-label="Selo Cavalcanti"><span class="brand-mark">SC</span><span>SELO CAVALCANTI</span></a>
 <button class="menu" id="menu" aria-expanded="false" aria-label="Abrir menu">Menu</button>
@@ -186,6 +216,7 @@ footer{background:linear-gradient(180deg,#1a070bf5,#100306fa)}
 </div>
 <div class="universe-info"><div class="universe-scene" id="universeScene"></div><div class="universe-copy"><div class="eyebrow">Universo · Taboas City</div><h3>Elfoardo &amp;<br>Homem Espeto</h3><p>Em uma cidade cheia de contrastes, heróis, figuras improváveis e forças que agem nos bastidores se cruzam em uma história de aventura, mistério e conflitos. Conheça a primeira publicação da Selo Cavalcanti.</p><div class="tags"><span>Quadrinhos</span><span>Super-heróis</span><span>Suspense</span></div><a class="button" href="/universos/taboas-city/">Entrar na história</a></div></div>
 </article>
+<div class="other-publications" id="otherPublications" hidden aria-label="Outras publicações da editora"></div>
 </section>
 <section class="about" id="editora"><div class="wrap about-grid"><div><div class="eyebrow">Selo Cavalcanti</div><h2>Uma editora.<br>Muitas formas de contar.</h2></div><div class="about-copy">A Selo Cavalcanti é uma editora independente dedicada à criação e publicação de histórias originais. Cada obra tem liberdade para construir sua própria linguagem, estética e universo — dos quadrinhos aos livros, da aventura ao suspense.<div class="principles"><div class="principle"><strong>Identidade própria</strong><span>Cada publicação tem seu estilo, seu ritmo e seu mundo.</span></div><div class="principle"><strong>Criação original</strong><span>Personagens e narrativas desenvolvidos com personalidade.</span></div></div></div></div></section>
 </main>
@@ -234,9 +265,19 @@ document.getElementById('coverStage').addEventListener('mouseenter',()=>clearInt
 document.getElementById('coverStage').addEventListener('mouseleave',startCoverRotation);
 document.getElementById('coverStage').addEventListener('focusin',()=>clearInterval(coverTimer));
 document.getElementById('coverStage').addEventListener('focusout',startCoverRotation);
+
+async function loadOtherPublications(){
+ try{const response=await fetch('/api/publications',{cache:'no-store'});if(!response.ok)return;const data=await response.json();const entries=(data.publications||[]).filter(x=>x&&x.title&&x.href);if(!entries.length)return;
+ const host=document.getElementById('otherPublications');host.innerHTML='';
+ entries.forEach(item=>{const card=document.createElement('a');card.className='publication-card';card.href=item.href; if(item.cover)card.style.setProperty('--cover','url("'+item.cover.replace(/"/g,'')+'")');card.style.setProperty('--cover','url("'+String(item.cover||'').replace(/"/g,'')+'")');card.innerHTML='<small></small><h3></h3><p></p><span class="publication-link">Conhecer publicação ↗</span>';card.querySelector('small').textContent=item.universe||'Publicação Selo Cavalcanti';card.querySelector('h3').textContent=item.title;card.querySelector('p').textContent=item.description||'';if(item.cover)card.style.backgroundImage='linear-gradient(0deg,#120408ed,transparent 100%),url("'+item.cover.replace(/"/g,'')+'")';host.appendChild(card)});
+ host.hidden=false;
+ }catch(error){console.warn('Catálogo adicional indisponível',error)}
+}
+loadOtherPublications();
 fetch('/api/gallery').then(r=>r.ok?r.json():null).then(data=>{const all=data?.items||[];
 const pullerImage=all.find(x=>x.imageType==='selo-puller');
 const city=all.find(x=>x.imageType==='selo-city-background');
+const heroArt=all.find(x=>x.imageType==='brand-hero');if(heroArt){document.getElementById('heroArt').style.backgroundImage='url("'+heroArt.url+'")';document.getElementById('heroArt').style.opacity='.3'}
 if(pullerImage){document.getElementById('pullerSurface').innerHTML='<img src="'+pullerImage.url+'" alt="Arte do universo Taboas City">'}
 if(city){document.getElementById('universeScene').style.backgroundImage='url("'+city.url+'")'}
 seloCovers=all.filter(x=>x.imageType==='selo-cover').sort((a,b)=>String(a.createdAt||'').localeCompare(String(b.createdAt||'')));
