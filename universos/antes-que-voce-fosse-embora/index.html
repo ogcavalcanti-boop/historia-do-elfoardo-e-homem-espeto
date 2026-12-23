@@ -10,25 +10,41 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#f5ece8;--cream:#fffaf7;--ink:#493b3d;--muted:#806f70;--rose:#a96e7b;--line:#e6d5d1;--deep:#674b51}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px max(22px,calc((100% - 1160px)/2));background:#f5ece8eF;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.brand{font-size:10px;font-weight:700;letter-spacing:.22em}.top a:last-child{font-size:10px;color:var(--rose);font-weight:700;letter-spacing:.08em;text-transform:uppercase}.wrap{width:min(1160px,calc(100% - 36px));margin:auto}.kicker{font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--rose)}h1,h2,h3{font-family:"Playfair Display",serif;font-weight:500}h1{font-size:clamp(48px,8vw,96px);line-height:.98;letter-spacing:-.055em;margin:20px 0}.hero{min-height:690px;display:grid;grid-template-columns:1fr .85fr;gap:48px;align-items:center;padding:70px 0 90px}.hero-copy{max-width:650px}.hero-copy p{max-width:580px;color:var(--muted);font-size:15px;line-height:2}.hero-art{position:relative;min-height:560px;background:linear-gradient(150deg,#ead7d3,#d6b9b6 60%,#a87d83);overflow:hidden;box-shadow:18px 22px 0 #d9c4bf}.hero-art img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}.hero-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#392b3180,transparent 60%);pointer-events:none}.hero-art span{position:absolute;z-index:1;left:25px;bottom:25px;color:white;font:italic 22px "Playfair Display"}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{border:1px solid var(--rose);background:var(--rose);color:white;padding:13px 18px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.btn.secondary{background:transparent;color:var(--deep);border-color:#c9aeb0}.section{padding:85px 0;border-top:1px solid var(--line)}.section-head{max-width:720px;margin-bottom:34px}.section h2{font-size:clamp(34px,5vw,58px);margin:12px 0}.section-head p{color:var(--muted);font-size:14px;line-height:1.9}.story-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.character{display:grid;grid-template-columns:.8fr 1.2fr;background:var(--cream);border:1px solid var(--line);min-height:370px}.portrait{min-height:370px;background:linear-gradient(145deg,#eadbd6,#c5a6a5);position:relative}.portrait img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}.character-copy{padding:28px}.character-copy h3{font-size:32px;margin:7px 0}.character-copy p{font-size:13px;line-height:1.9;color:var(--muted);white-space:pre-line}.scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.scene{aspect-ratio:4/5;background:linear-gradient(145deg,#eadbd6,#c5a6a5);position:relative;overflow:hidden}.scene img{width:100%;height:100%;object-fit:cover}.scene span{position:absolute;left:15px;bottom:15px;color:#fff;text-shadow:0 2px 8px #0008;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.notes{background:var(--cream);padding:25px;border:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.9;white-space:pre-wrap}.editor{display:none;background:#fffaf7;border:1px solid var(--line);padding:clamp(18px,3vw,30px);margin:30px auto 70px}.editor.open{display:block}.fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:grid;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.field input,.field textarea{width:100%;padding:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:13px}.field textarea{min-height:145px;resize:vertical;line-height:1.7}.upload-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}.upload{padding:14px;border:1px solid var(--line);background:#fff}.upload label{display:block;font-size:10px;font-weight:700;margin-bottom:10px}.upload input{width:100%;font-size:10px}.upload button{width:100%;margin-top:10px}.status{min-height:20px;margin-top:12px;color:var(--muted);font-size:11px}.login{width:min(440px,calc(100% - 36px));margin:90px auto;background:var(--cream);border:1px solid var(--line);padding:28px}.login h2{font-size:30px;margin:8px 0}.login p{color:var(--muted);font-size:13px;line-height:1.7}.login input{width:100%;padding:13px;border:1px solid var(--line);margin:10px 0 14px}footer{padding:35px 0;border-top:1px solid var(--line);color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
-[hidden]{display:none!important}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding:55px 0;gap:25px}.hero-art{min-height:430px}.story-grid{grid-template-columns:1fr}.scenes{grid-template-columns:1fr 1fr}.character{grid-template-columns:.8fr 1.2fr}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.upload-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:480px){.character{grid-template-columns:1fr}.portrait{min-height:310px}.scenes{grid-template-columns:1fr}.upload-grid{grid-template-columns:1fr}.top{padding:15px 18px}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#3c3034;color:var(--ink);font-family:"DM Sans",sans-serif;min-height:100vh}a{color:inherit;text-decoration:none}
+#siteBackground{position:fixed;inset:0;z-index:-2;overflow:hidden;background:#493b3d}
+#siteBackground img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:sceneFade 24s infinite}
+#siteBackground img:nth-child(1){animation-delay:0s}#siteBackground img:nth-child(2){animation-delay:8s}#siteBackground img:nth-child(3){animation-delay:16s}
+@keyframes sceneFade{0%,4%{opacity:0}10%,29%{opacity:1}36%,100%{opacity:0}}
+#siteBackground:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(39,29,34,.72),rgba(54,37,43,.48) 55%,rgba(39,29,34,.7))}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px max(22px,calc((100% - 1160px)/2));background:#f5ece8eF;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.brand{font-size:10px;font-weight:700;letter-spacing:.22em}.top nav{display:flex;gap:18px;flex-wrap:wrap;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.top nav a:last-child{color:var(--rose)}
+.wrap{width:min(1160px,calc(100% - 36px));margin:auto}.kicker{font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#e5b8c2}
+h1,h2,h3{font-family:"Playfair Display",serif;font-weight:500}h1{font-size:clamp(48px,8vw,96px);line-height:.98;letter-spacing:-.055em;margin:20px 0}
+.hero{min-height:calc(100vh - 60px);display:grid;grid-template-columns:1fr .78fr;gap:48px;align-items:center;padding:65px 0 80px;color:#fff}
+.hero-copy{max-width:650px}.hero-copy p{max-width:580px;color:#f0dfe1;font-size:16px;line-height:1.9}
+.hero-art{position:relative;min-height:540px;background:linear-gradient(150deg,#ead7d3,#d6b9b6 60%,#a87d83);overflow:hidden;box-shadow:18px 22px 0 #d9c4bf55;border:1px solid #ffffff55}
+.hero-art img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}.hero-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#392b3180,transparent 60%);pointer-events:none}
+.section{padding:55px 0 80px}.section-head{margin-bottom:28px;color:#fff}.section h2{font-size:clamp(34px,5vw,54px);margin:10px 0}.section-head p{color:#f0dfe1;font-size:14px;line-height:1.8}
+.story-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.character{display:grid;grid-template-columns:.8fr 1.2fr;background:#fffaf7ed;border:1px solid #ffffff80;min-height:300px;backdrop-filter:blur(8px)}
+.portrait{min-height:300px;background:linear-gradient(145deg,#eadbd6,#c5a6a5);position:relative}.portrait img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+.character-copy{padding:24px}.character-copy h3{font-size:29px;margin:7px 0}.character-copy p{font-size:12px;line-height:1.8;color:var(--muted);white-space:pre-line}
+footer{padding:25px 0;border-top:1px solid #ffffff55;color:#f0dfe1;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:55px 0;gap:25px;min-height:auto}.hero-art{min-height:430px}.story-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.character{grid-template-columns:1fr}.portrait{min-height:310px}.top{padding:15px 18px}.top nav{gap:12px}}
 </style>
 </head>
 <body>
-<header class="top"><a class="brand" href="/">SELO CAVALCANTI · UNIVERSOS</a><nav style="display:flex;gap:18px;flex-wrap:wrap;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase"><a href="#historia">A história</a><a href="#personagens">Personagens</a><a href="/">Voltar à editora ↗</a></nav></header>
+<div id="siteBackground" aria-hidden="true"></div>
+<header class="top"><a class="brand" href="/">SELO CAVALCANTI · UNIVERSOS</a><nav><a href="#personagens">Protagonistas</a><a href="/">Voltar à editora ↗</a></nav></header>
 <main id="universe">
 <section class="hero wrap">
-<div class="hero-copy"><div class="kicker">Romance original · Selo Cavalcanti</div><h1 id="heroTitle">Antes Que Você Fosse Embora</h1><p id="heroPremise">Uma história sobre encontros, despedidas, segredos e o medo de perder alguém.</p><div class="actions"><a class="btn" href="#personagens">Conhecer os protagonistas</a></div></div>
-<div class="hero-art" id="heroArt"><span>Algumas histórias começam quando a chuva cai.</span></div>
+<div class="hero-copy"><div class="kicker">Romance original · Selo Cavalcanti</div><h1 id="heroTitle">Antes Que Você Fosse Embora</h1><p id="heroPremise">Uma história sobre encontros, despedidas, segredos e o medo de perder alguém.</p></div>
+<div class="hero-art" id="heroArt"></div>
 </section>
-<section class="section"><div class="wrap"><div class="section-head"><div class="kicker">O coração da história</div><h2>Há encontros que mudam tudo.</h2><p id="premiseLong">Gabriel conhece Helena em uma cafeteria numa tarde chuvosa. Três dias depois, os caminhos dos dois se cruzam novamente — desta vez, quando ela está chorando.</p></div><div class="scenes"><div class="scene" id="scene1"><span>O primeiro encontro</span></div><div class="scene" id="scene2"><span>Entre lembranças</span></div><div class="scene" id="scene3"><span>O que fica</span></div></div></div></section>
-<section class="section" id="historia"><div class="wrap"><div class="section-head"><div class="kicker">A história</div><h2>Às vezes, tudo começa por acaso.</h2><p>Uma cafeteria. Uma tarde chuvosa. Dois desconhecidos que não imaginavam que aquele encontro continuaria ecoando muito depois de a chuva passar.</p><p>Gabriel Martins cruza o caminho de Helena Duarte em um dia comum. Três dias depois, ele a encontra novamente — mas agora ela está chorando. O que parecia apenas uma coincidência começa a abrir espaço para conversas, lembranças e sentimentos que nenhum dos dois planejava enfrentar.</p><p>Entre aproximações e afastamentos, os dois descobrem que algumas pessoas chegam quando menos esperamos — e que amar alguém também significa encarar aquilo que tentamos esconder de nós mesmos.</p></div><div class="notes">Um romance sobre recomeços, vulnerabilidade, medo de perder e a coragem de permanecer.\n\nEsta página apresenta o universo e os protagonistas. A narrativa completa será construída capítulo por capítulo.</div></div></section><section class="section" id="personagens"><div class="wrap"><div class="section-head"><div class="kicker">Personagens centrais</div><h2>Duas vidas. Um encontro.</h2><p>Dois protagonistas que chegam a essa história carregando feridas diferentes — e aprendem, juntos, que amar também exige coragem.</p></div><div class="story-grid">
-<article class="character"><div class="portrait" id="gabrielPortrait"></div><div class="character-copy"><div class="kicker">26 anos · Arquiteto</div><h3>Gabriel Martins</h3><p id="gabrielBio"></p></div></article>
-<article class="character"><div class="portrait" id="helenaPortrait"></div><div class="character-copy"><div class="kicker">24 anos · Professora de literatura</div><h3>Helena Duarte</h3><p id="helenaBio"></p></div></article>
+<section class="section" id="personagens"><div class="wrap"><div class="section-head"><div class="kicker">Os protagonistas</div><h2>Gabriel & Helena</h2></div><div class="story-grid">
+<article class="character"><div class="portrait" id="gabrielPortrait"></div><div class="character-copy"><div class="kicker" style="color:#a96e7b">26 anos · Arquiteto</div><h3>Gabriel Martins</h3><p id="gabrielBio"></p></div></article>
+<article class="character"><div class="portrait" id="helenaPortrait"></div><div class="character-copy"><div class="kicker" style="color:#a96e7b">24 anos · Professora</div><h3>Helena Duarte</h3><p id="helenaBio"></p></div></article>
 </div></div></section>
-<section class="section"><div class="wrap"><div class="section-head"><div class="kicker">Caderno de criação</div><h2>O que ainda vamos descobrir.</h2><p>Este espaço reúne as ideias e decisões que ainda estão sendo desenvolvidas para o universo.</p></div><div class="notes" id="notesView">Um romance sobre recomeços, encontros inesperados e a coragem de amar sem garantias.</div></div></section>
 </main>
 <footer><div class="wrap">SELO CAVALCANTI · HISTÓRIAS QUE FICAM</div></footer>
 <script>
@@ -38,41 +54,22 @@ helena:"Helena Duarte tem 24 anos e é professora de literatura. Espontânea, se
 };
 document.getElementById("gabrielBio").textContent=bios.gabriel;
 document.getElementById("helenaBio").textContent=bios.helena;
-
-async function loadPublicRomanceImages(){
-  const slots=[
-    ["cover","heroArt","Algumas histórias começam quando a chuva cai."],
-    ["background","scene1","O primeiro encontro"],
-    ["background2","scene2","Entre lembranças"],
-    ["background3","scene3","O que fica"],
-    ["gabriel","gabrielPortrait",null],
-    ["helena","helenaPortrait",null]
-  ];
-  await Promise.all(slots.map(async ([role,id,label])=>{
-    const host=document.getElementById(id);
-    if(!host)return;
-    try{
-      const response=await fetch("/api/romance-public-image/"+role,{cache:"no-store"});
-      if(!response.ok)return;
-      const blob=await response.blob();
-      if(!blob.type.startsWith("image/"))return;
-      const url=URL.createObjectURL(blob);
-      const img=document.createElement("img");
-      img.src=url;
-      img.alt=label||("Retrato de "+(role==="gabriel"?"Gabriel":"Helena"));
-      if(id==="heroArt"){
-        host.querySelector("img")?.remove();
-        host.prepend(img);
-      }else if(id.startsWith("scene")){
-        host.querySelector("img")?.remove();
-        host.prepend(img);
-      }else{
-        host.querySelector("img")?.remove();
-        host.append(img);
-      }
-    }catch(error){console.warn("Imagem pública indisponível:",role,error)}
-  }));
+async function getRomanceImage(role){
+ const response=await fetch("/api/romance-public-image/"+role,{cache:"no-store"});
+ if(!response.ok)throw new Error("Imagem indisponível: "+role);
+ const blob=await response.blob();
+ if(!blob.type.startsWith("image/"))throw new Error("Formato inválido: "+role);
+ return URL.createObjectURL(blob);
 }
-loadPublicRomanceImages();
+async function loadImages(){
+ const background=document.getElementById("siteBackground");
+ for(const role of ["background","background2","background3"]){
+  try{const img=document.createElement("img");img.src=await getRomanceImage(role);img.alt="";background.append(img)}catch(e){console.info(e.message)}
+ }
+ for(const [role,id] of [["cover","heroArt"],["gabriel","gabrielPortrait"],["helena","helenaPortrait"]]){
+  try{const img=document.createElement("img");img.src=await getRomanceImage(role);img.alt=role==="cover"?"Capa de Antes Que Você Fosse Embora":"Retrato de "+(role==="gabriel"?"Gabriel":"Helena");document.getElementById(id).append(img)}catch(e){console.info(e.message)}
+ }
+}
+loadImages();
 </script>
-</body></html>
+</body></html></body></html>
