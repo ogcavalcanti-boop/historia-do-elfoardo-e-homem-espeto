@@ -100,7 +100,7 @@ export async function onRequestPost({ request, env }) {
   try {
     const created = await asaasRequest(config, "/checkouts", "POST", payload);
     const checkoutId = String(created.id || "");
-    const checkoutBase = config.name === "sandbox" ? "https://sandbox.asaas.com/checkoutSession/show?id=" : "https://asaas.com/checkoutSession/show?id=";
+    const checkoutBase = "https://asaas.com/checkoutSession/show?id=";
     const checkoutUrl = checkoutId ? checkoutBase + encodeURIComponent(checkoutId) : null;
     if (!checkoutId || typeof checkoutUrl !== "string" || !checkoutUrl.startsWith("https://")) {
       throw new Error("O Asaas não retornou um checkout válido. Nenhum pagamento foi iniciado.");
