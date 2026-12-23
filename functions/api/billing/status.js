@@ -1,17 +1,18 @@
 import { authenticateReader, billingKeyPrefix, emailEntitlementKey, json } from "./_shared.js";
 
 const CEO_EMAIL = "og.cavalcanti@gmail.com";
+const CEO_USER_ID = "398b16e5-84a7-476f-bf1e-f1d077a93b36";
 
 export async function onRequestGet({ request, env }) {
   const user = await authenticateReader(request).catch(() => null);
   if (!user) return json({ error: "Entre na sua conta de leitor." }, 401);
 
-  const isCEO = String(user.email || "").trim().toLowerCase() === CEO_EMAIL;
+  const isCEO = user.id === CEO_USER_ID && String(user.email || "").trim().toLowerCase() === CEO_EMAIL;
   if (isCEO) {
     return json({
       active: true,
       isCEO: true,
-      plan: "CEO",
+      plan: "CEO Premium",
       activeUntil: null,
       paymentMethod: null
     });
