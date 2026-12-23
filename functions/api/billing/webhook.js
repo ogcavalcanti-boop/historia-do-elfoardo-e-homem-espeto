@@ -1,4 +1,4 @@
-import { emailEntitlementKey, getEnvironment, json, plusOneMonthAndGrace } from "./_shared.js";
+import { billingKeyPrefix, emailEntitlementKey, getEnvironment, json, plusOneMonthAndGrace } from "./_shared.js";
 
 function safeEqual(a, b) {
   if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
@@ -7,27 +7,27 @@ function safeEqual(a, b) {
   return result === 0;
 }
 
-async function getMapping(env, payment) {
+async function getMapping(env, payment, prefix) {
   if (payment.paymentLink) {
-    const byLink = await env.COMICS_IMAGES.get("billing:checkout:" + payment.paymentLink, "json");
+    const byLink = await env.COMICS_IMAGES.get(prefix + "checkout:" + payment.paymentLink, "json");
     if (byLink) return byLink;
   }
   if (payment.subscription) {
-    const bySubscription = await env.COMICS_IMAGES.get("billing:subscription:" + payment.subscription, "json");
+    const bySubscription = await env.COMICS_IMAGES.get(prefix + "subscription:" + payment.subscription, "json");
     if (bySubscription) return bySubscription;
   }
   if (payment.customer) {
-    const byCustomer = await env.COMICS_IMAGES.get("billing:customer:" + payment.customer, "json");
+    const byCustomer = await env.COMICS_IMAGES.get(prefix + "customer:" + payment.customer, "json");
     if (byCustomer) return byCustomer;
   }
   if (payment.externalReference) {
-    const byReference = await env.COMICS_IMAGES.get("billing:order:" + payment.externalReference, "json");
+    const byReference = await env.COMICS_IMAGES.get(prefix + "order:" + payment.externalReference, "json");
     if (byReference) return byReference;
   }
   return null;
 }
 
-async function activate(env, mapping, details) {
+async function activate(env, mapping, details, prefix) {
   const now = new Date();
   const entitlement = {
     userId: mapping.userId,
@@ -43,16 +43,16 @@ async function activate(env, mapping, details) {
     updatedAt: now.toISOString(),
     environment: mapping.environment
   };
-  await env.COMICS_IMAGES.put("billing:entitlement:" + mapping.userId, JSON.stringify(entitlement));
-  if (mapping.email) await env.COMICS_IMAGES.put(await emailEntitlementKey(mapping.email), JSON.stringify(entitlement));
+  await env.COMICS_IMAGES.put(prefix + "entitlement:" + mapping.userId, JSON.stringify(entitlement));
+  if (mapping.email) await env.COMICS_IMAGES.put(await emailEntitlementKey(mapping.email, prefix), JSON.stringify(entitlement));
   if (details.customerId) {
-    await env.COMICS_IMAGES.put("billing:customer:" + details.customerId, JSON.stringify(mapping), { expirationTtl: 60 * 60 * 24 * 400 });
+    await env.COMICS_IMAGES.put(prefix + "customer:" + details.customerId, JSON.stringify(mapping), { expirationTtl: 60 * 60 * 24 * 400 });
   }
   if (details.subscriptionId) {
-    await env.COMICS_IMAGES.put("billing:subscription:" + details.subscriptionId, JSON.stringify(mapping), { expirationTtl: 60 * 60 * 24 * 400 });
+    await env.COMICS_IMAGES.put(prefix + "subscription:" + details.subscriptionId, JSON.stringify(mapping), { expirationTtl: 60 * 60 * 24 * 400 });
   }
   if (details.paymentId) {
-    await env.COMICS_IMAGES.put("billing:payment:" + details.paymentId, JSON.stringify({
+    await env.COMICS_IMAGES.put(prefix + "payment:" + details.paymentId, JSON.stringify({
       userId: mapping.userId, email: mapping.email, status: "CONFIRMED",
       subscription: details.subscriptionId || null, updatedAt: now.toISOString()
     }), { expirationTtl: 60 * 60 * 24 * 400 });
@@ -61,6 +61,7 @@ async function activate(env, mapping, details) {
 
 export async function onRequestPost({ request, env }) {
   if (!env.COMICS_IMAGES) return json({ error: "Armazenamento indisponível." }, 503);
+  const prefix = billingKeyPrefix(env, request);
   const config = getEnvironment(env, request);
   if (config.error) return json({ error: config.error }, 503);
 
@@ -76,7 +77,7 @@ export async function onRequestPost({ request, env }) {
   const eventId = String(payload.id || "");
   const event = String(payload.event || "");
   if (!eventId || !event) return json({ error: "Evento incompleto." }, 400);
-  const eventKey = "billing:event:" + eventId;
+  const eventKey = prefix + "event:" + eventId;
   if (await env.COMICS_IMAGES.get(eventKey)) return json({ ok: true, duplicate: true });
 
   try {
@@ -86,32 +87,32 @@ export async function onRequestPost({ request, env }) {
       if (!checkoutId || String(checkout.status || "") !== "PAID") {
         return json({ ok: true, ignored: "Checkout ainda não está pago." });
       }
-      let mapping = await env.COMICS_IMAGES.get("billing:checkout:" + checkoutId, "json");
-      if (!mapping && checkout.externalReference) mapping = await env.COMICS_IMAGES.get("billing:order:" + checkout.externalReference, "json");
+      let mapping = await env.COMICS_IMAGES.get(prefix + "checkout:" + checkoutId, "json");
+      if (!mapping && checkout.externalReference) mapping = await env.COMICS_IMAGES.get(prefix + "order:" + checkout.externalReference, "json");
       if (!mapping) return json({ error: "Checkout pago ainda sem vínculo interno; o Asaas pode reenviar o evento." }, 503);
       await activate(env, mapping, {
         customerId: checkout.customer || null,
         dueDate: new Date().toISOString().slice(0, 10),
         paymentId: null,
         subscriptionId: null
-      });
+      }, prefix);
     } else if (event === "SUBSCRIPTION_CREATED" || event === "SUBSCRIPTION_UPDATED") {
       const subscription = payload.subscription || {};
       const customerId = String(subscription.customer || "");
-      const mapping = customerId ? await env.COMICS_IMAGES.get("billing:customer:" + customerId, "json") : null;
+      const mapping = customerId ? await env.COMICS_IMAGES.get(prefix + "customer:" + customerId, "json") : null;
       if (mapping && subscription.id) {
-        await env.COMICS_IMAGES.put("billing:subscription:" + subscription.id, JSON.stringify(mapping), { expirationTtl: 60 * 60 * 24 * 400 });
-        const current = await env.COMICS_IMAGES.get("billing:entitlement:" + mapping.userId, "json");
+        await env.COMICS_IMAGES.put(prefix + "subscription:" + subscription.id, JSON.stringify(mapping), { expirationTtl: 60 * 60 * 24 * 400 });
+        const current = await env.COMICS_IMAGES.get(prefix + "entitlement:" + mapping.userId, "json");
         if (current?.status === "active") {
           current.asaasSubscriptionId = subscription.id;
           current.updatedAt = new Date().toISOString();
-          await env.COMICS_IMAGES.put("billing:entitlement:" + mapping.userId, JSON.stringify(current));
+          await env.COMICS_IMAGES.put(prefix + "entitlement:" + mapping.userId, JSON.stringify(current));
         }
       }
     } else if (event.startsWith("PAYMENT_")) {
       const incoming = payload.payment || {};
       if (!incoming.id) return json({ error: "Evento de cobrança sem identificador." }, 400);
-      const mapping = await getMapping(env, incoming);
+      const mapping = await getMapping(env, incoming, prefix);
       if (mapping && ["PAYMENT_CONFIRMED", "PAYMENT_RECEIVED"].includes(event)) {
         const statusResponse = await fetch(config.baseUrl + "/payments/" + encodeURIComponent(incoming.id), {
           headers: { access_token: config.apiKey, Accept: "application/json" }
@@ -126,9 +127,9 @@ export async function onRequestPost({ request, env }) {
           subscriptionId: payment.subscription || incoming.subscription || null,
           paymentId: payment.id,
           dueDate: payment.dueDate
-        });
+        }, prefix);
       } else if (mapping && ["PAYMENT_REFUNDED", "PAYMENT_PARTIALLY_REFUNDED", "PAYMENT_CHARGEBACK_REQUESTED", "PAYMENT_RECEIVED_IN_CASH_UNDONE"].includes(event)) {
-        const key = "billing:entitlement:" + mapping.userId;
+        const key = prefix + "entitlement:" + mapping.userId;
         const current = await env.COMICS_IMAGES.get(key, "json");
         if (current && (current.lastPaymentId === incoming.id || current.asaasSubscriptionId === incoming.subscription)) {
           current.status = "revoked";
