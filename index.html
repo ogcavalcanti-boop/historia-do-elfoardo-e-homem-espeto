@@ -914,7 +914,7 @@ function renderPublication(){
  copy.innerHTML='<div class="eyebrow"></div><h3></h3><p></p><div class="tags"></div><a class="button"></a>';
  copy.querySelector('.eyebrow').textContent=item.eyebrow;
  copy.querySelector('h3').textContent=item.title;
- copy.querySelector('p').textContent=item.description;
+ copy.querySelector('p').textContent=publicationIndex===2?(suspenseWorld.synopsis||item.description):item.description;
  const tags=copy.querySelector('.tags');item.tags.forEach(tag=>{const span=document.createElement('span');span.textContent=tag;tags.appendChild(span)});
  const link=copy.querySelector('.button');link.href=item.href;link.textContent=item.button;
  document.getElementById('publicationCoverLabel').textContent=item.coverLabel;
