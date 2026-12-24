@@ -304,6 +304,7 @@ if(authClient&&checkoutAuthReturn&&pendingCheckout){
     setLoginMessage("Não foi possível recuperar sua sessão. Entre novamente para continuar.");
   }).catch(error=>setLoginMessage(error.message||"Não foi possível recuperar sua sessão."));
 }
+loadPublicReaderSeals();
 load();
 window.addEventListener("pageshow",()=>{
   if(new URLSearchParams(location.search).get("checkout")==="success")status.textContent="Recebemos o retorno da Asaas. O acesso será liberado após a confirmação segura do pagamento.";
