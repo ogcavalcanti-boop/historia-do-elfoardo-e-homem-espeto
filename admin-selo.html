@@ -605,7 +605,12 @@ function readNewspaperFields(){
   articleText:$("newspaperArticleText").value.trim(),
   quote:$("newspaperQuote").value.trim(),
   portraitTitle:$("newspaperPortraitTitle").value.trim(),
-  footer:$("newspaperFooter").value.trim()
+  footer:$("newspaperFooter").value.trim(),
+  portraits:Array.from({length:6},(_,i)=>{
+   const existing=newspaperProject.portraits?.[i]||({name:"",caption:"",imageUrl:""});
+   const nameField=$("newspaperPortraitName"+i),captionField=$("newspaperPortraitCaption"+i);
+   return {...existing,name:nameField?nameField.value.trim():existing.name||"",caption:captionField?captionField.value.trim():existing.caption||""};
+  })
  };
 }
 function renderNewspaperPortraitEditor(){
