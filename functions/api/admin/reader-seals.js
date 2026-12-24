@@ -1,0 +1,6 @@
+function json(data,status=200){return new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"}})}
+function authorized(request,env){const supplied=request.headers.get("Authorization")||"";const actual=supplied.startsWith("Bearer ")?supplied.slice(7):"";return !!env.EDITOR_PASSWORD&&actual===env.EDITOR_PASSWORD}
+const roles=new Set(["essencial","plus","premium"]);
+function validImageUrl(value){return typeof value==="string"&&/^\/api\/comic-image\/[0-9a-f-]{36}$/i.test(value)}
+export async function onRequestGet({request,env}){if(!authorized(request,env))return json({error:"Acesso não autorizado."},401);let seals={};try{seals=JSON.parse(await env.COMICS_IMAGES.get("reader-seals:config")||"{}")}catch{}return json({seals})}
+export async function onRequestPut({request,env}){if(!authorized(request,env))return json({error:"Acesso não autorizado."},401);let body;try{body=await request.json()}catch{return json({error:"JSON inválido."},400)}const seals={};for(const role of roles){const value=body.seals?.[role]??"";if(value!==""&&!validImageUrl(value))return json({error:"Imagem inválida para o selo "+role+"."},400);seals[role]=value}await env.COMICS_IMAGES.put("reader-seals:config",JSON.stringify(seals));return json({ok:true,seals})}
