@@ -211,32 +211,8 @@ h1{color:var(--wine-deep)}.lead{color:var(--muted)}
 #suspense-feature #suspenseFeaturePreviewScene:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#18131bd9,#24151bbd);z-index:-1}
 @media(max-width:720px){#suspense-universe .asset,#suspense-feature .asset{padding:16px}#suspense-feature #suspenseFeaturePreview{grid-template-columns:1fr!important}}
 </style>
-<style>
-/* Editor do novo livro: tipografia e organização da página-jornal */
-.newspaper-admin-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;align-items:start}
-.newspaper-admin{background:#f2e9dc!important;color:#382e29!important;border:1px solid #d5c4aa!important;box-shadow:0 20px 52px #0002!important}
-.newspaper-admin .eyebrow{color:#7b352e!important}
-.newspaper-admin h2,.newspaper-admin h3{color:#2e2521!important;font-family:"Bodoni Moda","Playfair Display",serif!important}
-.newspaper-admin .romance-intro,.newspaper-admin p,.newspaper-admin .hint,.newspaper-admin .romance-foot{color:#76675b!important}
-.newspaper-admin .asset{background:#faf5ec!important;border:1px solid #d9c8ad!important;border-radius:0!important;box-shadow:0 7px 18px #4b32200d!important}
-.newspaper-admin .asset h3{font-size:20px!important;border-bottom:1px solid #b7a58a;padding-bottom:10px}
-.newspaper-admin label{color:#62483c!important;font-family:"Libre Baskerville",Georgia,serif!important;letter-spacing:.04em!important;text-transform:none!important;font-size:11px!important}
-.newspaper-admin input:not([type=file]),.newspaper-admin textarea{width:100%;background:#fffdf7!important;color:#312925!important;border:1px solid #cdbb9e!important;border-radius:0!important;padding:11px 12px!important;font:13px/1.6 "Libre Baskerville",Georgia,serif!important}
-.newspaper-admin input[type=file]{width:100%;font-size:11px;color:#6b5b4e}
-.newspaper-admin .btn{background:#5b2028!important;color:#f8efe2!important;border-radius:0!important;font-family:"Libre Baskerville",Georgia,serif!important;letter-spacing:.02em!important}
-.newspaper-admin .btn.secondary{background:transparent!important;border:1px solid #8b7061!important;color:#533c32!important}
-.newspaper-portrait-editor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.newspaper-portrait-editor .asset{padding:12px!important;margin:0!important;min-width:0}
-.newspaper-portrait-preview{aspect-ratio:4/5;background:#e2d6c3!important;border:1px solid #b9a68a!important;overflow:hidden;position:relative}
-.newspaper-portrait-preview img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) sepia(.22) contrast(1.08);mix-blend-mode:multiply}
-.newspaper-portrait-preview span{font:italic 11px "Libre Baskerville",Georgia,serif;color:#806d58;text-align:center;padding:15px}
-.newspaper-portrait-editor .row{gap:6px}
-.newspaper-portrait-editor .btn{font-size:9px;padding:10px 7px;min-height:36px}
-.newspaper-portrait-editor .hint{font-size:9px}
-@media(max-width:850px){.newspaper-admin-layout{grid-template-columns:1fr!important}}
-@media(max-width:560px){.newspaper-portrait-editor{grid-template-columns:1fr 1fr}.newspaper-portrait-editor .asset{padding:9px!important}}
-</style>
-</head>
+
+<style>.suspense-character-editor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.suspense-character-card{min-width:0;padding:12px!important;background:#17161b!important;border:1px solid #ffffff20!important}.suspense-character-card h4{margin:0 0 10px;color:#eadbd0}.suspense-character-preview{aspect-ratio:4/5;overflow:hidden;background:#e4d8c5!important}.suspense-character-preview img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) sepia(.2)}.suspense-character-card label{display:block;margin:12px 0 5px}.suspense-character-card input:not([type=file]),.suspense-character-card textarea{width:100%}.suspense-character-card input[type=file]{width:100%;margin:10px 0}.suspense-character-card .row{gap:7px}@media(max-width:620px){.suspense-character-editor{grid-template-columns:1fr 1fr}}</style></head>
 <body>
 <header class="top">
 <a class="brand" href="/">SELO CAVALCANTI <span style="color:#d6b47e;font-size:9px;letter-spacing:.14em;margin-left:8px">CENTRAL DE GESTÃO</span></a>
@@ -254,7 +230,7 @@ h1{color:var(--wine-deep)}.lead{color:var(--muted)}
 <div id="editor" hidden>
 <div class="editor-stats" aria-live="polite"><div class="stat-card"><strong id="statImages">0</strong><span>Imagens cadastradas</span></div><div class="stat-card"><strong id="statCovers">0</strong><span>Capas em destaque</span></div><div class="stat-card"><strong id="statPublications">0</strong><span>Publicações extras</span></div></div>
 <div class="editor-layout"><aside class="editor-sidebar"><div class="sidebar-label">MENU DO EDITOR</div><nav class="editor-nav" aria-label="Gestão do site"><div class="nav-group-label">Visão geral</div><a href="#dashboard" data-editor-section="dashboard">⌂ <span>Painel geral</span></a><div class="nav-group-label">Conteúdo e publicações</div><a href="#catalogo" data-editor-section="catalogo">▤ <span>Catálogo e coleções</span></a><a href="#capas" data-editor-section="capas">▧ <span>Capas em destaque</span></a><a href="/admin.html">▣ <span>Gestão de HQs e capítulos ↗</span></a><div class="nav-group-label">Clube de leitores</div><a href="/admin-assinaturas.html">♙ <span>Planos e assinaturas ↗</span></a><a href="#selos" data-editor-section="selos">✦ <span>Selos de Leitor</span></a><div class="nav-group-label">Personalização do site</div><a href="#visual" data-editor-section="visual">◈ <span>Identidade visual</span></a><a href="#cores" data-editor-section="cores">◉ <span>Cores e tipografia</span></a><div class="nav-group-label">Projetos editoriais</div><a href="#romance" id="romanceNav" data-editor-section="romance" hidden>♡ <span>Projeto privado · Romance</span></a><a href="#livro" id="bookNav" data-editor-section="livro" hidden>▤ <span>Manuscrito · páginas</span></a>
-<a href="#suspense" id="suspenseNav" data-editor-section="suspense" hidden>◉ <span>Manuscrito · suspense</span></a><a href="#suspense-universe" id="suspenseUniverseNav" data-editor-section="suspense-universe" hidden>◈ <span>Universo · A Menina do Outro Lado</span></a><a href="#suspense-feature" id="suspenseFeatureNav" data-editor-section="suspense-feature" hidden>▣ <span>Destaque da homepage · suspense</span></a><a href="#newspaper-book" id="newspaperBookNav" data-editor-section="newspaper-book" hidden>▤ <span>Próximo livro · jornal</span></a></nav><div class="sidebar-note">Escolha uma função para abrir somente essa área.</div></aside><div class="editor-content"><section class="panel" id="dashboard">
+<a href="#suspense" id="suspenseNav" data-editor-section="suspense" hidden>◉ <span>Manuscrito · suspense</span></a><a href="#suspense-universe" id="suspenseUniverseNav" data-editor-section="suspense-universe" hidden>◈ <span>Universo · A Menina do Outro Lado</span></a><a href="#suspense-feature" id="suspenseFeatureNav" data-editor-section="suspense-feature" hidden>▣ <span>Destaque da homepage · suspense</span></a></nav><div class="sidebar-note">Escolha uma função para abrir somente essa área.</div></aside><div class="editor-content"><section class="panel" id="dashboard">
 <div class="dashboard-head"><div><div class="eyebrow">Resumo da operação</div><h2>Bom trabalho. Aqui está sua editora.</h2><p>Um resumo rápido do conteúdo e dos recursos administrativos da Selo Cavalcanti.</p></div><span class="dashboard-date">CENTRAL ADMINISTRATIVA</span></div>
 <div class="dashboard-grid">
 <div class="dashboard-metric"><div class="metric-icon">▧</div><strong id="dashImages">—</strong><span>Arquivos de imagem</span></div>
@@ -407,10 +383,10 @@ h1{color:var(--wine-deep)}.lead{color:var(--muted)}
 <label for="suspenseWorldAtmosphere">Atmosfera do universo</label><textarea id="suspenseWorldAtmosphere" maxlength="1200" rows="4"></textarea>
 <label for="suspenseWorldSetting">Cenário</label><textarea id="suspenseWorldSetting" maxlength="1200" rows="4"></textarea>
 <label for="suspenseWorldThemes">Temas centrais</label><textarea id="suspenseWorldThemes" maxlength="1000" rows="3"></textarea>
-<label for="suspenseWorldCast">Personagens principais</label><textarea id="suspenseWorldCast" maxlength="2200" rows="6"></textarea><label for="suspenseWorldVisualLanguage">Direção visual · paleta e fotografia</label><textarea id="suspenseWorldVisualLanguage" maxlength="1400" rows="4"></textarea><label for="suspenseWorldMotifs">Símbolos e elementos recorrentes</label><textarea id="suspenseWorldMotifs" maxlength="1400" rows="4"></textarea><label for="suspenseWorldNarrativeRules">Regras narrativas do universo</label><textarea id="suspenseWorldNarrativeRules" maxlength="1600" rows="5"></textarea>
+<div class="hint">Os personagens são editados nos retratos do jornal, logo abaixo. Envie a arte, nome e descrição de cada um.</div><label for="suspenseWorldVisualLanguage">Direção visual · paleta e fotografia</label><textarea id="suspenseWorldVisualLanguage" maxlength="1400" rows="4"></textarea><label for="suspenseWorldMotifs">Símbolos e elementos recorrentes</label><textarea id="suspenseWorldMotifs" maxlength="1400" rows="4"></textarea><label for="suspenseWorldNarrativeRules">Regras narrativas do universo</label><textarea id="suspenseWorldNarrativeRules" maxlength="1600" rows="5"></textarea>
 <button class="btn" id="suspenseWorldSave" type="button">Salvar universo</button><div class="status" id="suspenseWorldStatus" aria-live="polite"></div>
 </div>
-<div class="asset"><h3>Imagens do universo</h3>
+<div class="asset"><h3>Retratos dos personagens · página de jornal</h3><p class="hint">Esta área controla somente a seção “As pessoas e seus silêncios” de A Menina do Outro Lado. Envie até seis retratos e escreva uma apresentação para cada personagem.</p><div id="suspenseCharacterEditor" class="suspense-character-editor"></div><div class="status" id="suspenseCharacterStatus" aria-live="polite"></div><hr style="border:0;border-top:1px solid #ffffff22;margin:24px 0"><h3>Imagens do universo</h3>
 <label>Imagem de fundo secundária · 16:9</label><div class="preview" id="suspenseWorldSecondaryPreview">Nenhum cenário alternativo enviado</div><input id="suspenseWorldSecondaryFile" type="file" accept="image/png,image/jpeg,image/webp"><button class="btn" id="suspenseWorldSecondaryUpload" type="button">Enviar fundo secundário</button>
 <div class="hint">PNG, JPG ou WEBP · até 20 MB. As imagens ficam armazenadas no acervo da Selo Cavalcanti e podem ser substituídas a qualquer momento.</div><div class="status" id="suspenseWorldImageStatus" aria-live="polite"></div>
 </div></div>
@@ -433,33 +409,7 @@ h1{color:var(--wine-deep)}.lead{color:var(--muted)}
  <div class="status" id="suspenseFeatureStatus" aria-live="polite"></div>
  <div class="romance-foot">As duas imagens são compartilhadas com a apresentação pública do universo. Substituir a capa ou o fundo aqui também atualiza a página do livro; não altera o manuscrito, a HQ, o romance nem os pagamentos.</div>
 </section>
-<section class="panel newspaper-admin" id="newspaper-book" hidden>
- <div class="panel-head"><div><div class="eyebrow">Projeto editorial · próxima publicação</div><h2>Jornal do novo livro</h2></div><span class="tag">Prévia privada</span></div>
- <p class="romance-intro">Edite as manchetes e os textos da página em estilo de jornal antigo. Envie aqui os retratos dos personagens: as imagens só aparecem na página depois de serem adicionadas por você.</p>
- <div class="newspaper-admin-layout">
-  <div class="asset">
-   <h3>Manchete e textos</h3>
-   <label for="newspaperMasthead">Nome do jornal</label><input id="newspaperMasthead" maxlength="70" placeholder="A GAZETA">
-   <label for="newspaperEdition">Identificação da edição</label><input id="newspaperEdition" maxlength="100" placeholder="EDIÇÃO ESPECIAL · SELO CAVALCANTI">
-   <label for="newspaperHeadline">Manchete principal</label><textarea id="newspaperHeadline" maxlength="180" rows="2"></textarea>
-   <label for="newspaperDeck">Linha fina / subtítulo</label><textarea id="newspaperDeck" maxlength="360" rows="3"></textarea>
-   <label for="newspaperArticleTitle">Título da matéria</label><input id="newspaperArticleTitle" maxlength="110">
-   <label for="newspaperArticleText">Texto da matéria</label><textarea id="newspaperArticleText" maxlength="1800" rows="7"></textarea>
-   <label for="newspaperQuote">Frase em destaque</label><textarea id="newspaperQuote" maxlength="240" rows="3"></textarea>
-   <label for="newspaperPortraitTitle">Título da área de retratos</label><input id="newspaperPortraitTitle" maxlength="100">
-   <label for="newspaperFooter">Nota no rodapé</label><input id="newspaperFooter" maxlength="180">
-   <button class="btn" id="newspaperSave" type="button">Salvar edição do jornal</button>
-   <div class="status" id="newspaperSaveStatus" aria-live="polite"></div>
-  </div>
-  <div class="asset">
-   <h3>Retratos dos personagens</h3>
-   <p class="hint">Você pode enviar até seis imagens. Prefira retratos verticais ou quadrados; a página aplica o tratamento visual de fotografia impressa em jornal antigo. O nome e a legenda também aparecem sob cada retrato.</p>
-   <div id="newspaperPortraitEditor" class="newspaper-portrait-editor"></div>
-   <div class="status" id="newspaperPortraitStatus" aria-live="polite"></div>
-  </div>
- </div>
- <div class="romance-foot">Os retratos são enviados pelo acervo de imagens da editora e ficam vinculados somente a esta prévia. Nada será publicado na homepage ou no catálogo por esta função.</div>
-</section></section>
+</section>
 </div></div><div class="row" style="justify-content:flex-end;margin-top:18px"><button class="btn secondary" id="refreshBtn" type="button">Atualizar imagens</button><button class="btn secondary" id="logoutBtn" type="button">Sair do editor</button></div>
 </div>
 </main>
@@ -564,14 +514,18 @@ async function loadSuspense(){const data=await api("/api/admin/suspense");suspen
 async function saveSuspensePage(){saveSuspensePageLocal();const button=$("suspenseSave");button.disabled=true;status($("suspenseStatus"),"Salvando página "+(activeSuspensePage+1)+"…");try{const data=await api("/api/admin/suspense",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:$("suspenseTitle").value,premise:$("suspensePremise").value,notes:$("suspenseNotes").value,pages:suspenseProject.pages,world:suspenseProject.world})});suspenseProject=data.project;status($("suspenseStatus"),"Página "+(activeSuspensePage+1)+" salva.","good");renderSuspenseList()}catch(error){status($("suspenseStatus"),error.message,"bad")}finally{button.disabled=false}}
 async function saveSuspenseMeta(){saveSuspensePageLocal();const button=$("suspenseMetaSave");button.disabled=true;status($("suspenseMetaStatus"),"Salvando projeto privado…");try{const data=await api("/api/admin/suspense",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:$("suspenseTitle").value,premise:$("suspensePremise").value,notes:$("suspenseNotes").value,pages:suspenseProject.pages,world:suspenseProject.world})});suspenseProject=data.project;status($("suspenseMetaStatus"),"Projeto salvo. Continua privado.","good")}catch(error){status($("suspenseMetaStatus"),error.message,"bad")}finally{button.disabled=false}}
 
-function loadSuspenseWorldControls(){const w=suspenseProject.world||{};loadSuspenseFeatureControls();$("suspenseWorldTagline").value=w.tagline||"";$("suspenseWorldSynopsis").value=w.synopsis||"";$("suspenseWorldAtmosphere").value=w.atmosphere||"";$("suspenseWorldSetting").value=w.setting||"";$("suspenseWorldThemes").value=w.themes||"";$("suspenseWorldCast").value=w.cast||"";$("suspenseWorldVisualLanguage").value=w.visualLanguage||"";$("suspenseWorldMotifs").value=w.motifs||"";$("suspenseWorldNarrativeRules").value=w.narrativeRules||"";[["suspenseWorldSecondaryPreview","secondaryBackgroundUrl","Nenhum cenário alternativo enviado"]].forEach(([id,key,empty])=>{const box=$(id),url=w[key];box.innerHTML=url?'<img src="'+url+'" alt="Prévia do universo">':'<span>'+empty+'</span>'})}
+function readSuspenseCharacters(){return Array.from({length:6},(_,i)=>{const c=suspenseProject.world?.characters?.[i]||{};return {name:$("suspenseCharacterName"+i)?.value?.trim()||c.name||"",description:$("suspenseCharacterDescription"+i)?.value?.trim()||c.description||"",imageUrl:c.imageUrl||""}})}
+function renderSuspenseCharacterEditor(){const host=$("suspenseCharacterEditor");if(!host)return;const list=Array.from({length:6},(_,i)=>suspenseProject.world?.characters?.[i]||{});host.innerHTML=list.map((c,i)=>'<article class="asset suspense-character-card"><h4>Personagem '+(i+1)+'</h4><div class="preview suspense-character-preview">'+(c.imageUrl?'<img src="'+escapeHtml(c.imageUrl)+'" alt="Retrato">':'<span>Retrato não enviado</span>')+'</div><label>Nome</label><input id="suspenseCharacterName'+i+'" maxlength="90" value="'+escapeHtml(c.name||"")+'"><label>Apresentação</label><textarea id="suspenseCharacterDescription'+i+'" maxlength="650" rows="4">'+escapeHtml(c.description||"")+'</textarea><input id="suspenseCharacterFile'+i+'" type="file" accept="image/png,image/jpeg,image/webp"><div class="row"><button type="button" class="btn" data-cu="'+i+'">Enviar retrato</button><button type="button" class="btn secondary" data-cr="'+i+'" '+(c.imageUrl?"":"disabled")+ '>Remover</button></div><div class="status" id="suspenseCharacterStatus'+i+'"></div></article>').join("");host.querySelectorAll("[data-cu]").forEach(b=>b.addEventListener("click",()=>uploadSuspenseCharacter(+b.dataset.cu,b)));host.querySelectorAll("[data-cr]").forEach(b=>b.addEventListener("click",()=>removeSuspenseCharacter(+b.dataset.cr,b)))}
+async function uploadSuspenseCharacter(i,b){const f=$("suspenseCharacterFile"+i).files[0];if(!f){status($("suspenseCharacterStatus"+i),"Escolha uma imagem.","bad");return}if(!["image/png","image/jpeg","image/webp"].includes(f.type)||f.size>20*1024*1024){status($("suspenseCharacterStatus"+i),"Use PNG, JPG ou WEBP de até 20 MB.","bad");return}b.disabled=true;let up;try{const old=suspenseProject.world.characters?.[i]?.imageUrl||"";readSuspenseWorldControls();const form=new FormData();form.append("file",f);form.append("issue","A Menina do Outro Lado");form.append("page","personagens");form.append("title",$("suspenseCharacterName"+i).value.trim()||"Personagem "+(i+1));form.append("chapter","1");form.append("imageType","suspense-character");up=await api("/api/admin/upload",{method:"POST",body:form});suspenseProject.world.characters[i]={name:$("suspenseCharacterName"+i).value.trim(),description:$("suspenseCharacterDescription"+i).value.trim(),imageUrl:up.url};await saveSuspenseWorld(false);renderSuspenseCharacterEditor();if(old){const id=old.match(/\/api\/comic-image\/([0-9a-f-]{36})/i)?.[1];if(id)await api("/api/admin/delete/"+encodeURIComponent(id),{method:"DELETE"}).catch(()=>{})}status($("suspenseCharacterStatus"+i),"Retrato salvo.","good")}catch(e){if(up?.id)await api("/api/admin/delete/"+encodeURIComponent(up.id),{method:"DELETE"}).catch(()=>{});status($("suspenseCharacterStatus"+i),e.message,"bad")}finally{b.disabled=false}}
+async function removeSuspenseCharacter(i,b){const c=suspenseProject.world.characters?.[i];if(!c?.imageUrl)return;b.disabled=true;try{readSuspenseWorldControls();suspenseProject.world.characters[i]={...c,imageUrl:""};await saveSuspenseWorld(false);const id=c.imageUrl.match(/\/api\/comic-image\/([0-9a-f-]{36})/i)?.[1];if(id)await api("/api/admin/delete/"+encodeURIComponent(id),{method:"DELETE"}).catch(()=>{});renderSuspenseCharacterEditor()}catch(e){status($("suspenseCharacterStatus"+i),e.message,"bad")}finally{b.disabled=false}}
+function loadSuspenseWorldControls(){const w=suspenseProject.world||{};loadSuspenseFeatureControls();$("suspenseWorldTagline").value=w.tagline||"";$("suspenseWorldSynopsis").value=w.synopsis||"";$("suspenseWorldAtmosphere").value=w.atmosphere||"";$("suspenseWorldSetting").value=w.setting||"";$("suspenseWorldThemes").value=w.themes||"";renderSuspenseCharacterEditor();$("suspenseWorldVisualLanguage").value=w.visualLanguage||"";$("suspenseWorldMotifs").value=w.motifs||"";$("suspenseWorldNarrativeRules").value=w.narrativeRules||"";[["suspenseWorldSecondaryPreview","secondaryBackgroundUrl","Nenhum cenário alternativo enviado"]].forEach(([id,key,empty])=>{const box=$(id),url=w[key];box.innerHTML=url?'<img src="'+url+'" alt="Prévia do universo">':'<span>'+empty+'</span>'})}
 
 function loadSuspenseFeatureControls(){const w=suspenseProject.world||{};const cover=w.coverUrl||"",background=w.backgroundUrl||"";const coverBox=$("suspenseFeatureCoverPreview"),backgroundBox=$("suspenseFeatureBackgroundPreview");coverBox.innerHTML=cover?'<img src="'+cover+'" alt="Capa atual do livro">':'<span>Nenhuma capa enviada</span>';backgroundBox.innerHTML=background?'<img src="'+background+'" alt="Fundo atual da homepage">':'<span>Nenhuma imagem de fundo enviada</span>';const coverImg=$("suspenseFeaturePreviewCover");coverImg.hidden=!cover;$("suspenseFeatureCoverPlaceholder").hidden=!!cover;if(cover)coverImg.src=cover;const scene=$("suspenseFeaturePreviewScene");scene.style.backgroundImage=background?'linear-gradient(135deg,#21171dcc,#21171d88),url("'+background+'")':'linear-gradient(135deg,#49343c,#21171d)';$("suspenseFeaturePreviewSynopsis").textContent=w.synopsis||"Quase vinte anos depois de um desaparecimento, uma voz infantil retorna em uma gravação esquecida."}
 async function uploadSuspenseFeatureImage(inputId,type,key,button){const file=$(inputId).files[0];if(!file){status($("suspenseFeatureStatus"),"Escolha uma imagem primeiro.","bad");return}button.disabled=true;status($("suspenseFeatureStatus"),"Enviando imagem...");try{const form=new FormData();form.append("file",file);form.append("issue","A Menina do Outro Lado");form.append("page","homepage-destaque");form.append("title",type==="suspense-world-cover"?"Capa · A Menina do Outro Lado":"Fundo · A Menina do Outro Lado");form.append("chapter","1");form.append("imageType",type);const uploaded=await api("/api/admin/upload",{method:"POST",body:form});suspenseProject.world=suspenseProject.world||{};suspenseProject.world[key]=uploaded.url;await saveSuspenseWorld(false);loadSuspenseFeatureControls();loadSuspenseWorldControls();$(inputId).value="";status($("suspenseFeatureStatus"),"Imagem enviada e salva. A homepage será atualizada.","good")}catch(e){status($("suspenseFeatureStatus"),e.message,"bad")}finally{button.disabled=false}}
 $("suspenseFeatureCoverUpload").addEventListener("click",event=>uploadSuspenseFeatureImage("suspenseFeatureCoverFile","suspense-world-cover","coverUrl",event.currentTarget));
 $("suspenseFeatureBackgroundUpload").addEventListener("click",event=>uploadSuspenseFeatureImage("suspenseFeatureBackgroundFile","suspense-world-background","backgroundUrl",event.currentTarget));
 
-function readSuspenseWorldControls(){suspenseProject.world={...(suspenseProject.world||{}),tagline:$("suspenseWorldTagline").value,synopsis:$("suspenseWorldSynopsis").value,atmosphere:$("suspenseWorldAtmosphere").value,setting:$("suspenseWorldSetting").value,themes:$("suspenseWorldThemes").value,cast:$("suspenseWorldCast").value,visualLanguage:$("suspenseWorldVisualLanguage").value,motifs:$("suspenseWorldMotifs").value,narrativeRules:$("suspenseWorldNarrativeRules").value}}
+function readSuspenseWorldControls(){suspenseProject.world={...(suspenseProject.world||{}),tagline:$("suspenseWorldTagline").value,synopsis:$("suspenseWorldSynopsis").value,atmosphere:$("suspenseWorldAtmosphere").value,setting:$("suspenseWorldSetting").value,themes:$("suspenseWorldThemes").value,cast:(suspenseProject.world?.cast||""),characters:readSuspenseCharacters(),visualLanguage:$("suspenseWorldVisualLanguage").value,motifs:$("suspenseWorldMotifs").value,narrativeRules:$("suspenseWorldNarrativeRules").value}}
 async function saveSuspenseWorld(showStatus=true){readSuspenseWorldControls();const data=await api("/api/admin/suspense",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:$("suspenseTitle").value,premise:$("suspensePremise").value,notes:$("suspenseNotes").value,pages:suspenseProject.pages,world:suspenseProject.world})});suspenseProject=data.project;if(showStatus)status($("suspenseWorldStatus"),"Universo salvo. A página pública e a homepage serão atualizadas.","good")}
 $("suspenseWorldSave").addEventListener("click",async()=>{const b=$("suspenseWorldSave");b.disabled=true;status($("suspenseWorldStatus"),"Salvando universo...");try{await saveSuspenseWorld()}catch(e){status($("suspenseWorldStatus"),e.message,"bad")}finally{b.disabled=false}});
 async function uploadSuspenseWorldImage(inputId,type,key,previewId,button){const file=$(inputId).files[0];if(!file){status($("suspenseWorldImageStatus"),"Escolha uma imagem primeiro.","bad");return}button.disabled=true;status($("suspenseWorldImageStatus"),"Enviando imagem...");try{const form=new FormData();form.append("file",file);form.append("issue","A Menina do Outro Lado");form.append("page","universo");form.append("title",type);form.append("chapter","1");form.append("imageType",type);const uploaded=await api("/api/admin/upload",{method:"POST",body:form});suspenseProject.world=suspenseProject.world||{};suspenseProject.world[key]=uploaded.url;await saveSuspenseWorld(false);$(previewId).innerHTML='<img src="'+uploaded.url+'" alt="Prévia do universo">';$(inputId).value="";status($("suspenseWorldImageStatus"),"Imagem enviada e salva no universo.","good")}catch(e){status($("suspenseWorldImageStatus"),e.message,"bad")}finally{button.disabled=false}}
@@ -581,120 +535,9 @@ $("suspenseMetaSave").addEventListener("click",saveSuspenseMeta);$("suspenseSave
 $("suspensePrev").addEventListener("click",()=>{saveSuspensePageLocal();activeSuspensePage=Math.max(0,activeSuspensePage-1);renderSuspenseEditor()});$("suspenseNext").addEventListener("click",()=>{saveSuspensePageLocal();activeSuspensePage=Math.min(suspenseProject.pages.length-1,activeSuspensePage+1);renderSuspenseEditor()});
 $("suspenseAdd").addEventListener("click",()=>{saveSuspensePageLocal();suspenseProject.pages.push({title:"Nova página",text:""});activeSuspensePage=suspenseProject.pages.length-1;renderSuspenseEditor();$("suspensePageTitle").focus();status($("suspenseStatus"),"Nova página criada. Salve para registrar.","good")});$("suspensePageText").addEventListener("input",updateSuspenseWordCount);$("suspensePageTitle").addEventListener("input",renderSuspenseList);
 
-// Projeto do próximo livro: página de jornal e retratos gerenciados pelo editor.
-let newspaperProject={
- masthead:"A GAZETA",
- edition:"EDIÇÃO ESPECIAL · SELO CAVALCANTI",
- headline:"UMA NOVA HISTÓRIA ESTÁ A CAMINHO",
- deck:"Uma nova publicação começa a tomar forma. Os primeiros registros serão apresentados nesta edição.",
- articleTitle:"OS PRIMEIROS REGISTROS",
- articleText:"Esta página será construída à medida que o próximo livro ganhar forma. Os retratos abaixo serão enviados diretamente pelo editor da Selo Cavalcanti e apresentados como fotografias impressas em um jornal antigo.",
- quote:"Toda história começa com algo que merece ser lembrado.",
- portraitTitle:"PERSONAGENS EM DESTAQUE",
- footer:"PRÉVIA EDITORIAL · CONTEÚDO EM DESENVOLVIMENTO",
- portraits:Array.from({length:6},()=>({name:"",caption:"",imageUrl:""}))
-};
-function readNewspaperFields(){
- newspaperProject={
-  ...newspaperProject,
-  masthead:$("newspaperMasthead").value.trim(),
-  edition:$("newspaperEdition").value.trim(),
-  headline:$("newspaperHeadline").value.trim(),
-  deck:$("newspaperDeck").value.trim(),
-  articleTitle:$("newspaperArticleTitle").value.trim(),
-  articleText:$("newspaperArticleText").value.trim(),
-  quote:$("newspaperQuote").value.trim(),
-  portraitTitle:$("newspaperPortraitTitle").value.trim(),
-  footer:$("newspaperFooter").value.trim(),
-  portraits:Array.from({length:6},(_,i)=>{
-   const existing=newspaperProject.portraits?.[i]||({name:"",caption:"",imageUrl:""});
-   const nameField=$("newspaperPortraitName"+i),captionField=$("newspaperPortraitCaption"+i);
-   return {...existing,name:nameField?nameField.value.trim():existing.name||"",caption:captionField?captionField.value.trim():existing.caption||""};
-  })
- };
-}
-function renderNewspaperPortraitEditor(){
- const host=$("newspaperPortraitEditor");
- if(!host)return;
- const portraits=Array.from({length:6},(_,i)=>newspaperProject.portraits?.[i]||({name:"",caption:"",imageUrl:""}));
- host.innerHTML=portraits.map((p,i)=>'<article class="asset"><h3>Retrato '+String(i+1).padStart(2,"0")+'</h3><div class="preview newspaper-portrait-preview" id="newspaperPortraitPreview'+i+'">'+(p.imageUrl?'<img src="'+escapeHtml(p.imageUrl)+'" alt="Retrato '+(i+1)+'">':'<span>Espaço reservado para o retrato<br>Envie a imagem pelo editor</span>')+'</div><label for="newspaperPortraitName'+i+'">Nome do personagem</label><input id="newspaperPortraitName'+i+'" maxlength="80" value="'+escapeHtml(p.name||"")+'" placeholder="Nome do personagem"><label for="newspaperPortraitCaption'+i+'">Legenda do retrato</label><input id="newspaperPortraitCaption'+i+'" maxlength="150" value="'+escapeHtml(p.caption||"")+'" placeholder="Identificação ou pequena legenda"><label for="newspaperPortraitFile'+i+'">Imagem do personagem</label><input id="newspaperPortraitFile'+i+'" type="file" accept="image/png,image/jpeg,image/webp"><div class="row"><button class="btn" type="button" data-newspaper-upload="'+i+'">Enviar retrato</button><button class="btn secondary" type="button" data-newspaper-remove="'+i+'" '+(p.imageUrl?'':'disabled')+'>Remover</button></div><div class="status" id="newspaperPortraitStatus'+i+'" aria-live="polite"></div></article>').join("");
- host.querySelectorAll("[data-newspaper-upload]").forEach(button=>button.addEventListener("click",()=>uploadNewspaperPortrait(Number(button.dataset.newspaperUpload),button)));
- host.querySelectorAll("[data-newspaper-remove]").forEach(button=>button.addEventListener("click",()=>removeNewspaperPortrait(Number(button.dataset.newspaperRemove),button)));
- portraits.forEach((p,i)=>{
-  $("newspaperPortraitFile"+i).addEventListener("change",()=>{
-   const file=$("newspaperPortraitFile"+i).files[0];if(!file)return;
-   if(!["image/png","image/jpeg","image/webp"].includes(file.type)){status($("newspaperPortraitStatus"+i),"Use PNG, JPG ou WEBP.","bad");return}
-   const reader=new FileReader();reader.onload=()=>{$("newspaperPortraitPreview"+i).innerHTML='<img src="'+reader.result+'" alt="Prévia do retrato '+(i+1)+'">'};reader.readAsDataURL(file);
-  });
- });
-}
-function fillNewspaperEditor(){
- $("newspaperMasthead").value=newspaperProject.masthead||"";
- $("newspaperEdition").value=newspaperProject.edition||"";
- $("newspaperHeadline").value=newspaperProject.headline||"";
- $("newspaperDeck").value=newspaperProject.deck||"";
- $("newspaperArticleTitle").value=newspaperProject.articleTitle||"";
- $("newspaperArticleText").value=newspaperProject.articleText||"";
- $("newspaperQuote").value=newspaperProject.quote||"";
- $("newspaperPortraitTitle").value=newspaperProject.portraitTitle||"";
- $("newspaperFooter").value=newspaperProject.footer||"";
- renderNewspaperPortraitEditor();
-}
-async function loadNewspaperProject(){
- const data=await api("/api/admin/new-book");
- newspaperProject=data.project||newspaperProject;
- newspaperProject.portraits=Array.from({length:6},(_,i)=>newspaperProject.portraits?.[i]||({name:"",caption:"",imageUrl:""}));
- fillNewspaperEditor();
-}
-async function saveNewspaperProject(showStatus=true){
- readNewspaperFields();
- const data=await api("/api/admin/new-book",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(newspaperProject)});
- newspaperProject=data.project||newspaperProject;
- if(showStatus)status($("newspaperSaveStatus"),"Edição salva. A prévia do jornal foi atualizada.","good");
-}
-$("newspaperSave").addEventListener("click",async()=>{
- const button=$("newspaperSave");button.disabled=true;status($("newspaperSaveStatus"),"Salvando edição...");
- try{await saveNewspaperProject()}catch(error){status($("newspaperSaveStatus"),error.message,"bad")}finally{button.disabled=false}
-});
-async function uploadNewspaperPortrait(index,button){
- const input=$("newspaperPortraitFile"+index),file=input.files[0];
- if(!file){status($("newspaperPortraitStatus"+index),"Escolha uma imagem primeiro.","bad");return}
- if(!["image/png","image/jpeg","image/webp"].includes(file.type)){status($("newspaperPortraitStatus"+index),"Use PNG, JPG ou WEBP.","bad");return}
- if(file.size<=0||file.size>20*1024*1024){status($("newspaperPortraitStatus"+index),"A imagem deve ter até 20 MB.","bad");return}
- button.disabled=true;status($("newspaperPortraitStatus"+index),"Enviando retrato...");
- let uploaded=null;
- const previous=newspaperProject.portraits?.[index]?.imageUrl||"";
- try{
-  readNewspaperFields();
-  await saveNewspaperProject(false);
-  const form=new FormData();form.append("file",file);form.append("issue","Projeto do próximo livro");form.append("page","retrato");form.append("title",$("newspaperPortraitName"+index).value.trim()||"Retrato "+(index+1));form.append("chapter","1");form.append("imageType","newbook-character");
-  uploaded=await api("/api/admin/upload",{method:"POST",body:form});
-  newspaperProject.portraits=Array.from({length:6},(_,i)=>newspaperProject.portraits?.[i]||({name:"",caption:"",imageUrl:""}));
-  newspaperProject.portraits[index]={name:$("newspaperPortraitName"+index).value.trim(),caption:$("newspaperPortraitCaption"+index).value.trim(),imageUrl:uploaded.url};
-  await saveNewspaperProject(false);
-  input.value="";renderNewspaperPortraitEditor();
-  if(previous){const oldId=previous.match(/\/api\/comic-image\/([0-9a-f-]{36})/i)?.[1];if(oldId)await api("/api/admin/delete/"+encodeURIComponent(oldId),{method:"DELETE"}).catch(()=>{})}
-  status($("newspaperPortraitStatus"+index),"Retrato enviado e salvo na página-jornal.","good");
-}catch(error){
-  if(uploaded?.id)await api("/api/admin/delete/"+encodeURIComponent(uploaded.id),{method:"DELETE"}).catch(()=>{});
-  status($("newspaperPortraitStatus"+index),error.message,"bad");
-}finally{button.disabled=false}
-}
-async function removeNewspaperPortrait(index,button){
- const current=newspaperProject.portraits?.[index];if(!current?.imageUrl)return;
- button.disabled=true;
- try{
-  readNewspaperFields();
-  newspaperProject.portraits[index]={name:$("newspaperPortraitName"+index).value.trim(),caption:$("newspaperPortraitCaption"+index).value.trim(),imageUrl:""};
-  await saveNewspaperProject(false);
-  const oldId=current.imageUrl.match(/\/api\/comic-image\/([0-9a-f-]{36})/i)?.[1];if(oldId)await api("/api/admin/delete/"+encodeURIComponent(oldId),{method:"DELETE"}).catch(()=>{});
-  renderNewspaperPortraitEditor();status($("newspaperPortraitStatus"+index),"Retrato removido da página.","good");
- }catch(error){status($("newspaperPortraitStatus"+index),error.message,"bad")}finally{button.disabled=false}
-}
-
-function activateEditorSection(id){const allowed=['dashboard','visual','catalogo','capas','cores','selos','romance','livro','suspense','suspense-universe','suspense-feature','newspaper-book'];if(!allowed.includes(id))id='dashboard';allowed.forEach(key=>{const section=$(key);if(section)section.hidden=key!==id});document.querySelectorAll('[data-editor-section]').forEach(link=>link.classList.toggle('active',link.dataset.editorSection===id));}
+function activateEditorSection(id){const allowed=['dashboard','visual','catalogo','capas','cores','selos','romance','livro','suspense','suspense-universe','suspense-feature'];if(!allowed.includes(id))id='dashboard';allowed.forEach(key=>{const section=$(key);if(section)section.hidden=key!==id});document.querySelectorAll('[data-editor-section]').forEach(link=>link.classList.toggle('active',link.dataset.editorSection===id));}
 document.querySelectorAll('[data-editor-section]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();activateEditorSection(link.dataset.editorSection)}));
-async function login(){secret=$("password").value;if(!secret){status($("loginStatus"),"Digite sua senha.","bad");return}status($("loginStatus"),"Verificando acesso...");$("loginBtn").disabled=true;try{await loadItems();await loadPublications();await loadRomance();await loadBook();await loadSuspense();await loadNewspaperProject();await loadSiteStyles();await loadReaderSeals();$("loginPanel").hidden=true;$("editor").hidden=false;$("romanceNav").hidden=false;$("bookNav").hidden=false;$("suspenseNav").hidden=false;$("suspenseUniverseNav").hidden=false;$("suspenseFeatureNav").hidden=false;$("newspaperBookNav").hidden=false;activateEditorSection('dashboard');await loadDashboard();status($("loginStatus"),"")}catch(error){secret="";status($("loginStatus"),error.message,"bad")}finally{$("loginBtn").disabled=false}}
+async function login(){secret=$("password").value;if(!secret){status($("loginStatus"),"Digite sua senha.","bad");return}status($("loginStatus"),"Verificando acesso...");$("loginBtn").disabled=true;try{await loadItems();await loadPublications();await loadRomance();await loadBook();await loadSuspense();await loadSiteStyles();await loadReaderSeals();$("loginPanel").hidden=true;$("editor").hidden=false;$("romanceNav").hidden=false;$("bookNav").hidden=false;$("suspenseNav").hidden=false;$("suspenseUniverseNav").hidden=false;$("suspenseFeatureNav").hidden=false;activateEditorSection('dashboard');await loadDashboard();status($("loginStatus"),"")}catch(error){secret="";status($("loginStatus"),error.message,"bad")}finally{$("loginBtn").disabled=false}}
 $("loginBtn").addEventListener("click",login);$("password").addEventListener("keydown",event=>{if(event.key==="Enter")login()});
 async function upload(file,type,title,replaceType,statusId,button){
 if(!file){status($(statusId),"Escolha uma imagem primeiro.","bad");return}
@@ -720,7 +563,7 @@ try{for(const file of files){const title=file.name.replace(/\.[^.]+$/,"");status
 });
 async function removeImage(id){const image=items.find(item=>item.id===id);if(!image||!confirm("Remover esta imagem da página institucional?"))return;try{await api("/api/admin/delete/"+encodeURIComponent(id),{method:"DELETE"});items=items.filter(item=>item.id!==id);render()}catch(error){alert(error.message)}}
 $("refreshBtn").addEventListener("click",async()=>{try{await loadItems()}catch(error){alert(error.message)}});
-$("logoutBtn").addEventListener("click",()=>{Object.values(romanceObjectUrls).forEach(url=>URL.revokeObjectURL(url));Object.keys(romanceObjectUrls).forEach(key=>delete romanceObjectUrls[key]);secret="";items=[];$("password").value="";$("romanceNav").hidden=true;$("bookNav").hidden=true;$("suspenseNav").hidden=true;$("suspenseUniverseNav").hidden=true;$("suspenseFeatureNav").hidden=true;$("newspaperBookNav").hidden=true;activateEditorSection("dashboard");$("editor").hidden=true;$("loginPanel").hidden=false;status($("loginStatus"),"Você saiu do editor.")});
+$("logoutBtn").addEventListener("click",()=>{Object.values(romanceObjectUrls).forEach(url=>URL.revokeObjectURL(url));Object.keys(romanceObjectUrls).forEach(key=>delete romanceObjectUrls[key]);secret="";items=[];$("password").value="";$("romanceNav").hidden=true;$("bookNav").hidden=true;$("suspenseNav").hidden=true;$("suspenseUniverseNav").hidden=true;$("suspenseFeatureNav").hidden=true;activateEditorSection("dashboard");$("editor").hidden=true;$("loginPanel").hidden=false;status($("loginStatus"),"Você saiu do editor.")});
 </script>
 </body>
 </html>
