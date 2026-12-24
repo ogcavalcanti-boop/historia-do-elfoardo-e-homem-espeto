@@ -613,9 +613,9 @@ main > .section:not(.about){
 .puller-cover{position:absolute;top:50%!important;left:50%!important;width:clamp(210px,20vw,310px)!important;height:auto!important;aspect-ratio:2/3!important;display:block!important;overflow:hidden!important;background:#241016!important;border:1px solid #f3eadc88!important;box-shadow:0 26px 55px #0802058c!important;transform-origin:50% 65%!important;transition:transform 1.05s cubic-bezier(.2,.72,.18,1),filter 1.05s,opacity 1.05s!important;pointer-events:auto!important}
 .puller-cover img{width:100%!important;height:100%!important;display:block!important;object-fit:cover!important}
 .puller-cover-fallback{width:100%;height:100%;display:grid;place-content:center;text-align:center;padding:20px;background:linear-gradient(145deg,#762d3b,#271018);color:#f3eadc;font:700 22px/1.15 "Playfair Display"}
-.puller-cover.slot-back-left{z-index:1!important;transform:translate(-93%,-43%) rotate(-13deg) scale(.88)!important;filter:brightness(.72) saturate(.82)!important}
-.puller-cover.slot-back-right{z-index:2!important;transform:translate(-4%,-46%) rotate(12deg) scale(.9)!important;filter:brightness(.82) saturate(.88)!important}
-.puller-cover.slot-front{z-index:3!important;transform:translate(-51%,-50%) rotate(-1deg) scale(1)!important;filter:drop-shadow(0 22px 24px #0009)!important}
+.puller-cover.slot-back-left{z-index:1!important;transform:translate(-93%,-43%) rotate(-13deg) scale(.88);filter:brightness(.72) saturate(.82)!important}
+.puller-cover.slot-back-right{z-index:2!important;transform:translate(-4%,-46%) rotate(12deg) scale(.9);filter:brightness(.82) saturate(.88)!important}
+.puller-cover.slot-front{z-index:3!important;transform:translate(-51%,-50%) rotate(-1deg) scale(1);filter:drop-shadow(0 22px 24px #0009)!important}
 .puller-cover:hover{filter:brightness(1.06)!important}
 @media(max-width:800px){.universe-puller{right:-5%!important;top:42%!important;width:68%!important;height:51%!important}.puller-cover{width:clamp(160px,31vw,225px)!important}}
 @media(max-width:480px){.universe-puller{right:-8%!important;top:48%!important;width:76%!important;height:44%!important}.puller-cover{width:clamp(145px,39vw,190px)!important}.hero-content{width:78%!important}}
@@ -623,6 +623,15 @@ main > .section:not(.about){
 
 /* As capas ficam isoladas: remover a antiga peça decorativa do puxador */
 .universe-puller:before{content:none!important;display:none!important;background:none!important;box-shadow:none!important}
+/* Sombra projetada no chão e passagem física entre as capas */
+.puller-stack{isolation:isolate}
+.puller-stack:after{content:"";position:absolute;z-index:0;left:50%;bottom:5%;width:76%;height:34px;transform:translateX(-50%);background:radial-gradient(ellipse at center,#000b 0%,#0007 34%,#0000 76%);filter:blur(13px);opacity:.78;pointer-events:none}
+.universe-puller.is-rotating .puller-cover.slot-front{animation:heroFrontToBack .88s cubic-bezier(.55,.05,.7,.3) both}
+.universe-puller.is-rotating .puller-cover.slot-back-right{animation:heroBackToFront .88s cubic-bezier(.18,.72,.22,1) both}
+.universe-puller.is-rotating .puller-cover.slot-back-left{animation:heroLeftToRight .88s cubic-bezier(.18,.72,.22,1) both}
+@keyframes heroFrontToBack{0%{transform:translate(-51%,-50%) rotate(-1deg) scale(1);opacity:1}38%{transform:translate(18%,-43%) rotate(17deg) scale(.84);opacity:.68}72%{transform:translate(34%,-47%) rotate(19deg) scale(.82);opacity:.25}100%{transform:translate(-4%,-46%) rotate(12deg) scale(.9);opacity:1}}
+@keyframes heroBackToFront{0%{transform:translate(-4%,-46%) rotate(12deg) scale(.9);filter:brightness(.82)}48%{transform:translate(-25%,-51%) rotate(3deg) scale(.96)}100%{transform:translate(-51%,-50%) rotate(-1deg) scale(1);filter:brightness(1)}}
+@keyframes heroLeftToRight{0%{transform:translate(-93%,-43%) rotate(-13deg) scale(.88)}55%{transform:translate(-58%,-48%) rotate(-5deg) scale(.94)}100%{transform:translate(-4%,-46%) rotate(12deg) scale(.9)}}
 </style>
 
 <!-- Cloudflare Web Analytics -->
@@ -891,11 +900,13 @@ function paintPuller(){
  });
 }
 function rotatePuller(){
- if(pullerPaused)return;
- pullerIndex=(pullerIndex+1)%pullerWorks.length;
+ if(pullerPaused||puller.classList.contains('is-rotating'))return;
  puller.classList.add('is-rotating');
- paintPuller();
- window.setTimeout(()=>puller.classList.remove('is-rotating'),1050);
+ window.setTimeout(()=>{
+  pullerIndex=(pullerIndex+1)%pullerWorks.length;
+  paintPuller();
+  puller.classList.remove('is-rotating');
+ },900);
 }
 function startPullerRotation(){
  clearInterval(pullerRotation);
