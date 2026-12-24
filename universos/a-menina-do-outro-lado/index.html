@@ -12,23 +12,123 @@
 :root{--bg:#141318;--panel:#1c1a20;--paper:#e9e0d3;--wine:#873d4b;--muted:#b7adb0;--line:#ffffff20}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--paper);font-family:"DM Sans",sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 48px));margin:auto}.site-header{position:sticky;top:0;height:76px;padding:0 max(24px,calc((100% - 1160px)/2));width:100%;background:#171a20ed;border-bottom:1px solid #ffffff20;backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:space-between;z-index:10}.site-nav{display:flex;align-items:center;gap:26px;font:800 9px "Manrope";letter-spacing:.13em;text-transform:uppercase;color:#c7bec0}.site-nav a:hover{color:#d5a7a5}.brand-mark{width:38px;height:38px;border:1px solid #e9e0d380;display:grid;place-items:center;font:700 17px "Playfair Display";transform:rotate(-6deg)}.brand{font:800 11px "Manrope";letter-spacing:.2em;display:flex;gap:12px;align-items:center}.site-footer{background:#101015;border-top:1px solid #ffffff20;padding:38px 0}.site-footer .footer-row{align-items:center}.site-footer a:hover{color:#e9d8ca}
 .back{font:800 9px "Manrope";letter-spacing:.14em;text-transform:uppercase;color:#d5c5c0}
-.hero{min-height:760px;height:min(900px,100svh);position:relative;display:flex;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 76% 42%,#3b303a,#1a171e 44%,#111116 82%);isolation:isolate}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#111116 0%,#111116d9 40%,#11111645 100%),linear-gradient(0deg,#141318 0%,transparent 45%);z-index:-1}.hero-art{position:absolute;inset:0;background-position:center;background-size:cover;opacity:.56;z-index:-2;filter:saturate(.55) contrast(1.12)}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center;padding-top:80px}.eyebrow{font:800 9px "Manrope";letter-spacing:.24em;text-transform:uppercase;color:#d5a7a5}.hero h1{font:600 clamp(50px,7vw,92px)/.94 "Playfair Display";letter-spacing:-.045em;margin:22px 0 24px;max-width:760px}.hero p{max-width:560px;color:#d0c6c5;font-size:14px;line-height:1.95}.tagline{font:500 clamp(17px,2vw,22px)/1.55 "Playfair Display";color:#e9d8ca;margin-top:30px;max-width:520px}.cover-wrap{display:flex;justify-content:center;align-items:center;min-height:450px}.cover{width:min(310px,75%);aspect-ratio:2/3;background:linear-gradient(145deg,#352a31,#111116);box-shadow:0 28px 70px #0009;transform:rotate(2deg);border:1px solid #ffffff30;object-fit:cover}.cover-fallback{width:min(310px,75%);aspect-ratio:2/3;display:grid;place-items:center;text-align:center;padding:30px;background:linear-gradient(145deg,#e9e0d3,#c8b9ad);color:#682d3a;font:600 29px "Playfair Display";box-shadow:0 28px 70px #0009;transform:rotate(2deg)}
+.hero{min-height:760px;height:min(900px,100svh);position:relative;display:flex;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 76% 42%,#3b303a,#1a171e 44%,#111116 82%);isolation:isolate}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#111116 0%,#111116d9 40%,#11111645 100%),linear-gradient(0deg,#141318 0%,transparent 45%);z-index:-1}.hero-art{position:absolute;inset:0;background-position:center;background-size:cover;opacity:.56;z-index:-2;filter:saturate(.55) contrast(1.12)}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center;padding-top:80px}.eyebrow{font:800 9px "Manrope";letter-spacing:.24em;text-transform:uppercase;color:#d5a7a5}.hero h1{font:600 clamp(50px,7vw,92px)/.94 "Playfair Display";letter-spacing:-.045em;margin:22px 0 24px;max-width:760px}.hero p{max-width:560px;color:#d0c6c5;font-size:14px;line-height:1.95}.read-book{display:inline-flex;align-items:center;gap:12px;margin-top:28px;padding:16px 24px;background:linear-gradient(135deg,#a45a68,#713642);border:1px solid #d39aa0;color:#fff1e9;font:800 10px "Manrope";letter-spacing:.17em;text-transform:uppercase;box-shadow:0 12px 35px #0006;cursor:pointer;transition:transform .25s,filter .25s}.read-book:hover{transform:translateY(-3px);filter:brightness(1.12)}.free-note{display:block;margin-top:13px;color:#c2b4b8;font-size:10px;letter-spacing:.08em}.tagline{font:500 clamp(17px,2vw,22px)/1.55 "Playfair Display";color:#e9d8ca;margin-top:30px;max-width:520px}.cover-wrap{display:flex;justify-content:center;align-items:center;min-height:450px}.cover{width:min(310px,75%);aspect-ratio:2/3;background:linear-gradient(145deg,#352a31,#111116);box-shadow:0 28px 70px #0009;transform:rotate(2deg);border:1px solid #ffffff30;object-fit:cover}.cover-fallback{width:min(310px,75%);aspect-ratio:2/3;display:grid;place-items:center;text-align:center;padding:30px;background:linear-gradient(145deg,#e9e0d3,#c8b9ad);color:#682d3a;font:600 29px "Playfair Display";box-shadow:0 28px 70px #0009;transform:rotate(2deg)}
 main{padding:0 0 100px}.intro{padding:92px 0 80px;display:grid;grid-template-columns:.75fr 1.25fr;gap:70px;border-bottom:1px solid var(--line)}h2{font:600 clamp(34px,4vw,52px)/1.05 "Playfair Display";margin:12px 0 0}.copy{color:#c9c0c1;font-size:14px;line-height:2;white-space:pre-line}.dark-panel{margin-top:65px;padding:48px;background:linear-gradient(135deg,#211d24,#18161b);border:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:55px}.dark-panel p{color:#c9c0c1;font-size:13px;line-height:1.9;white-space:pre-line}.cast{display:grid;gap:15px}.cast p{margin:0;border-bottom:1px solid var(--line);padding-bottom:14px}.quote{margin:85px auto;text-align:center;max-width:780px;font:500 clamp(24px,3.3vw,39px)/1.4 "Playfair Display";color:#e8d9cc}.quote:before{content:"";display:block;width:55px;height:1px;background:#a75b69;margin:0 auto 28px}
 footer{border-top:1px solid var(--line);padding:30px 0;color:#958b91;font-size:10px;letter-spacing:.06em}.footer-row{display:flex;justify-content:space-between;gap:20px}
+/* Leitor imersivo: papel envelhecido e rolagem contínua */
+.reader-shell{position:fixed;inset:0;z-index:1000;background:radial-gradient(ellipse at 50% 5%,#393039,#17151b 68%,#0c0c10);display:flex;flex-direction:column;color:#eee3d9}
+.reader-shell[hidden]{display:none!important}
+.reader-toolbar{height:66px;flex:0 0 66px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(16px,4vw,54px);background:#17151beF;border-bottom:1px solid #ffffff1b;backdrop-filter:blur(14px)}
+.reader-brand{font:800 9px "Manrope";letter-spacing:.2em;color:#e8d7ce}.reader-toolbar-actions{display:flex;align-items:center;gap:18px;color:#c4b7b9;font-size:10px;letter-spacing:.1em}
+.reader-close{border:1px solid #a76a75;background:#6f3542;color:#fff0e9;padding:10px 16px;font:800 9px "Manrope";letter-spacing:.1em;cursor:pointer}
+.reader-progress{height:2px;background:#ffffff12;flex:0 0 2px}.reader-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#85414e,#d2a18e);transition:width .2s}
+.reader-scroll{flex:1;overflow:auto;overscroll-behavior:contain;scroll-behavior:smooth;scroll-snap-type:y proximity;padding:34px 18px 100px}
+.reader-stack{width:min(780px,100%);margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:30px}
+.reader-sheet{position:relative;width:100%;min-height:calc(100svh - 170px);padding:clamp(38px,7vw,82px) clamp(28px,8vw,88px) 72px;color:#493b31;background-color:#e9dfcb;background-image:radial-gradient(ellipse at 13% 9%,#fff9e8b8,transparent 43%),radial-gradient(ellipse at 91% 87%,#a17c4c20,transparent 42%),repeating-linear-gradient(0deg,#765b3810 0px,#765b3810 1px,transparent 1px,transparent 5px),repeating-linear-gradient(90deg,#8c70400a 0px,#8c70400a 1px,transparent 1px,transparent 7px),linear-gradient(90deg,#a98d6226,transparent 6%,transparent 94%,#8b70401c);border:1px solid #c5b394;box-shadow:0 24px 70px #0009,inset 0 0 55px #96774b1c;scroll-snap-align:start;transform-origin:center top;animation:sheetAppear .7s ease both}
+.reader-sheet:before{content:"";position:absolute;inset:15px;border:1px solid #8f76532b;pointer-events:none}
+.reader-sheet:after{content:"";position:absolute;left:0;top:0;bottom:0;width:13px;background:linear-gradient(90deg,#765b3820,transparent);pointer-events:none}
+.reader-sheet-head{position:relative;z-index:1;display:flex;justify-content:space-between;gap:12px;padding-bottom:17px;border-bottom:1px solid #947a573b;color:#95785a;font:800 8px "Manrope";letter-spacing:.19em;text-transform:uppercase}
+.reader-sheet h2{position:relative;z-index:1;margin:34px 0 28px;color:#4b3930;font:600 clamp(30px,4.5vw,43px)/1.14 "Playfair Display";letter-spacing:-.025em}
+.reader-sheet-text{position:relative;z-index:1;white-space:pre-line;color:#4b3d33;font:400 clamp(16px,1.55vw,19px)/2.02 "Playfair Display",Georgia,serif;text-align:justify;hyphens:auto}
+.reader-sheet-foot{position:absolute;left:0;right:0;bottom:27px;text-align:center;color:#9b805f;font:italic 12px "Playfair Display"}
+.reader-paywall{width:100%;padding:42px 32px;text-align:center;background:linear-gradient(145deg,#28202a,#17151c);border:1px solid #a75f6d77;box-shadow:0 20px 60px #0008;scroll-snap-align:center}
+.reader-paywall .eyebrow{color:#d59ba0}.reader-paywall h2{font:600 clamp(30px,4vw,42px) "Playfair Display";color:#f0e2d8;margin:18px 0}.reader-paywall p{max-width:500px;margin:0 auto;color:#c9bbc0;font-size:13px;line-height:1.9}
+.reader-paywall a{display:inline-flex;margin-top:24px;padding:15px 23px;background:#eadfce;color:#3a2b2c;font:800 9px "Manrope";letter-spacing:.15em;text-transform:uppercase}
+.reader-footbar{height:48px;flex:0 0 48px;display:flex;align-items:center;justify-content:center;gap:14px;color:#b7a9ae;font-size:10px;letter-spacing:.12em;background:#151319;border-top:1px solid #ffffff15}
+.reader-footbar button{border:0;background:transparent;color:#e9d7d0;font:800 9px "Manrope";letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:10px}
+body.reader-open{overflow:hidden}
+@keyframes sheetAppear{from{opacity:.35;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){.reader-toolbar{height:58px;flex-basis:58px;padding:0 13px}.reader-brand{font-size:8px}.reader-toolbar-actions{gap:8px}.reader-toolbar-actions span{display:none}.reader-scroll{padding:18px 10px 55px}.reader-stack{gap:18px}.reader-sheet{min-height:calc(100svh - 125px);padding:38px 28px 64px}.reader-sheet h2{font-size:30px;margin:28px 0 23px}.reader-sheet-text{font-size:16px;line-height:1.85}.reader-paywall{padding:34px 20px}.reader-footbar{height:42px;flex-basis:42px}}
+@media(prefers-reduced-motion:reduce){.reader-scroll{scroll-behavior:auto}.reader-sheet{animation:none}}
 @media(max-width:760px){.wrap{width:calc(100% - 38px)}.site-header{height:68px;padding:0 19px}.site-nav{gap:12px;font-size:8px}.site-nav a:nth-child(2){display:none}.hero{height:auto;min-height:0;padding:135px 0 65px}.hero-grid{grid-template-columns:1fr;gap:15px;padding-top:0}.hero h1{font-size:clamp(48px,13vw,72px)}.hero p{font-size:12px}.tagline{font-size:18px}.cover-wrap{min-height:320px}.cover,.cover-fallback{width:190px}.intro{padding:65px 0;grid-template-columns:1fr;gap:22px}.dark-panel{padding:25px;grid-template-columns:1fr;gap:18px}.quote{margin:65px auto}.footer-row{flex-direction:column}}
 </style>
 </head>
 <body>
 <header class="site-header"><a class="brand" href="/" aria-label="Selo Cavalcanti"><span class="brand-mark">SC</span><span>SELO CAVALCANTI</span></a><nav class="site-nav" aria-label="Navegação principal"><a href="/#universos">Universos</a><a href="/#editora">A editora</a><a href="/assinaturas.html">Assinaturas</a><a href="/">Início ↗</a></nav></header>
-<section class="hero"><div class="hero-art" id="worldBackground"></div><div class="wrap hero-grid"><div><div class="eyebrow">Um universo de suspense psicológico</div><h1>A Menina<br>do Outro Lado</h1><p id="worldSynopsis">Quase vinte anos depois do desaparecimento de Clara Nogueira, uma especialista em restauração de áudio reconhece a própria voz infantil em uma gravação esquecida. Fotografias, fitas e lembranças fragmentadas começam a revelar que o passado foi cuidadosamente silenciado.</p><div class="tagline" id="worldTagline">Algumas verdades não desaparecem. Apenas aprendem a ficar em silêncio.</div></div><div class="cover-wrap"><div class="cover-fallback" id="coverFallback">A MENINA<br>DO OUTRO LADO</div><img class="cover" id="worldCover" alt="Capa de A Menina do Outro Lado" hidden></div></div></section>
+<section class="hero"><div class="hero-art" id="worldBackground"></div><div class="wrap hero-grid"><div><div class="eyebrow">Um universo de suspense psicológico</div><h1>A Menina<br>do Outro Lado</h1><p id="worldSynopsis">Quase vinte anos depois do desaparecimento de Clara Nogueira, uma especialista em restauração de áudio reconhece a própria voz infantil em uma gravação esquecida. Fotografias, fitas e lembranças fragmentadas começam a revelar que o passado foi cuidadosamente silenciado.</p><div class="tagline" id="worldTagline">Algumas verdades não desaparecem. Apenas aprendem a ficar em silêncio.</div><button class="read-book" id="openReader" type="button">ABRIR O LIVRO <span aria-hidden="true">↗</span></button><span class="free-note">LEITURA GRATUITA DAS PRIMEIRAS 10 PÁGINAS</span></div><div class="cover-wrap"><div class="cover-fallback" id="coverFallback">A MENINA<br>DO OUTRO LADO</div><img class="cover" id="worldCover" alt="Capa de A Menina do Outro Lado" hidden></div></div></section>
+<section class="reader-shell" id="readerShell" hidden role="dialog" aria-modal="true" aria-label="Leitor de A Menina do Outro Lado">
+ <div class="reader-toolbar"><div class="reader-brand">SELO CAVALCANTI <span style="color:#a45a68">/</span> MODO DE LEITURA</div><div class="reader-toolbar-actions"><span id="readerProgressLabel">00% LIDO</span><button class="reader-close" id="closeReader" type="button">FECHAR ×</button></div></div>
+ <div class="reader-progress"><span id="readerProgressBar"></span></div>
+ <div class="reader-scroll" id="readerScroll"><div class="reader-stack" id="readerStack"></div></div>
+ <div class="reader-footbar"><button id="readerTop" type="button">↑ INÍCIO</button><span id="readerPageIndicator">PÁGINA 01 / 10</span><button id="readerBottom" type="button">CONTINUAR ↓</button></div>
+</section>
 <main class="wrap">
 <section class="intro"><div><div class="eyebrow">Atmosfera</div><h2>O que permanece<br>quando tudo é apagado?</h2></div><div class="copy" id="worldAtmosphere">Um suspense psicológico sombrio, íntimo e crescente. O medo nasce de detalhes cotidianos, silêncios familiares e da sensação de que uma lembrança foi cuidadosamente apagada.</div></section>
 <section class="dark-panel"><div><div class="eyebrow">O cenário</div><h2>Uma cidade.<br>Duas versões.</h2><p class="copy" id="worldSetting">Uma cidade pequena marcada por casas antigas, ruas silenciosas, uma estação desativada e duas residências separadas por um muro que guarda mais do que deveria.</p><div class="eyebrow" style="margin-top:35px">Temas centrais</div><p id="worldThemes">Memória e identidade; silêncio e proteção; culpa; lealdade na infância; verdade e responsabilidade.</p></div><div><div class="eyebrow">Personagens</div><h2>As pessoas<br>e seus silêncios.</h2><div class="cast" id="worldCast"><p>Elisa Duarte — especialista em restauração de áudio.</p><p>Clara Nogueira — a menina desaparecida.</p><p>Teresa, Laura e Augusto Ferraz — adultos ligados ao passado.</p></div></div></section>
 <section class="intro"><div><div class="eyebrow">Linguagem visual</div><h2>O escuro<br>também guarda pistas.</h2></div><div class="copy" id="worldVisualLanguage">Paleta de carvão, vinho profundo, cinza azulado e bege envelhecido. Luz baixa, sombras longas, granulação fotográfica e enquadramentos que escondem parte da cena.</div></section><section class="dark-panel"><div><div class="eyebrow">Símbolos recorrentes</div><h2>Pequenos sinais.<br>Grandes ausências.</h2><p id="worldMotifs">A parede entre as casas; fitas e intervalos de áudio; fotografias riscadas; a ligação das 23h17; o gravador vermelho.</p></div><div><div class="eyebrow">As regras do mistério</div><h2>Nada acontece<br>sem deixar vestígios.</h2><p id="worldNarrativeRules">Nada sobrenatural como explicação. Toda revelação precisa de pistas anteriores e causa verificável. A memória de Elisa é incompleta, não uma fonte infalível.</p></div></section><div class="quote">“O que parece defeito pode ser a única parte importante.”</div>
 </main>
 <footer class="site-footer"><div class="wrap footer-row"><span>© Selo Cavalcanti · Editora independente</span><span>Histórias originais. Universos próprios.</span><a href="/#universos">Conheça outras histórias ↗</a></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/auth-config.js"></script>
 <script>
 const byId=id=>document.getElementById(id);
+let readerPages=[],readerFullAccess=false,readerObserver=null;
+const readerShell=byId("readerShell"),readerScroll=byId("readerScroll"),readerStack=byId("readerStack"),openReaderButton=byId("openReader");
+function updateReaderProgress(){
+ const max=readerScroll.scrollHeight-readerScroll.clientHeight;
+ const percent=max>0?Math.min(100,Math.max(0,readerScroll.scrollTop/max*100)):0;
+ byId("readerProgressBar").style.width=percent+"%";
+ byId("readerProgressLabel").textContent=Math.round(percent)+"% LIDO";
+}
+function observeReaderPages(){
+ if(readerObserver)readerObserver.disconnect();
+ readerObserver=new IntersectionObserver(entries=>{
+  const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+  if(visible){const n=Number(visible.target.dataset.page||0);byId("readerPageIndicator").textContent="PÁGINA "+String(n).padStart(2,"0")+" / "+String(readerPages.length).padStart(2,"0");}
+ },{root:readerScroll,threshold:[.2,.45,.7]});
+ readerStack.querySelectorAll(".reader-sheet").forEach(el=>readerObserver.observe(el));
+}
+function renderSuspenseReader(data){
+ readerPages=Array.isArray(data.pages)?data.pages:[];
+ readerFullAccess=!!data.hasFullAccess;
+ readerStack.innerHTML="";
+ readerPages.forEach((page,index)=>{
+  const sheet=document.createElement("article");sheet.className="reader-sheet";sheet.dataset.page=page.number;
+  const head=document.createElement("div");head.className="reader-sheet-head";
+  const brand=document.createElement("span");brand.textContent="A MENINA DO OUTRO LADO";
+  const num=document.createElement("span");num.textContent="ARQUIVO "+String(page.number).padStart(2,"0");
+  head.append(brand,num);
+  const title=document.createElement("h2");title.textContent=page.title||"";
+  const text=document.createElement("div");text.className="reader-sheet-text";text.textContent=page.text||"";
+  const foot=document.createElement("div");foot.className="reader-sheet-foot";foot.textContent="— "+String(page.number).padStart(2,"0")+" —";
+  sheet.append(head,title,text,foot);readerStack.append(sheet);
+ });
+ if(data.locked){
+  const gate=document.createElement("section");gate.className="reader-paywall";
+  const eyebrow=document.createElement("div");eyebrow.className="eyebrow";eyebrow.textContent="O ARQUIVO CONTINUA";
+  const title=document.createElement("h2");title.textContent="A história não termina aqui.";
+  const copy=document.createElement("p");copy.textContent="Você chegou ao fim da leitura gratuita. Assine a Selo Cavalcanti para atravessar o restante do mistério e descobrir o que realmente aconteceu do outro lado.";
+  const link=document.createElement("a");link.href="/assinaturas.html?return="+encodeURIComponent("/universos/a-menina-do-outro-lado/");link.textContent="DESBLOQUEAR A LEITURA COMPLETA";
+  gate.append(eyebrow,title,copy,link);readerStack.append(gate);
+ }
+ byId("readerPageIndicator").textContent="PÁGINA 01 / "+String(readerPages.length).padStart(2,"0");
+ readerScroll.scrollTop=0;updateReaderProgress();observeReaderPages();
+}
+async function openSuspenseReader(){
+ openReaderButton.disabled=true;openReaderButton.textContent="ABRINDO O LIVRO…";
+ try{
+  let token="";
+  const config=window.SELO_AUTH_CONFIG||{};
+  if(config.url&&config.anonKey&&window.supabase?.createClient){
+   const client=window.supabase.createClient(config.url,config.anonKey);
+   const {data}=await client.auth.getSession();token=data?.session?.access_token||"";
+  }
+  const response=await fetch("/api/suspense-book",{headers:token?{Authorization:"Bearer "+token}:{},cache:"no-store"});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||"Não foi possível abrir o livro.");
+  renderSuspenseReader(data);
+  readerShell.hidden=false;document.body.classList.add("reader-open");byId("closeReader").focus();
+ }catch(error){alert(error.message||"Não foi possível abrir o livro.")}
+ finally{openReaderButton.disabled=false;openReaderButton.innerHTML='ABRIR O LIVRO <span aria-hidden="true">↗</span>'}
+}
+function closeSuspenseReader(){readerShell.hidden=true;document.body.classList.remove("reader-open");if(readerObserver)readerObserver.disconnect();openReaderButton.focus()}
+openReaderButton.addEventListener("click",openSuspenseReader);
+byId("closeReader").addEventListener("click",closeSuspenseReader);
+readerScroll.addEventListener("scroll",updateReaderProgress,{passive:true});
+byId("readerTop").addEventListener("click",()=>readerScroll.scrollTo({top:0,behavior:"smooth"}));
+byId("readerBottom").addEventListener("click",()=>readerScroll.scrollBy({top:readerScroll.clientHeight*.82,behavior:"smooth"}));
+document.addEventListener("keydown",event=>{if(readerShell.hidden)return;if(event.key==="Escape")closeSuspenseReader();if(event.key==="PageDown")readerScroll.scrollBy({top:readerScroll.clientHeight*.8,behavior:"smooth"});if(event.key==="PageUp")readerScroll.scrollBy({top:-readerScroll.clientHeight*.8,behavior:"smooth"})});
+
 fetch('/api/suspense-world',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{const w=data?.world;if(!w)return;byId('worldTagline').textContent=w.tagline||byId('worldTagline').textContent;byId('worldSynopsis').textContent=w.synopsis||byId('worldSynopsis').textContent;byId('worldAtmosphere').textContent=w.atmosphere||byId('worldAtmosphere').textContent;byId('worldSetting').textContent=w.setting||byId('worldSetting').textContent;byId('worldThemes').textContent=w.themes||byId('worldThemes').textContent;if(w.cast){byId('worldCast').innerHTML='';w.cast.split(/\n+/).filter(Boolean).forEach(line=>{const p=document.createElement('p');p.textContent=line;byId('worldCast').appendChild(p)})}byId('worldVisualLanguage').textContent=w.visualLanguage||byId('worldVisualLanguage').textContent;byId('worldMotifs').textContent=w.motifs||byId('worldMotifs').textContent;byId('worldNarrativeRules').textContent=w.narrativeRules||byId('worldNarrativeRules').textContent;if(w.backgroundUrl)byId('worldBackground').style.backgroundImage='url("'+w.backgroundUrl+'")';if(w.secondaryBackgroundUrl)document.querySelector('.dark-panel').style.backgroundImage='linear-gradient(90deg,#211d24e8,#18161bdc),url("'+w.secondaryBackgroundUrl+'")';if(w.coverUrl){byId('worldCover').src=w.coverUrl;byId('worldCover').hidden=false;byId('coverFallback').hidden=true}}).catch(()=>{});
 </script>
 </body></html>
