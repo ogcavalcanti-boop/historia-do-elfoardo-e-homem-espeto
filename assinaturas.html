@@ -32,7 +32,7 @@ h1{font:700 clamp(44px,7vw,76px)/1.02 "Playfair Display",serif;color:var(--wine-
 .badge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .badge-example{display:flex;align-items:center;gap:13px;padding:17px 14px;border:1px solid var(--line);background:#f8f0e5}
 .seal-mark{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;position:relative;border-radius:50%;background:radial-gradient(circle at 35% 28%,#b86c72,#762d3b 62%,#4b1722);color:#fff0df;border:3px double #d7b17c;box-shadow:0 2px 8px #4b17222b;font:700 17px "Playfair Display"}
-.seal-mark:before{content:"";position:absolute;inset:-5px;border:1px dashed #9b6a58;border-radius:50%}
+.seal-mark img{width:100%;height:100%;object-fit:contain;border-radius:50%;padding:3px}.seal-mark.has-image{background:transparent;border:0;box-shadow:none}.seal-mark.has-image:before{display:none}.seal-mark:before{content:"";position:absolute;inset:-5px;border:1px dashed #9b6a58;border-radius:50%}
 .seal-mark.plus{background:radial-gradient(circle at 35% 28%,#d3b27b,#9a6c3c 62%,#674321);border-color:#f1d9a6}
 .seal-mark.premium{background:radial-gradient(circle at 35% 28%,#d9d4cc,#756c68 62%,#332b2c);border-color:#f2e8d8}
 .badge-copy strong{display:block;font:800 10px "Manrope";letter-spacing:.08em;color:var(--wine);text-transform:uppercase}
@@ -108,9 +108,9 @@ h1{font:700 clamp(44px,7vw,76px)/1.02 "Playfair Display",serif;color:var(--wine-
       <p>Assinantes com pagamento confirmado recebem um selo digital no perfil de leitor. O selo acompanha o plano ativo e é atualizado automaticamente quando a assinatura muda.</p>
     </div>
     <div class="badge-grid">
-      <div class="badge-example"><span class="seal-mark">E</span><div class="badge-copy"><strong>Leitor Essencial</strong><span>Reconhece quem apoia a editora pelo plano Essencial.</span></div></div>
-      <div class="badge-example"><span class="seal-mark plus">P+</span><div class="badge-copy"><strong>Leitor Plus</strong><span>Um selo especial para assinantes do plano Plus.</span></div></div>
-      <div class="badge-example"><span class="seal-mark premium">★</span><div class="badge-copy"><strong>Leitor Premium</strong><span>O selo da experiência Premium da Selo Cavalcanti.</span></div></div>
+      <div class="badge-example"><span class="seal-mark" id="publicSealEssential">E</span><div class="badge-copy"><strong>Leitor Essencial</strong><span>Reconhece quem apoia a editora pelo plano Essencial.</span></div></div>
+      <div class="badge-example"><span class="seal-mark plus" id="publicSealPlus">P+</span><div class="badge-copy"><strong>Leitor Plus</strong><span>Um selo especial para assinantes do plano Plus.</span></div></div>
+      <div class="badge-example"><span class="seal-mark premium" id="publicSealPremium">★</span><div class="badge-copy"><strong>Leitor Premium</strong><span>O selo da experiência Premium da Selo Cavalcanti.</span></div></div>
     </div>
     <p class="badge-note">O selo aparece na área “Meu perfil” do site quando você entra na sua conta. Se a assinatura expirar ou for cancelada, o selo de assinante deixa de ser exibido enquanto o acesso não estiver ativo.</p>
   </section>
@@ -158,6 +158,7 @@ const config=window.SELO_AUTH_CONFIG||{};
 if(config.url&&config.anonKey&&window.supabase?.createClient){
   authClient=window.supabase.createClient(config.url,config.anonKey);
 }
+async function loadPublicReaderSeals(){try{const response=await fetch('/api/reader-seals',{cache:'no-store'});if(!response.ok)return;const data=await response.json();const map={essencial:'publicSealEssential',plus:'publicSealPlus',premium:'publicSealPremium'};for(const [role,id] of Object.entries(map)){const url=data.seals?.[role];const node=document.getElementById(id);if(url&&node){node.classList.add('has-image');node.innerHTML='<img src="'+safe(url)+'" alt="Selo de Leitor '+role+'">'}}}catch(error){console.warn('Não foi possível carregar as imagens dos selos.',error)}}
 function money(c){return (c/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
 function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function setLoginMessage(message){if(readerLoginStatus)readerLoginStatus.textContent=message||""}
