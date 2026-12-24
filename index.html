@@ -867,7 +867,7 @@ function renderCoverStack(swapRoles=false){
  frontCard.className='cover-card front';backCard.className='cover-card back';
  document.getElementById('prevCovers').disabled=publications.length<2;
  document.getElementById('nextCovers').disabled=publications.length<2;
- document.getElementById('coverCount').textContent=book?'02 / 02':(total?String(activeCover+1).padStart(2,'0')+' / 02':'01 / 02');
+ document.getElementById('coverCount').textContent=book?'02 / 02':(total?String(activeCover+1).padStart(2,'0')+' / '+String(total).padStart(2,'0'):'01 / 01');
 }
 function renderPublication(){
  const item=publications[publicationIndex],copy=document.getElementById('publicationCopy');
@@ -928,8 +928,8 @@ fetch('/api/gallery').then(r=>r.ok?r.json():null).then(data=>{const all=data?.it
 const city=all.find(x=>x.imageType==='selo-city-background');
 const heroArt=all.find(x=>x.imageType==='brand-hero');if(heroArt){document.getElementById('heroArt').style.backgroundImage='url("'+heroArt.url+'")';document.getElementById('heroArt').style.opacity='.3'}
 cityBackgroundUrl=city?.url||'';
-seloCovers=all.filter(x=>x.imageType==='selo-cover');
-if(!seloCovers.length)seloCovers=all.filter(x=>x.imageType==='hero-cover');
+const originalHeroCovers=all.filter(x=>x.imageType==='hero-cover');
+seloCovers=originalHeroCovers.length?originalHeroCovers:all.filter(x=>x.imageType==='selo-cover');
 seloCovers.sort((a,b)=>String(a.createdAt||'').localeCompare(String(b.createdAt||'')));
 paintPuller();startPullerRotation();renderCoverStack();renderPublication();renderWorksLibrary();startPublicationRotation();
 }).catch(()=>{paintPuller();startPullerRotation();renderCoverStack();renderPublication();renderWorksLibrary();startPublicationRotation()});
