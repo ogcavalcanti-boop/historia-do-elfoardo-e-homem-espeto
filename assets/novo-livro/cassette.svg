@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 900" fill="none">
+<defs>
+ <linearGradient id="shell" x1="170" y1="100" x2="835" y2="560" gradientUnits="userSpaceOnUse"><stop stop-color="#55565A"/><stop offset=".18" stop-color="#292A2D"/><stop offset=".62" stop-color="#17181B"/><stop offset="1" stop-color="#393A3D"/></linearGradient>
+ <linearGradient id="panel" x1="260" y1="145" x2="710" y2="450" gradientUnits="userSpaceOnUse"><stop stop-color="#38393D"/><stop offset="1" stop-color="#1C1D20"/></linearGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D0C7B7"/><stop offset=".45" stop-color="#716E69"/><stop offset="1" stop-color="#242427"/></linearGradient>
+ <linearGradient id="reel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E6E0D4"/><stop offset=".46" stop-color="#B8B1A4"/><stop offset="1" stop-color="#5C5A55"/></linearGradient>
+ <linearGradient id="tape" x1="200" y1="590" x2="840" y2="850" gradientUnits="userSpaceOnUse"><stop stop-color="#171516"/><stop offset=".48" stop-color="#5E5048"/><stop offset="1" stop-color="#171516"/></linearGradient>
+ <filter id="shadow" x="40" y="35" width="930" height="850" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="22"/></filter>
+ <filter id="soft" x="0" y="0" width="1000" height="900"><feGaussianBlur stdDeviation="1.4"/></filter>
+</defs>
+<ellipse cx="505" cy="520" rx="390" ry="270" fill="#1A1010" opacity=".26" filter="url(#shadow)"/>
+<!-- magnetic tape: laid out loosely beneath the cassette -->
+<path d="M474 530 C430 574 396 597 326 612 C229 633 157 680 196 731 C235 778 328 733 350 682 C378 619 293 594 235 653 C172 715 218 818 310 795 C403 772 451 667 527 675 C602 682 613 789 691 793 C773 797 837 744 814 688 C791 630 704 625 681 683 C651 760 745 816 817 771 C871 738 860 674 824 648" stroke="#080809" stroke-width="22" stroke-linecap="round" opacity=".42"/>
+<path d="M474 530 C430 574 396 597 326 612 C229 633 157 680 196 731 C235 778 328 733 350 682 C378 619 293 594 235 653 C172 715 218 818 310 795 C403 772 451 667 527 675 C602 682 613 789 691 793 C773 797 837 744 814 688 C791 630 704 625 681 683 C651 760 745 816 817 771 C871 738 860 674 824 648" stroke="url(#tape)" stroke-width="15" stroke-linecap="round"/>
+<path d="M474 530 C430 574 396 597 326 612 C229 633 157 680 196 731 C235 778 328 733 350 682 C378 619 293 594 235 653 C172 715 218 818 310 795 C403 772 451 667 527 675 C602 682 613 789 691 793 C773 797 837 744 814 688 C791 630 704 625 681 683 C651 760 745 816 817 771 C871 738 860 674 824 648" stroke="#C8B8A5" stroke-width="1.4" stroke-linecap="round" opacity=".24"/>
+<!-- cassette body -->
+<rect x="105" y="76" width="790" height="490" rx="42" fill="url(#shell)" stroke="#77736D" stroke-width="5"/>
+<rect x="128" y="98" width="744" height="446" rx="29" stroke="#090A0C" stroke-width="5" opacity=".8"/>
+<path d="M160 126 Q160 112 180 112 H820 Q842 112 842 134 V430 Q842 450 823 450 H177 Q157 450 157 430 Z" fill="url(#panel)" stroke="#111214" stroke-width="5"/>
+<path d="M173 132 H824" stroke="#77716A" stroke-width="2" opacity=".24"/>
+<!-- corner screws -->
+<g fill="url(#metal)" stroke="#09090A" stroke-width="4">
+ <circle cx="151" cy="123" r="17"/><circle cx="850" cy="123" r="17"/><circle cx="151" cy="520" r="17"/><circle cx="850" cy="520" r="17"/>
+</g>
+<g stroke="#252426" stroke-width="4" stroke-linecap="round">
+ <path d="M142 123h18M151 114v18M841 123h18M850 114v18M142 520h18M151 511v18M841 520h18M850 511v18"/>
+</g>
+<!-- central tape window -->
+<rect x="286" y="230" width="428" height="150" rx="27" fill="#111214" stroke="#090A0B" stroke-width="9"/>
+<rect x="318" y="250" width="364" height="110" rx="15" fill="#252327" stroke="#66615B" stroke-width="3"/>
+<path d="M359 266 H641" stroke="#B9AA95" stroke-width="2" opacity=".22"/>
+<circle cx="382" cy="305" r="54" fill="#0B0C0E" stroke="#0B0C0E" stroke-width="10"/>
+<circle cx="618" cy="305" r="54" fill="#0B0C0E" stroke="#0B0C0E" stroke-width="10"/>
+<circle cx="382" cy="305" r="43" fill="url(#reel)" stroke="#393A3B" stroke-width="6"/>
+<circle cx="618" cy="305" r="43" fill="url(#reel)" stroke="#393A3B" stroke-width="6"/>
+<circle cx="382" cy="305" r="14" fill="#4C4B47"/><circle cx="618" cy="305" r="14" fill="#4C4B47"/>
+<path d="M382 281V329M358 305H406M618 281V329M594 305H642" stroke="#5F5A52" stroke-width="4" opacity=".65"/>
+<rect x="466" y="277" width="68" height="56" rx="7" fill="#0C0D0F" stroke="#817568" stroke-width="3"/>
+<path d="M477 290h46M477 300h46M477 310h46" stroke="#8A7B6A" stroke-width="2" opacity=".55"/>
+<!-- lower molded details -->
+<path d="M250 418 H750 L784 515 Q786 526 770 526 H230 Q214 526 218 510 Z" fill="#242528" stroke="#0D0E10" stroke-width="5"/>
+<circle cx="500" cy="457" r="15" fill="#0D0E10" stroke="#69635B" stroke-width="3"/>
+<g fill="#0C0D0F" stroke="#55514B" stroke-width="4"><circle cx="310" cy="500" r="20"/><circle cx="418" cy="500" r="20"/><circle cx="582" cy="500" r="20"/><circle cx="690" cy="500" r="20"/></g>
+<path d="M250 430h500" stroke="#8D8375" stroke-width="2" opacity=".18"/>
+<path d="M182 158h140" stroke="#A8A093" stroke-width="2" opacity=".14"/>
+<text x="186" y="190" fill="#9A958B" font-family="Arial,sans-serif" font-size="15" letter-spacing="5" opacity=".4">SIDE A</text>
+<text x="740" y="190" fill="#9A958B" font-family="Arial,sans-serif" font-size="15" letter-spacing="3" opacity=".32">C-60</text>
+</svg>
