@@ -580,6 +580,20 @@ html body footer *{
   opacity:1!important;
 }
 
+
+/* Fundo uniforme da página: remove as faixas de vinho com tons diferentes */
+:root{--site-wine-bg:#190306}
+html,body{background-color:var(--site-wine-bg)!important}
+body{background-image:radial-gradient(circle at 12% 18%,#c2768210 0 1px,transparent 1.8px),radial-gradient(circle at 82% 68%,#d1ad7910 0 1px,transparent 1.8px)!important;background-size:17px 17px,23px 23px!important}
+main>.section,
+main>section.section,
+#universos.section,
+#universos.section:before{
+  background-color:var(--site-wine-bg)!important;
+  background-image:none!important;
+}
+#universos.section:before{content:none!important}
+
 </style>
 
 <!-- Cloudflare Web Analytics -->
