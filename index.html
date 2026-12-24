@@ -621,6 +621,76 @@ main > .section:not(.about){
 @media(max-width:480px){.universe-puller{right:-8%!important;top:48%!important;width:76%!important;height:44%!important}.puller-cover{width:clamp(145px,39vw,190px)!important}.hero-content{width:78%!important}}
 @media(prefers-reduced-motion:reduce){.puller-cover{transition:none!important}}
 
+
+/* Livros físicos: bloco de páginas, lombada e profundidade sem alterar a posição das capas */
+.puller-cover{
+  overflow:visible!important;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:0 28px 38px -18px #000b,0 18px 28px #08020570!important;
+  transform-style:preserve-3d!important;
+  backface-visibility:hidden;
+}
+.puller-cover:before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:7px;
+  right:0;
+  width:clamp(9px,.85vw,14px);
+  height:calc(100% - 15px);
+  background:repeating-linear-gradient(90deg,#d9d0bd 0 1px,#f8f3e8 1px 2px,#c9beaa 2px 3px);
+  border:1px solid #b8aa91;
+  border-left:0;
+  transform:skewY(1.2deg);
+  transform-origin:left center;
+  box-shadow:4px 3px 8px #0005;
+}
+.puller-cover:after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  left:5px;
+  right:7px;
+  bottom:0;
+  height:9px;
+  background:repeating-linear-gradient(180deg,#f8f3e8 0 1px,#d1c6b2 1px 2px);
+  border:1px solid #b8aa91;
+  border-top:0;
+  transform:skewX(1.2deg);
+  transform-origin:center top;
+}
+.puller-cover img{
+  position:absolute!important;
+  z-index:1!important;
+  inset:0 10px 8px 0!important;
+  width:calc(100% - 10px)!important;
+  height:calc(100% - 8px)!important;
+  border:1px solid #17101488;
+  box-shadow:inset 9px 0 13px #0005,0 1px 2px #0005;
+}
+.puller-cover-fallback{
+  position:absolute;z-index:1;inset:0 10px 8px 0;
+  box-shadow:inset 9px 0 13px #0005;
+}
+.puller-cover.slot-back-left,.puller-cover.slot-back-right{
+  box-shadow:0 22px 30px -17px #000c,0 14px 22px #08020580!important;
+}
+.puller-cover.slot-front{
+  box-shadow:0 32px 42px -17px #000e,0 20px 30px #08020599!important;
+}
+.puller-cover.slot-front img{box-shadow:inset 11px 0 15px #0006,0 1px 3px #0006}
+@media(max-width:800px){
+ .puller-cover:before{width:9px}
+ .puller-cover:after{height:7px}
+ .puller-cover img{inset:0 8px 7px 0!important;width:calc(100% - 8px)!important;height:calc(100% - 7px)!important}
+ .puller-cover-fallback{inset:0 8px 7px 0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .puller-cover{transition:transform 1.05s cubic-bezier(.2,.72,.18,1),filter 1.05s,box-shadow 1.05s!important}
+ .universe-puller.is-rotating .puller-cover{filter:brightness(.96) drop-shadow(0 12px 12px #0006)}
+}
+
 /* As capas ficam isoladas: remover a antiga peça decorativa do puxador */
 .universe-puller:before{content:none!important;display:none!important;background:none!important;box-shadow:none!important}
 
