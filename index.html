@@ -594,6 +594,18 @@ main>section.section,
 }
 #universos.section:before{content:none!important}
 
+
+/* Uniformiza o fundo atrás do catálogo: deixa aparecer o mesmo fundo global da página */
+main > #universos.section,
+main > #universos.section:before,
+main > #universos.section:after,
+main > .section:not(.about){
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+
 </style>
 
 <!-- Cloudflare Web Analytics -->
