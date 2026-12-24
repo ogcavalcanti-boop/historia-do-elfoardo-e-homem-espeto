@@ -238,7 +238,7 @@ footer{background:linear-gradient(180deg,#1a070bf5,#100306fa)}
 .auth-terms{color:#8f8587;font-size:9px;line-height:1.6;margin:15px 0 0}
 .auth-user{padding:14px;background:#ffffff0b;border:1px solid #ffffff24}
 .auth-user p{font-size:12px;overflow-wrap:anywhere}
-.profile-heading{display:flex;align-items:center;gap:14px;margin-bottom:18px}.profile-avatar-wrap{width:66px;height:66px;flex:0 0 66px;border-radius:50%;overflow:hidden;border:2px solid #c9a574;background:#27151a;display:grid;place-items:center}.profile-avatar{width:100%;height:100%;object-fit:cover}.profile-avatar-fallback{font:700 22px "Playfair Display";color:#e3c18f}.profile-kicker{font:800 8px "Manrope"!important;letter-spacing:.16em;color:#c9a574;margin:0 0 6px}.profile-heading strong{font-size:12px;overflow-wrap:anywhere}.profile-file{height:auto;padding:10px;font-size:10px}.profile-help{font-size:9px;color:#a99b9a;margin:6px 0 12px}.membership-card{margin:0 0 18px;padding:13px;border:1px solid #c9a57455;background:linear-gradient(135deg,#c9a57418,#ffffff08);border-radius:10px}.membership-top{display:flex;align-items:center;gap:9px}.membership-seal{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid #c9a574;border-radius:999px;color:#e8ca98;font:800 10px Manrope,sans-serif;letter-spacing:.06em}.membership-seal:before{content:"✦"}.membership-detail{margin:7px 0 0!important;color:#b7a9a2;font-size:10px!important;line-height:1.6}.membership-link{display:inline-block;margin-top:8px;color:#e8ca98;font-size:10px;text-decoration:underline}.auth-user .auth-primary{margin-top:14px}
+.profile-heading{display:flex;align-items:center;gap:14px;margin-bottom:18px}.profile-avatar-wrap{width:66px;height:66px;flex:0 0 66px;border-radius:50%;overflow:hidden;border:2px solid #c9a574;background:#27151a;display:grid;place-items:center}.profile-avatar{width:100%;height:100%;object-fit:cover}.profile-avatar-fallback{font:700 22px "Playfair Display";color:#e3c18f}.profile-kicker{font:800 8px "Manrope"!important;letter-spacing:.16em;color:#c9a574;margin:0 0 6px}.profile-heading strong{font-size:12px;overflow-wrap:anywhere}.profile-file{height:auto;padding:10px;font-size:10px}.profile-help{font-size:9px;color:#a99b9a;margin:6px 0 12px}.membership-card{margin:0 0 18px;padding:14px;border:1px solid #c9a57466;background:linear-gradient(135deg,#c9a5741c,#ffffff08);border-radius:12px}.membership-top{display:flex;align-items:center;gap:11px}.membership-seal-mark{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;position:relative;border-radius:50%;background:radial-gradient(circle at 35% 28%,#b86c72,#762d3b 62%,#4b1722);color:#fff0df;border:3px double #d7b17c;box-shadow:0 2px 8px #0004;font:700 15px "Playfair Display"}.membership-seal-mark:before{content:"";position:absolute;inset:-4px;border:1px dashed #c9a574;border-radius:50%}.membership-seal-mark.plus{background:radial-gradient(circle at 35% 28%,#d3b27b,#9a6c3c 62%,#674321);border-color:#f1d9a6}.membership-seal-mark.premium{background:radial-gradient(circle at 35% 28%,#d9d4cc,#756c68 62%,#332b2c);border-color:#f2e8d8}.membership-seal-mark.free{background:#3a3032;border-color:#8d7770;color:#d0c2b8}.membership-seal{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid #c9a574;border-radius:999px;color:#e8ca98;font:800 9px Manrope,sans-serif;letter-spacing:.06em}.membership-seal:before{content:"✦"}.membership-detail{margin:7px 0 0!important;color:#b7a9a2;font-size:10px!important;line-height:1.6}.membership-link{display:inline-block;margin-top:8px;color:#e8ca98;font-size:10px;text-decoration:underline}.auth-user .auth-primary{margin-top:14px}
 @media(max-width:800px){.account-btn{padding:9px 12px}.auth-dialog{padding:28px 22px}.auth-dialog h2{font-size:28px}}
 
 
@@ -700,7 +700,7 @@ main > .section:not(.about){
         <div><p class="profile-kicker">SEU PERFIL DE LEITOR</p><strong id="authUserEmail"></strong></div>
       </div>
       <div class="membership-card" id="membershipCard" aria-live="polite">
-        <div class="membership-top"><span class="membership-seal" id="membershipSeal">Verificando assinatura</span></div>
+        <div class="membership-top"><span class="membership-seal-mark free" id="membershipSealMark" aria-hidden="true">SC</span><span class="membership-seal" id="membershipSeal">Verificando assinatura</span></div>
         <p class="membership-detail" id="membershipDetail">Consultando o status da sua conta...</p>
         <a class="membership-link" href="/assinaturas.html">Ver planos e benefícios</a>
       </div>
@@ -749,30 +749,37 @@ function renderAuthSession(session){
  else{const seal=document.getElementById('membershipSeal'),detail=document.getElementById('membershipDetail');if(seal)seal.textContent='Entre na sua conta';if(detail)detail.textContent='Faça login para consultar sua assinatura.'}
 }
 async function loadMembershipStatus(session){
- const seal=document.getElementById('membershipSeal'),detail=document.getElementById('membershipDetail');
+ const seal=document.getElementById('membershipSeal'),detail=document.getElementById('membershipDetail'),mark=document.getElementById('membershipSealMark');
  if(!seal||!detail)return;
- seal.textContent='Verificando assinatura';detail.textContent='Consultando o status da sua conta...';
+ const setMark=(label,tone)=>{if(mark){mark.textContent=label;mark.className='membership-seal-mark '+tone}};
+ seal.textContent='Verificando assinatura';detail.textContent='Consultando o status da sua conta...';setMark('SC','free');
  try{
   const response=await fetch('/api/billing/status',{headers:{Authorization:'Bearer '+session.access_token},cache:'no-store'});
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(data.error||'Não foi possível consultar a assinatura.');
   const membershipLink=document.querySelector('.membership-link');
   if(data.isCEO){
-   seal.textContent='CEO · PREMIUM · ACESSO TOTAL';
-   detail.textContent='Conta oficial da editora. Acesso liberado a todos os livros, universos, conteúdos exclusivos e benefícios de todos os planos.';
+   setMark('SC','premium');
+   seal.textContent='SELO OFICIAL · EDITORA';
+   detail.textContent='Conta oficial da editora, com acesso aos conteúdos e benefícios de todos os planos.';
    if(membershipLink)membershipLink.hidden=true;
    return;
   }
   if(membershipLink)membershipLink.hidden=false;
   if(data.active){
-   seal.textContent='ASSINANTE '+String(data.plan||'').toUpperCase();
+   const plan=String(data.plan||'').trim(),normalized=plan.toLowerCase();
+   const tier=normalized.includes('premium')?'premium':(normalized.includes('plus')?'plus':'essential');
+   setMark(tier==='premium'?'★':tier==='plus'?'P+':'E',tier);
+   seal.textContent='SELO DE LEITOR · '+(plan||'ASSINANTE').toUpperCase();
    const until=data.activeUntil?new Date(data.activeUntil).toLocaleDateString('pt-BR'):'';
-   detail.textContent='Seu acesso completo está ativo'+(until?' até '+until:'')+'. Obrigado por apoiar a Selo Cavalcanti!';
+   detail.textContent='Seu selo de leitor está ativo'+(until?' até '+until:'')+'. Obrigado por apoiar a Selo Cavalcanti!';
   }else{
+   setMark('SC','free');
    seal.textContent='LEITOR GRATUITO';
    detail.textContent='Você ainda não tem uma assinatura ativa. Conheça os planos para liberar acesso completo aos próximos lançamentos.';
   }
  }catch(error){
+  setMark('!','free');
   seal.textContent='STATUS INDISPONÍVEL';
   detail.textContent='Não foi possível verificar sua assinatura agora. Tente novamente em instantes.';
  }
