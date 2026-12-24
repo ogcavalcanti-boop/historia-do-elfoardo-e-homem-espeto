@@ -860,7 +860,14 @@ function paintPuller(){
  const current=pullerWorks[pullerIndex],next=pullerWorks[(pullerIndex+1)%pullerWorks.length];
  [[front,current],[back,next]].forEach(([card,work])=>{
   card.href=work.href;card.setAttribute('aria-label','Abrir '+work.title);
-  const image=work.isSuspense?suspenseWorld.coverUrl:work.src;card.innerHTML=image?'<img src="'+image+'" alt="'+work.alt+'">':(work.isSuspense?'<span class="puller-cover-fallback">A MENINA<br>DO OUTRO LADO</span>':(work.src?'<span class="puller-cover-fallback">ANTES QUE VOCÊ<br>FOSSE EMBORA</span>':(seloCovers[0]?.url?'<img src="'+seloCovers[0].url+'" alt="'+work.alt+'">':'<span class="puller-cover-fallback">ELFOARDO &amp;<br>HOMEM ESPETO</span>')));
+  const image=work.isSuspense?(suspenseWorld.coverUrl||''):work.src;
+  if(image){
+   card.innerHTML='<img src="'+image+'" alt="'+work.alt+'">';
+   const img=card.querySelector('img');
+   img.addEventListener('error',()=>{if(work.isSuspense){card.innerHTML='<span class="puller-cover-fallback">A MENINA<br>DO OUTRO LADO</span>'}},{once:true});
+  }else{
+   card.innerHTML=work.isSuspense?'<span class="puller-cover-fallback">A MENINA<br>DO OUTRO LADO</span>':(work.src?'<span class="puller-cover-fallback">ANTES QUE VOCÊ<br>FOSSE EMBORA</span>':(seloCovers[0]?.url?'<img src="'+seloCovers[0].url+'" alt="'+work.alt+'">':'<span class="puller-cover-fallback">ELFOARDO &amp;<br>HOMEM ESPETO</span>'));
+  }
  });
  puller.dataset.activeHref=current.href;
  document.getElementById('pullerHint').textContent='Puxe para abrir: '+current.title;
