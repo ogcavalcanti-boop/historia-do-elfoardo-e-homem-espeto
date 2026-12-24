@@ -620,6 +620,9 @@ main > .section:not(.about){
 @media(max-width:800px){.universe-puller{right:-5%!important;top:42%!important;width:68%!important;height:51%!important}.puller-cover{width:clamp(160px,31vw,225px)!important}}
 @media(max-width:480px){.universe-puller{right:-8%!important;top:48%!important;width:76%!important;height:44%!important}.puller-cover{width:clamp(145px,39vw,190px)!important}.hero-content{width:78%!important}}
 @media(prefers-reduced-motion:reduce){.puller-cover{transition:none!important}}
+
+/* As capas ficam isoladas: remover a antiga peça decorativa do puxador */
+.universe-puller:before{content:none!important;display:none!important;background:none!important;box-shadow:none!important}
 </style>
 
 <!-- Cloudflare Web Analytics -->
