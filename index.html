@@ -606,6 +606,20 @@ main > .section:not(.about){
   box-shadow:none!important;
 }
 
+
+/* Hero editorial: três capas expostas, sem puxador físico */
+.universe-puller{position:absolute!important;z-index:5!important;right:1.5%!important;top:16%!important;width:min(51%,690px)!important;height:74%!important;min-height:0!important;transform:none!important;filter:none!important;cursor:default!important;touch-action:pan-y!important;user-select:none!important}
+.puller-stack{position:absolute;inset:0;pointer-events:none;perspective:1400px}
+.puller-cover{position:absolute;top:50%!important;left:50%!important;width:clamp(210px,20vw,310px)!important;height:auto!important;aspect-ratio:2/3!important;display:block!important;overflow:hidden!important;background:#241016!important;border:1px solid #f3eadc88!important;box-shadow:0 26px 55px #0802058c!important;transform-origin:50% 65%!important;transition:transform 1.05s cubic-bezier(.2,.72,.18,1),filter 1.05s,opacity 1.05s!important;pointer-events:auto!important}
+.puller-cover img{width:100%!important;height:100%!important;display:block!important;object-fit:cover!important}
+.puller-cover-fallback{width:100%;height:100%;display:grid;place-content:center;text-align:center;padding:20px;background:linear-gradient(145deg,#762d3b,#271018);color:#f3eadc;font:700 22px/1.15 "Playfair Display"}
+.puller-cover.slot-back-left{z-index:1!important;transform:translate(-93%,-43%) rotate(-13deg) scale(.88)!important;filter:brightness(.72) saturate(.82)!important}
+.puller-cover.slot-back-right{z-index:2!important;transform:translate(-4%,-46%) rotate(12deg) scale(.9)!important;filter:brightness(.82) saturate(.88)!important}
+.puller-cover.slot-front{z-index:3!important;transform:translate(-51%,-50%) rotate(-1deg) scale(1)!important;filter:drop-shadow(0 22px 24px #0009)!important}
+.puller-cover:hover{filter:brightness(1.06)!important}
+@media(max-width:800px){.universe-puller{right:-5%!important;top:42%!important;width:68%!important;height:51%!important}.puller-cover{width:clamp(160px,31vw,225px)!important}}
+@media(max-width:480px){.universe-puller{right:-8%!important;top:48%!important;width:76%!important;height:44%!important}.puller-cover{width:clamp(145px,39vw,190px)!important}.hero-content{width:78%!important}}
+@media(prefers-reduced-motion:reduce){.puller-cover{transition:none!important}}
 </style>
 
 <!-- Cloudflare Web Analytics -->
@@ -626,13 +640,12 @@ main > .section:not(.about){
 <p>Histórias originais, universos próprios e experiências que ultrapassam as páginas. Escolha um mundo e atravesse.</p>
 <div class="hero-instruction">Puxe o universo para entrar</div>
 </div>
-<div class="universe-puller" id="universePuller" aria-label="Puxador das obras">
+<div class="universe-puller" id="universePuller" aria-label="Capas das publicações da Selo Cavalcanti">
 <div class="puller-stack" id="pullerStack">
-<a class="puller-cover puller-cover-back" id="pullerCoverBack" href="/universos/antes-que-voce-fosse-embora/" aria-label="Abrir Antes Que Você Fosse Embora"><img src="/api/romance-public-image/cover" alt="Capa de Antes Que Você Fosse Embora"></a>
-<a class="puller-cover puller-cover-front" id="pullerCoverFront" href="/universos/taboas-city/" aria-label="Abrir Elfoardo e Homem Espeto"><span class="puller-cover-fallback">ELFOARDO &amp;<br>HOMEM ESPETO</span></a>
+<a class="puller-cover slot-back-left" id="pullerCoverBack" href="/universos/antes-que-voce-fosse-embora/" aria-label="Abrir Antes Que Você Fosse Embora"></a>
+<a class="puller-cover slot-back-right" id="pullerCoverThird" href="/universos/a-menina-do-outro-lado/" aria-label="Abrir A Menina do Outro Lado"></a>
+<a class="puller-cover slot-front" id="pullerCoverFront" href="/universos/taboas-city/" aria-label="Abrir Elfoardo e Homem Espeto"></a>
 </div>
-<button class="puller-grip" id="pullerGrip" type="button" aria-label="Puxe para abrir a obra"><span>PUXE PARA ABRIR</span><i aria-hidden="true">←</i></button>
-<div class="puller-hint" id="pullerHint">Puxe uma capa para entrar</div>
 </div>
 <div class="hero-scroll">Explore a editora</div>
 </section>
@@ -848,45 +861,49 @@ setupReaderAuth();
 
 const menu=document.getElementById('menu'),nav=document.getElementById('nav');
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});
-const puller=document.getElementById('universePuller'),pullerGrip=document.getElementById('pullerGrip');
-let pullStart=null,pullAngle=0,draggedGesture=false,universeOpening=false,openTimer=null,pullerRotation=null,pullerIndex=0;
+const puller=document.getElementById('universePuller');
+let pullerRotation=null,pullerIndex=0,pullerPaused=false;
 const pullerWorks=[
- {title:'Elfoardo & Homem Espeto',href:'/universos/taboas-city/',src:null,alt:'Capa principal de Elfoardo e Homem Espeto'},
+ {title:'Elfoardo & Homem Espeto',href:'/universos/taboas-city/',alt:'Capa de Elfoardo e Homem Espeto',kind:'city'},
  {title:'Antes Que Você Fosse Embora',href:'/universos/antes-que-voce-fosse-embora/',src:'/api/romance-public-image/cover',alt:'Capa de Antes Que Você Fosse Embora'},
- {title:'A Menina do Outro Lado',href:'/universos/a-menina-do-outro-lado/',src:null,isSuspense:true,alt:'Capa de A Menina do Outro Lado'}
+ {title:'A Menina do Outro Lado',href:'/universos/a-menina-do-outro-lado/',alt:'Capa de A Menina do Outro Lado',kind:'suspense'}
 ];
-function paintPuller(){
- const front=document.getElementById('pullerCoverFront'),back=document.getElementById('pullerCoverBack');
- const current=pullerWorks[pullerIndex],next=pullerWorks[(pullerIndex+1)%pullerWorks.length];
- [[front,current],[back,next]].forEach(([card,work])=>{
-  card.href=work.href;card.setAttribute('aria-label','Abrir '+work.title);
-  const image=work.isSuspense?(suspenseWorld.coverUrl||''):work.src;
-  if(image){
-   card.innerHTML='<img src="'+image+'" alt="'+work.alt+'">';
-   const img=card.querySelector('img');
-   img.addEventListener('error',()=>{if(work.isSuspense){card.innerHTML='<span class="puller-cover-fallback">A MENINA<br>DO OUTRO LADO</span>'}},{once:true});
-  }else{
-   card.innerHTML=work.isSuspense?'<span class="puller-cover-fallback">A MENINA<br>DO OUTRO LADO</span>':(work.src?'<span class="puller-cover-fallback">ANTES QUE VOCÊ<br>FOSSE EMBORA</span>':(seloCovers[0]?.url?'<img src="'+seloCovers[0].url+'" alt="'+work.alt+'">':'<span class="puller-cover-fallback">ELFOARDO &amp;<br>HOMEM ESPETO</span>'));
-  }
- });
- puller.dataset.activeHref=current.href;
- document.getElementById('pullerHint').textContent='Puxe para abrir: '+current.title;
+const pullerCards=[
+ document.getElementById('pullerCoverBack'),
+ document.getElementById('pullerCoverThird'),
+ document.getElementById('pullerCoverFront')
+];
+function pullerImage(work){
+ if(work.kind==='suspense')return suspenseWorld.coverUrl||'';
+ if(work.kind==='city')return seloCovers[0]?.url||'';
+ return work.src||'';
 }
-function rotatePuller(){pullerIndex=(pullerIndex+1)%pullerWorks.length;paintPuller();puller.classList.remove('is-swapping');void puller.offsetWidth;puller.classList.add('is-swapping')}
-function startPullerRotation(){clearInterval(pullerRotation);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)pullerRotation=setInterval(rotatePuller,3000)}
-function pullLimit(){return 92}
-function resetPuller(){universeOpening=false;pullStart=null;pullAngle=0;draggedGesture=false;if(openTimer)clearTimeout(openTimer);puller.classList.remove('is-dragging','is-recoiling','is-opening');puller.style.setProperty('--pull-angle','0deg')}
-function openCurrentWork(){if(universeOpening)return;universeOpening=true;clearInterval(pullerRotation);puller.classList.remove('is-dragging','is-recoiling');puller.classList.add('is-opening');puller.style.setProperty('--pull-angle','13deg');openTimer=setTimeout(()=>{window.location.assign(puller.dataset.activeHref||pullerWorks[pullerIndex].href)},360)}
-pullerGrip.addEventListener('pointerdown',event=>{if(universeOpening)return;pullStart={x:event.clientX,y:event.clientY};draggedGesture=false;puller.classList.remove('is-recoiling');puller.classList.add('is-dragging');pullerGrip.setPointerCapture(event.pointerId)});
-pullerGrip.addEventListener('pointermove',event=>{if(!pullStart||universeOpening)return;const dx=Math.min(0,event.clientX-pullStart.x),progress=Math.min(1,Math.abs(dx)/pullLimit());pullAngle=progress*11;if(Math.abs(dx)>6)draggedGesture=true;puller.style.setProperty('--pull-angle',pullAngle+'deg')});
-function finishPull(event){if(!pullStart)return;const distance=pullStart.x-event.clientX;pullStart=null;if(universeOpening)return;if(distance>=pullLimit()){openCurrentWork();return}puller.classList.remove('is-dragging');puller.classList.add('is-recoiling');puller.style.setProperty('--pull-angle','0deg');pullAngle=0;setTimeout(()=>{puller.classList.remove('is-recoiling');draggedGesture=false},650)}
-pullerGrip.addEventListener('pointerup',finishPull);pullerGrip.addEventListener('pointercancel',finishPull);
-pullerGrip.addEventListener('click',event=>{if(draggedGesture){event.preventDefault();draggedGesture=false;return}openCurrentWork()});
-pullerGrip.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openCurrentWork()}});
-puller.addEventListener('mouseenter',()=>clearInterval(pullerRotation));puller.addEventListener('mouseleave',startPullerRotation);
-puller.addEventListener('focusin',()=>clearInterval(pullerRotation));puller.addEventListener('focusout',startPullerRotation);
-window.addEventListener('pageshow',resetPuller);
-window.addEventListener('pagehide',()=>{if(openTimer)clearTimeout(openTimer);clearInterval(pullerRotation)});
+function paintPuller(){
+ pullerCards.forEach((card,position)=>{
+  const work=pullerWorks[(pullerIndex+position)%pullerWorks.length],image=pullerImage(work);
+  card.href=work.href;card.setAttribute('aria-label','Abrir '+work.title);
+  card.innerHTML=image?'<img src="'+image+'" alt="'+work.alt+'" loading="eager">':'<span class="puller-cover-fallback">'+(work.kind==='suspense'?'A MENINA<br>DO OUTRO LADO':work.kind==='city'?'ELFOARDO &amp;<br>HOMEM ESPETO':'ANTES QUE VOCÊ<br>FOSSE EMBORA')+'</span>';
+  card.dataset.work=work.title;
+  card.className='puller-cover '+(['slot-back-left','slot-back-right','slot-front'][position]);
+ });
+}
+function rotatePuller(){
+ if(pullerPaused)return;
+ pullerIndex=(pullerIndex+1)%pullerWorks.length;
+ puller.classList.add('is-rotating');
+ paintPuller();
+ window.setTimeout(()=>puller.classList.remove('is-rotating'),1050);
+}
+function startPullerRotation(){
+ clearInterval(pullerRotation);
+ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!pullerPaused)
+  pullerRotation=setInterval(rotatePuller,3900);
+}
+puller.addEventListener('mouseenter',()=>{pullerPaused=true;clearInterval(pullerRotation)});
+puller.addEventListener('mouseleave',()=>{pullerPaused=false;startPullerRotation()});
+puller.addEventListener('focusin',()=>{pullerPaused=true;clearInterval(pullerRotation)});
+puller.addEventListener('focusout',()=>{pullerPaused=false;startPullerRotation()});
+window.addEventListener('pagehide',()=>clearInterval(pullerRotation));
 
 document.getElementById('year').textContent=new Date().getFullYear();
 let seloCovers=[],cityBackgroundUrl='',activeCover=0,coverTimer=null,publicationIndex=0,publicationTimer=null,suspenseWorld={};
