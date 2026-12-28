@@ -177,28 +177,18 @@ footer{background:linear-gradient(180deg,#1a070bf5,#100306fa)}
 #featuredPublication .cover-card[hidden]{display:none!important}
 /* Livro físico em perspectiva para A Menina do Outro Lado */
 #featuredPublication .cover-card.is-physical-book{
- width:min(72%,270px);height:92%;aspect-ratio:auto;overflow:visible;
+ width:min(78%,290px);height:94%;aspect-ratio:auto;overflow:visible;
  top:50%;left:50%;border:0;background:transparent;box-shadow:none;
- transform:translate(-50%,-51%) rotateY(-13deg) rotateZ(-1.8deg);
- transform-style:preserve-3d;perspective:1100px;z-index:4;
+ transform:translate(-50%,-51%) rotateZ(-1deg);
+ z-index:4;display:flex;align-items:center;justify-content:center;
 }
 #featuredPublication .cover-card.is-physical-book img{
- position:relative;z-index:2;width:100%;height:100%;object-fit:fill;display:block;
- border:1px solid #d6c5a3;box-shadow:0 22px 35px #08020588,5px 3px 0 #cfc5b4,7px 5px 0 #8e8171;
- transform:translateZ(8px);
+ position:relative;z-index:2;width:100%;height:100%;object-fit:contain;display:block;
+ border:0;box-shadow:none;transform:none;
+ filter:drop-shadow(0 22px 24px #08020588);
 }
-#featuredPublication .cover-card.is-physical-book:before{
- content:"";position:absolute;z-index:1;top:0;bottom:0;left:-13px;width:14px;
- background:linear-gradient(90deg,#16070b 0%,#4b2028 38%,#1b080d 100%);
- border:1px solid #8b6c58;transform:rotateY(-90deg);transform-origin:right center;
- box-shadow:inset -2px 0 4px #0008;
-}
-#featuredPublication .cover-card.is-physical-book:after{
- content:"";position:absolute;z-index:0;top:5px;bottom:4px;right:-8px;width:9px;
- background:repeating-linear-gradient(0deg,#e7ddca 0 2px,#c9bca8 2px 3px);
- border:1px solid #8e8171;transform:translateZ(-2px) skewY(-1deg);
- box-shadow:4px 5px 10px #08020555;
-}
+#featuredPublication .cover-card.is-physical-book:before,
+#featuredPublication .cover-card.is-physical-book:after{content:none!important}
 #featuredPublication.is-transitioning-out .cover-card.is-physical-book{
  animation:physicalBookExit .46s cubic-bezier(.55,.08,.25,1) both;
 }
@@ -206,17 +196,17 @@ footer{background:linear-gradient(180deg,#1a070bf5,#100306fa)}
  animation:physicalBookEnter .72s cubic-bezier(.16,.82,.22,1) both;
 }
 @keyframes physicalBookExit{
- 0%{transform:translate(-50%,-51%) rotateY(-13deg) rotateZ(-1.8deg) scale(1);opacity:1}
- 55%{transform:translate(-65%,-49%) rotateY(-30deg) rotateZ(-9deg) scale(1.04);opacity:1}
- 100%{transform:translate(-130%,-44%) rotateY(-52deg) rotateZ(-20deg) scale(.82);opacity:0}
+ 0%{transform:translate(-50%,-51%) rotateZ(-1deg) scale(1);opacity:1}
+ 55%{transform:translate(-65%,-49%) rotateZ(-8deg) scale(1.04);opacity:1}
+ 100%{transform:translate(-130%,-44%) rotateZ(-16deg) scale(.82);opacity:0}
 }
 @keyframes physicalBookEnter{
- 0%{transform:translate(20%,-49%) rotateY(35deg) rotateZ(8deg) scale(.78);opacity:0;filter:brightness(.65) blur(2px)}
- 60%{transform:translate(-54%,-51%) rotateY(-5deg) rotateZ(-4deg) scale(1.03);opacity:1;filter:brightness(1.08) blur(0)}
- 100%{transform:translate(-50%,-51%) rotateY(-13deg) rotateZ(-1.8deg) scale(1);opacity:1;filter:none}
+ 0%{transform:translate(20%,-49%) rotateZ(8deg) scale(.78);opacity:0;filter:brightness(.65) blur(2px)}
+ 60%{transform:translate(-54%,-51%) rotateZ(-4deg) scale(1.03);opacity:1;filter:brightness(1.08) blur(0)}
+ 100%{transform:translate(-50%,-51%) rotateZ(-1deg) scale(1);opacity:1;filter:none}
 }
 @media(max-width:540px){
- #featuredPublication .cover-card.is-physical-book{width:min(78%,260px);height:94%;transform:translate(-50%,-51%) rotateY(-12deg) rotateZ(-1.5deg)}
+ #featuredPublication .cover-card.is-physical-book{width:min(78%,260px);height:94%;transform:translate(-50%,-51%) rotateZ(-1deg)}
 }
 @media(prefers-reduced-motion:reduce){
  #featuredPublication .cover-card.is-physical-book{animation:none!important;transition:none!important}
@@ -1149,7 +1139,7 @@ function renderCoverStack(swapRoles=false){
  if(swapRoles)[frontCard,backCard]=[backCard,frontCard];
  const romance=publicationIndex===1,suspense=publicationIndex===2,oneCover=romance||suspense;
  const total=oneCover?1:seloCovers.length;
- const front=romance?{title:'Antes Que Você Fosse Embora',url:'/api/romance-public-image/cover'}:suspense?{title:'A Menina do Outro Lado',url:suspenseWorld.coverUrl||'',fallback:'A MENINA<br>DO OUTRO LADO'}:(total?seloCovers[activeCover%total]:null);
+ const front=romance?{title:'Antes Que Você Fosse Embora',url:'/api/romance-public-image/cover'}:suspense?{title:'A Menina do Outro Lado',url:'/assets/a-menina-livro-3d.svg'}:(total?seloCovers[activeCover%total]:null);
  const back=oneCover?null:(total>1?seloCovers[(activeCover+1)%total]:null);
  backCard.hidden=oneCover||!back;
  fillCover(frontCard,front,1);if(!backCard.hidden)fillCover(backCard,back,2);
