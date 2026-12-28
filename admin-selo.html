@@ -557,7 +557,7 @@ $("suspensePrev").addEventListener("click",()=>{saveSuspensePageLocal();activeSu
 $("suspenseAdd").addEventListener("click",()=>{saveSuspensePageLocal();suspenseProject.pages.push({title:"Nova página",text:""});activeSuspensePage=suspenseProject.pages.length-1;renderSuspenseEditor();$("suspensePageTitle").focus();status($("suspenseStatus"),"Nova página criada. Salve para registrar.","good")});$("suspensePageText").addEventListener("input",updateSuspenseWordCount);$("suspensePageTitle").addEventListener("input",renderSuspenseList);
 
 let creatorCodes=[];
-function normalizeCreatorCode(value){return String(value||'').normalize('NFD').replace(/\\p{Diacritic}/gu,'').toUpperCase().replace(/[^A-Z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,32)}
+function normalizeCreatorCode(value){return String(value||'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toUpperCase().replace(/[^A-Z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,32)}
 function renderCreatorCodes(){
  const target=$("creatorCodesList");
  $("creatorCodesCount").textContent=creatorCodes.length+' código(s)';
