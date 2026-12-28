@@ -38,17 +38,15 @@ export async function onRequestPost({ request, env }) {
   const entitlementKey = prefix + "entitlement:" + user.id;
   let existing = await env.COMICS_IMAGES.get(entitlementKey, "json").catch(() => null);
   if (!existing && user.email) existing = await env.COMICS_IMAGES.get(await emailEntitlementKey(user.email, prefix), "json").catch(() => null);
-  if (existing?.status === "active" && Date.parse(existing.activeUntil || "") > Date.now()) {
-    return json({ error: "Sua conta já possui uma assinatura ativa. Não criamos uma segunda cobrança." }, 409);
+  // Assinaturas de Sandbox e Produção são independentes. Um teste no Sandbox
+  // nunca pode bloquear uma contratação real em Produção (nem o inverso).
+  if (existing?.environment === config.name && existing.status === "active" && Date.parse(existing.activeUntil || "") > Date.now()) {
+    return json({ error: "Sua conta já possui uma assinatura ativa neste ambiente. Não criamos uma segunda cobrança." }, 409);
   }
 
-  // Trava contra cliques simultâneos. O KV exige TTL mínimo de 60 segundos;
-  // a chave é apagada assim que a criação do checkout termina, sem espera normal.
-  const rateKey = prefix + "checkout-lock:" + user.id;
-  if (await env.COMICS_IMAGES.get(rateKey)) {
-    return json({ error: "Já estamos preparando seu checkout. Aguarde alguns segundos e tente novamente." }, 409);
-  }
-  await env.COMICS_IMAGES.put(rateKey, "1", { expirationTtl: 60 });
+  // Não usamos lock em KV para bloquear checkout: KV é eventualmente consistente
+  // e não oferece criação atômica/compare-and-set. Uma chave residual ou leitura
+  // desatualizada pode gerar HTTP 409 na primeira tentativa legítima.
 
   const orderId = crypto.randomUUID();
   const externalReference = "SC-" + user.id + "-" + plan.id + "-" + orderId;
@@ -102,15 +100,12 @@ export async function onRequestPost({ request, env }) {
     mapping.checkoutId = checkoutId;
     await env.COMICS_IMAGES.put(prefix + "checkout:" + checkoutId, JSON.stringify(mapping), { expirationTtl: 60 * 60 * 24 * 400 });
     await env.COMICS_IMAGES.put(prefix + "order:" + externalReference, JSON.stringify(mapping), { expirationTtl: 60 * 60 * 24 * 400 });
-    await env.COMICS_IMAGES.delete(rateKey).catch(() => {});
-
     return json({
       url: checkoutUrl,
       method,
       methodLabel: method === "PIX" ? "Pix (pagamento mensal)" : "Cartão de crédito recorrente"
     });
   } catch (error) {
-    await env.COMICS_IMAGES.delete(rateKey).catch(() => {});
     await env.COMICS_IMAGES.delete(prefix + "order:" + externalReference).catch(() => {});
     return json({ error: error.message || "Não foi possível iniciar o pagamento." }, 502);
   }
