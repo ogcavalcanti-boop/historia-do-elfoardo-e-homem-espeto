@@ -758,6 +758,10 @@ main > .section:not(.about){
 /* As capas ficam isoladas: remover a antiga peça decorativa do puxador */
 .universe-puller:before{content:none!important;display:none!important;background:none!important;box-shadow:none!important}
 
+/* Acessibilidade do carrossel principal */
+.universe-puller[tabindex="0"]{outline:none}
+.universe-puller[tabindex="0"]:focus-visible{outline:3px solid #762d3b;outline-offset:7px;border-radius:4px}
+.universe-puller.is-dragging{cursor:grabbing;user-select:none}
 </style>
 
 <!-- Cloudflare Web Analytics -->
@@ -777,9 +781,9 @@ main > .section:not(.about){
 <div class="hero-kicker">Editora independente</div>
 <h1>Existem mundos além deste.</h1>
 <p>Histórias originais, universos próprios e experiências que ultrapassam as páginas. Escolha um mundo e atravesse.</p>
-<div class="hero-instruction">Puxe o universo para entrar</div>
+<div class="hero-instruction">Deslize para explorar · toque em uma capa para entrar</div>
 </div>
-<div class="universe-puller" id="universePuller" aria-label="Capas das publicações da Selo Cavalcanti">
+<div class="universe-puller" id="universePuller" role="group" tabindex="0" aria-roledescription="carrossel de capas" aria-label="Capas das publicações da Selo Cavalcanti. Deslize para explorar ou use as setas do teclado.">
 <div class="puller-stack" id="pullerStack">
 <a class="puller-cover slot-back-left" id="pullerCoverBack" href="/universos/antes-que-voce-fosse-embora/" aria-label="Abrir Antes Que Você Fosse Embora"></a>
 <a class="puller-cover slot-back-right" id="pullerCoverThird" href="/universos/a-menina-do-outro-lado/" aria-label="Abrir A Menina do Outro Lado"></a>
@@ -1026,9 +1030,8 @@ function paintPuller(){
   card.className='puller-cover '+(['slot-back-left','slot-back-right','slot-front'][position]);
  });
 }
-function rotatePuller(){
- if(pullerPaused)return;
- pullerIndex=(pullerIndex+1)%pullerWorks.length;
+function rotatePuller(direction=1){
+ pullerIndex=(pullerIndex+direction+pullerWorks.length)%pullerWorks.length;
  puller.classList.add('is-rotating');
  paintPuller();
  window.setTimeout(()=>puller.classList.remove('is-rotating'),1050);
@@ -1042,6 +1045,41 @@ puller.addEventListener('mouseenter',()=>{pullerPaused=true;clearInterval(puller
 puller.addEventListener('mouseleave',()=>{pullerPaused=false;startPullerRotation()});
 puller.addEventListener('focusin',()=>{pullerPaused=true;clearInterval(pullerRotation)});
 puller.addEventListener('focusout',()=>{pullerPaused=false;startPullerRotation()});
+
+// Navegação real por gesto: o toque horizontal troca as capas; toque simples abre a obra.
+let pullerGesture=null,suppressPullerClick=false;
+puller.addEventListener('pointerdown',event=>{
+ if(event.pointerType==='mouse'&&event.button!==0)return;
+ pullerGesture={x:event.clientX,y:event.clientY};
+ puller.classList.add('is-dragging');
+});
+puller.addEventListener('pointerup',event=>{
+ if(!pullerGesture)return;
+ const dx=event.clientX-pullerGesture.x,dy=event.clientY-pullerGesture.y;
+ pullerGesture=null;
+ puller.classList.remove('is-dragging');
+ if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.2){
+  suppressPullerClick=true;
+  rotatePuller(dx<0?1:-1);
+  window.setTimeout(()=>{suppressPullerClick=false},500);
+ }
+});
+puller.addEventListener('pointercancel',()=>{
+ pullerGesture=null;
+ puller.classList.remove('is-dragging');
+});
+puller.addEventListener('click',event=>{
+ if(!suppressPullerClick)return;
+ event.preventDefault();
+ event.stopPropagation();
+ suppressPullerClick=false;
+},true);
+puller.addEventListener('keydown',event=>{
+ if(event.key==='ArrowRight'||event.key==='ArrowLeft'){
+  event.preventDefault();
+  rotatePuller(event.key==='ArrowRight'?1:-1);
+ }
+});
 window.addEventListener('pagehide',()=>clearInterval(pullerRotation));
 
 document.getElementById('year').textContent=new Date().getFullYear();
