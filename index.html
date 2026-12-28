@@ -172,13 +172,16 @@ footer{background:linear-gradient(180deg,#1a070bf5,#100306fa)}
 #featuredPublication{perspective:1500px}
 #featuredPublication .cover-stage{perspective:1300px;transform-style:preserve-3d}
 #featuredPublication .cover-card{backface-visibility:hidden;transform-style:preserve-3d;will-change:transform,opacity,filter}
+#featuredPublication .cover-stage{touch-action:pan-y;cursor:grab}
+#featuredPublication .cover-stage.is-dragging{cursor:grabbing}
+#featuredPublication .cover-card[hidden]{display:none!important}
 #featuredPublication .universe-scene{transition:opacity .42s ease,filter .75s ease,transform 1s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform,filter}
 #featuredPublication .universe-copy{will-change:transform,opacity,filter}
 #featuredPublication.is-transitioning-out .cover-card.front{
- animation:editorialBookExit .58s cubic-bezier(.65,0,.35,1) both;
+ animation:editorialBookExit .46s cubic-bezier(.55,.08,.25,1) both;
 }
 #featuredPublication.is-transitioning-out .cover-card.back{
- animation:editorialBookFollow .58s cubic-bezier(.65,0,.35,1) both;
+ animation:editorialBookFollow .46s cubic-bezier(.55,.08,.25,1) both;
 }
 #featuredPublication.is-transitioning-out .universe-scene{
  opacity:0!important;filter:blur(9px) saturate(.55);transform:scale(1.055);
@@ -187,16 +190,16 @@ footer{background:linear-gradient(180deg,#1a070bf5,#100306fa)}
  animation:editorialCopyExit .38s ease both;
 }
 #featuredPublication.is-transitioning-in .cover-card.front{
- animation:editorialBookEnter .86s cubic-bezier(.18,.78,.2,1) both;
+ animation:editorialBookEnter .72s cubic-bezier(.16,.82,.22,1) both;
 }
 #featuredPublication.is-transitioning-in .cover-card.back{
- animation:editorialBookBackEnter .86s cubic-bezier(.18,.78,.2,1) both;
+ animation:editorialBookBackEnter .72s cubic-bezier(.16,.82,.22,1) both;
 }
 #featuredPublication.is-transitioning-in .universe-scene{
- animation:editorialSceneEnter 1.05s cubic-bezier(.2,.7,.2,1) both;
+ animation:editorialSceneEnter .82s cubic-bezier(.2,.7,.2,1) both;
 }
 #featuredPublication.is-transitioning-in .universe-copy{
- animation:editorialCopyEnter .72s .12s cubic-bezier(.2,.7,.2,1) both;
+ animation:editorialCopyEnter .56s .08s cubic-bezier(.2,.7,.2,1) both;
 }
 @keyframes editorialBookExit{
  0%{transform:translate(-66%,-48%) rotate(-4deg) scale(1) rotateY(0);opacity:1;filter:brightness(1)}
@@ -1101,8 +1104,9 @@ function renderCoverStack(swapRoles=false){
  const romance=publicationIndex===1,suspense=publicationIndex===2,oneCover=romance||suspense;
  const total=oneCover?1:seloCovers.length;
  const front=romance?{title:'Antes Que Você Fosse Embora',url:'/api/romance-public-image/cover'}:suspense?{title:'A Menina do Outro Lado',url:suspenseWorld.coverUrl||'',fallback:'A MENINA<br>DO OUTRO LADO'}:(total?seloCovers[activeCover%total]:null);
- const back=oneCover?front:(total>1?seloCovers[(activeCover+1)%total]:null);
- fillCover(frontCard,front,1);fillCover(backCard,back,2);
+ const back=oneCover?null:(total>1?seloCovers[(activeCover+1)%total]:null);
+ backCard.hidden=oneCover||!back;
+ fillCover(frontCard,front,1);if(!backCard.hidden)fillCover(backCard,back,2);
  const href=publications[publicationIndex].href;
  [frontCard,backCard].forEach(card=>{card.href=href;card.setAttribute('aria-label','Abrir '+publications[publicationIndex].title)});
  frontCard.className='cover-card front';backCard.className='cover-card back';
@@ -1143,8 +1147,8 @@ function stepPublication(direction=1){
    section.classList.remove('is-transitioning-in');
    publicationAnimating=false;
    startPublicationRotation();
-  },920);
- },590);
+  },760);
+ },460);
 }
 function stepCover(direction=1){if(publicationIndex!==0||seloCovers.length<2)return;activeCover=(activeCover+direction+seloCovers.length)%seloCovers.length;renderCoverStack(true)}
 function startPublicationRotation(){clearInterval(publicationTimer);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)publicationTimer=setInterval(()=>stepPublication(1),7500)}
@@ -1184,6 +1188,13 @@ document.getElementById('worksPrev').addEventListener('click',()=>worksCarousel.
 document.getElementById('worksNext').addEventListener('click',()=>worksCarousel.scrollBy({left:190,behavior:'smooth'}));
 document.getElementById('prevCovers').addEventListener('click',()=>stepPublication(-1));
 document.getElementById('nextCovers').addEventListener('click',()=>stepPublication(1));
+// No celular, um gesto horizontal troca a publicação sem interferir no scroll vertical.
+const publicationStage=document.querySelector('#featuredPublication .cover-stage');
+let publicationPointer=null,suppressPublicationClick=false;
+publicationStage.addEventListener('pointerdown',event=>{if(event.pointerType==='mouse'&&event.button!==0)return;publicationPointer={x:event.clientX,y:event.clientY};publicationStage.classList.add('is-dragging')});
+publicationStage.addEventListener('pointerup',event=>{if(!publicationPointer)return;const dx=event.clientX-publicationPointer.x,dy=event.clientY-publicationPointer.y;publicationPointer=null;publicationStage.classList.remove('is-dragging');if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.25){suppressPublicationClick=true;stepPublication(dx<0?1:-1);window.setTimeout(()=>{suppressPublicationClick=false},550)}});
+publicationStage.addEventListener('pointercancel',()=>{publicationPointer=null;publicationStage.classList.remove('is-dragging')});
+publicationStage.addEventListener('click',event=>{if(suppressPublicationClick){event.preventDefault();event.stopPropagation();suppressPublicationClick=false}},true);
 document.getElementById('featuredPublication').addEventListener('mouseenter',()=>clearInterval(publicationTimer));
 document.getElementById('featuredPublication').addEventListener('mouseleave',startPublicationRotation);
 document.getElementById('featuredPublication').addEventListener('focusin',()=>clearInterval(publicationTimer));
