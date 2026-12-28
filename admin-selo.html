@@ -229,7 +229,7 @@ h1{color:var(--wine-deep)}.lead{color:var(--muted)}
 </section>
 <div id="editor" hidden>
 <div class="editor-stats" aria-live="polite"><div class="stat-card"><strong id="statImages">0</strong><span>Imagens cadastradas</span></div><div class="stat-card"><strong id="statCovers">0</strong><span>Capas em destaque</span></div><div class="stat-card"><strong id="statPublications">0</strong><span>Publicações extras</span></div></div>
-<div class="editor-layout"><aside class="editor-sidebar"><div class="sidebar-label">MENU DO EDITOR</div><nav class="editor-nav" aria-label="Gestão do site"><div class="nav-group-label">Visão geral</div><a href="#dashboard" data-editor-section="dashboard">⌂ <span>Painel geral</span></a><div class="nav-group-label">Conteúdo e publicações</div><a href="#catalogo" data-editor-section="catalogo">▤ <span>Catálogo e coleções</span></a><a href="#capas" data-editor-section="capas">▧ <span>Capas em destaque</span></a><a href="/admin.html">▣ <span>Gestão de HQs e capítulos ↗</span></a><div class="nav-group-label">Clube de leitores</div><a href="/admin-assinaturas.html">♙ <span>Planos e assinaturas ↗</span></a><a href="#selos" data-editor-section="selos">✦ <span>Selos de Leitor</span></a><div class="nav-group-label">Personalização do site</div><a href="#visual" data-editor-section="visual">◈ <span>Identidade visual</span></a><a href="#cores" data-editor-section="cores">◉ <span>Cores e tipografia</span></a><div class="nav-group-label">Projetos editoriais</div><a href="#romance" id="romanceNav" data-editor-section="romance" hidden>♡ <span>Projeto privado · Romance</span></a><a href="#livro" id="bookNav" data-editor-section="livro" hidden>▤ <span>Manuscrito · páginas</span></a>
+<div class="editor-layout"><aside class="editor-sidebar"><div class="sidebar-label">MENU DO EDITOR</div><nav class="editor-nav" aria-label="Gestão do site"><div class="nav-group-label">Visão geral</div><a href="#dashboard" data-editor-section="dashboard">⌂ <span>Painel geral</span></a><div class="nav-group-label">Conteúdo e publicações</div><a href="#catalogo" data-editor-section="catalogo">▤ <span>Catálogo e coleções</span></a><a href="#capas" data-editor-section="capas">▧ <span>Capas em destaque</span></a><a href="/admin.html">▣ <span>Gestão de HQs e capítulos ↗</span></a><div class="nav-group-label">Clube de leitores</div><a href="/admin-assinaturas.html">♙ <span>Planos e assinaturas ↗</span></a><a href="#selos" data-editor-section="selos">✦ <span>Selos de Leitor</span></a><a href="#criadores" data-editor-section="criadores">✧ <span>Criadores parceiros</span></a><div class="nav-group-label">Personalização do site</div><a href="#visual" data-editor-section="visual">◈ <span>Identidade visual</span></a><a href="#cores" data-editor-section="cores">◉ <span>Cores e tipografia</span></a><div class="nav-group-label">Projetos editoriais</div><a href="#romance" id="romanceNav" data-editor-section="romance" hidden>♡ <span>Projeto privado · Romance</span></a><a href="#livro" id="bookNav" data-editor-section="livro" hidden>▤ <span>Manuscrito · páginas</span></a>
 <a href="#suspense" id="suspenseNav" data-editor-section="suspense" hidden>◉ <span>Manuscrito · suspense</span></a><a href="#suspense-universe" id="suspenseUniverseNav" data-editor-section="suspense-universe" hidden>◈ <span>Universo · A Menina do Outro Lado</span></a><a href="#suspense-feature" id="suspenseFeatureNav" data-editor-section="suspense-feature" hidden>▣ <span>Destaque da homepage · suspense</span></a></nav><div class="sidebar-note">Escolha uma função para abrir somente essa área.</div></aside><div class="editor-content"><section class="panel" id="dashboard">
 <div class="dashboard-head"><div><div class="eyebrow">Resumo da operação</div><h2>Bom trabalho. Aqui está sua editora.</h2><p>Um resumo rápido do conteúdo e dos recursos administrativos da Selo Cavalcanti.</p></div><span class="dashboard-date">CENTRAL ADMINISTRATIVA</span></div>
 <div class="dashboard-grid">
@@ -255,7 +255,27 @@ h1{color:var(--wine-deep)}.lead{color:var(--muted)}
 </div><p class="dashboard-foot">Este painel mostra somente informações de configuração e disponibilidade. Não exibe dados bancários, chaves secretas nem movimentações financeiras. O status do checkout é apenas uma verificação técnica, não uma confirmação de pagamento.</p></div>
 </div>
 <div class="dashboard-foot">Use o menu lateral para administrar cada área. O manuscrito “Antes Que Você Fosse Embora” permanece restrito ao editor e não é publicado no catálogo automaticamente.</div>
-</section><section class="panel" id="visual">
+</section><section class="panel" id="criadores" hidden>
+<div class="panel-head"><div><div class="eyebrow">Clube de leitores</div><h2>Criadores parceiros</h2></div><span class="tag">Acesso integral</span></div>
+<p>Crie um código individual para cada criador. Depois de ativado, o código fica vinculado à primeira conta que o resgatar e libera as obras atuais e os próximos lançamentos. Você pode revogar o benefício a qualquer momento.</p>
+<div class="grid">
+ <div class="asset">
+  <h3>Gerar novo código</h3>
+  <label for="creatorName">Nome do criador</label><input id="creatorName" maxlength="80" placeholder="Ex.: Ana Souza">
+  <label for="creatorCode">Código personalizado</label><input id="creatorCode" maxlength="32" placeholder="ANA-SOUZA" autocomplete="off">
+  <p class="hint">O código é sugerido automaticamente a partir do nome. Você pode personalizá-lo antes de gerar.</p>
+  <button class="btn" id="creatorCodeCreate" type="button">Gerar código</button>
+  <div class="status" id="creatorCodeCreateStatus" role="status" aria-live="polite"></div>
+ </div>
+ <div class="asset">
+  <h3>Como funciona</h3>
+  <p>• Um código por criador.<br>• Cada código pode ser ativado em uma conta.<br>• O acesso cobre todas as obras protegidas e os futuros lançamentos.<br>• Revogar o código remove o benefício nas próximas verificações de acesso.</p>
+ </div>
+</div>
+<div class="helper-line"><strong>Códigos cadastrados</strong><span class="status" id="creatorCodesCount">0 códigos</span></div>
+<div id="creatorCodesList" class="grid" aria-live="polite"><div class="empty">Carregando códigos...</div></div>
+</section>
+<section class="panel" id="visual">
 <div class="panel-head"><div><div class="eyebrow">Primeira tela</div><h2>Arte de abertura</h2></div><span class="status" id="brandStatus"></span></div>
 <p>A abertura mantém a identidade visual básica da editora. O puxador é uma peça independente: você envia a imagem que aparece dentro do formato orgânico, sem precisar recortá-la.</p>
 <div class="grid">
@@ -536,9 +556,36 @@ $("suspenseMetaSave").addEventListener("click",saveSuspenseMeta);$("suspenseSave
 $("suspensePrev").addEventListener("click",()=>{saveSuspensePageLocal();activeSuspensePage=Math.max(0,activeSuspensePage-1);renderSuspenseEditor()});$("suspenseNext").addEventListener("click",()=>{saveSuspensePageLocal();activeSuspensePage=Math.min(suspenseProject.pages.length-1,activeSuspensePage+1);renderSuspenseEditor()});
 $("suspenseAdd").addEventListener("click",()=>{saveSuspensePageLocal();suspenseProject.pages.push({title:"Nova página",text:""});activeSuspensePage=suspenseProject.pages.length-1;renderSuspenseEditor();$("suspensePageTitle").focus();status($("suspenseStatus"),"Nova página criada. Salve para registrar.","good")});$("suspensePageText").addEventListener("input",updateSuspenseWordCount);$("suspensePageTitle").addEventListener("input",renderSuspenseList);
 
-function activateEditorSection(id){const allowed=['dashboard','visual','catalogo','capas','cores','selos','romance','livro','suspense','suspense-universe','suspense-feature'];if(!allowed.includes(id))id='dashboard';allowed.forEach(key=>{const section=$(key);if(section)section.hidden=key!==id});document.querySelectorAll('[data-editor-section]').forEach(link=>link.classList.toggle('active',link.dataset.editorSection===id));}
+let creatorCodes=[];
+function normalizeCreatorCode(value){return String(value||'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toUpperCase().replace(/[^A-Z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,32)}
+function renderCreatorCodes(){
+ const target=$("creatorCodesList");
+ $("creatorCodesCount").textContent=creatorCodes.length+' código(s)';
+ target.innerHTML=creatorCodes.length?creatorCodes.map(item=>'<article class="asset"><h3>'+escapeHtml(item.creatorName)+'</h3><p><strong>'+escapeHtml(item.code)+'</strong><br><span class="tag">'+(item.status==='active'?'Ativo':'Revogado')+'</span></p><p>'+(item.redeemedBy?'Ativado por '+escapeHtml(item.redeemedEmail||'conta vinculada'):'Ainda não resgatado')+'</p><button class="btn '+(item.status==='active'?'danger':'secondary')+'" type="button" data-creator-toggle="'+escapeHtml(item.code)+'" data-next-status="'+(item.status==='active'?'revoked':'active')+'">'+(item.status==='active'?'Revogar acesso':'Reativar código')+'</button></article>').join(""):'<div class="empty">Nenhum código criado ainda. Gere o primeiro convite acima.</div>';
+ target.querySelectorAll('[data-creator-toggle]').forEach(button=>button.addEventListener('click',async()=>{
+  const next=button.dataset.nextStatus,code=button.dataset.creatorToggle;
+  if(next==='revoked'&&!confirm('Revogar o acesso de '+code+'?'))return;
+  button.disabled=true;
+  try{await api('/api/admin/creator-codes',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,status:next})});await loadCreatorCodes();status($('creatorCodeCreateStatus'),next==='revoked'?'Acesso revogado.':'Código reativado.','good')}
+  catch(error){status($('creatorCodeCreateStatus'),error.message,'bad');button.disabled=false}
+ }));
+}
+async function loadCreatorCodes(){const data=await api('/api/admin/creator-codes');creatorCodes=data.codes||[];renderCreatorCodes()}
+let creatorCodeManual=false;
+$('creatorCode').addEventListener('input',()=>{creatorCodeManual=true});
+$('creatorName').addEventListener('input',()=>{if(!creatorCodeManual)$('creatorCode').value=normalizeCreatorCode($('creatorName').value)});
+$('creatorCodeCreate').addEventListener('click',async()=>{
+ const button=$('creatorCodeCreate'),creatorName=$('creatorName').value.trim(),code=normalizeCreatorCode($('creatorCode').value||creatorName);
+ if(!creatorName){status($('creatorCodeCreateStatus'),'Informe o nome do criador.','bad');return}
+ if(!code){status($('creatorCodeCreateStatus'),'Informe um código válido.','bad');return}
+ button.disabled=true;status($('creatorCodeCreateStatus'),'Gerando código...');
+ try{const result=await api('/api/admin/creator-codes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({creatorName,code})});creatorCodeManual=false;$('creatorName').value='';$('creatorCode').value='';await loadCreatorCodes();status($('creatorCodeCreateStatus'),'Código '+result.code.code+' criado. Envie-o ao criador.','good')}
+ catch(error){status($('creatorCodeCreateStatus'),error.message,'bad')}
+ finally{button.disabled=false}
+});
+function activateEditorSection(id){const allowed=['dashboard','visual','catalogo','capas','cores','selos','criadores','romance','livro','suspense','suspense-universe','suspense-feature'];if(!allowed.includes(id))id='dashboard';allowed.forEach(key=>{const section=$(key);if(section)section.hidden=key!==id});document.querySelectorAll('[data-editor-section]').forEach(link=>link.classList.toggle('active',link.dataset.editorSection===id));}
 document.querySelectorAll('[data-editor-section]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();activateEditorSection(link.dataset.editorSection)}));
-async function login(){secret=$("password").value;if(!secret){status($("loginStatus"),"Digite sua senha.","bad");return}status($("loginStatus"),"Verificando acesso...");$("loginBtn").disabled=true;try{await loadItems();await loadPublications();await loadRomance();await loadBook();await loadSuspense();await loadSiteStyles();await loadReaderSeals();$("loginPanel").hidden=true;$("editor").hidden=false;$("romanceNav").hidden=false;$("bookNav").hidden=false;$("suspenseNav").hidden=false;$("suspenseUniverseNav").hidden=false;$("suspenseFeatureNav").hidden=false;activateEditorSection('dashboard');await loadDashboard();status($("loginStatus"),"")}catch(error){secret="";status($("loginStatus"),error.message,"bad")}finally{$("loginBtn").disabled=false}}
+async function login(){secret=$("password").value;if(!secret){status($("loginStatus"),"Digite sua senha.","bad");return}status($("loginStatus"),"Verificando acesso...");$("loginBtn").disabled=true;try{await loadItems();await loadPublications();await loadRomance();await loadBook();await loadSuspense();await loadSiteStyles();await loadReaderSeals();await loadCreatorCodes();$("loginPanel").hidden=true;$("editor").hidden=false;$("romanceNav").hidden=false;$("bookNav").hidden=false;$("suspenseNav").hidden=false;$("suspenseUniverseNav").hidden=false;$("suspenseFeatureNav").hidden=false;activateEditorSection('dashboard');await loadDashboard();status($("loginStatus"),"")}catch(error){secret="";status($("loginStatus"),error.message,"bad")}finally{$("loginBtn").disabled=false}}
 $("loginBtn").addEventListener("click",login);$("password").addEventListener("keydown",event=>{if(event.key==="Enter")login()});
 async function upload(file,type,title,replaceType,statusId,button){
 if(!file){status($(statusId),"Escolha uma imagem primeiro.","bad");return}

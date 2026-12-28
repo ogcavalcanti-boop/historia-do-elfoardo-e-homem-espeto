@@ -103,3 +103,21 @@ export function billingKeyPrefix(env, request) {
   // Preview and Production share the app KV namespace; isolate all billing records.
   return isPreview ? "sandbox:billing:" : "billing:";
 }
+
+
+export function creatorKeyPrefix(env, request) {
+  const branch = String(env.CF_PAGES_BRANCH || "");
+  const host = new URL(request.url).hostname;
+  const isPreview = branch ? branch !== "main" : host !== "taboas-city-comics.pages.dev";
+  return isPreview ? "sandbox:creator:" : "creator:";
+}
+
+export async function getCreatorPartnerAccess(env, user, request) {
+  if (!env.COMICS_IMAGES || !user?.id) return null;
+  const prefix = creatorKeyPrefix(env, request);
+  const access = await env.COMICS_IMAGES.get(prefix + "access:" + user.id, "json").catch(() => null);
+  if (!access?.code) return null;
+  const code = await env.COMICS_IMAGES.get(prefix + "code:" + access.code, "json").catch(() => null);
+  if (!code || code.status !== "active" || code.redeemedBy !== user.id) return null;
+  return { code: code.code, creatorName: code.creatorName };
+}
