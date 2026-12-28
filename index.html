@@ -916,6 +916,14 @@ main > .section:not(.about){
         <p class="membership-detail" id="membershipDetail">Consultando o status da sua conta...</p>
         <a class="membership-link" href="/assinaturas.html">Ver planos e benefícios</a>
       </div>
+      <section class="creator-access-card" aria-labelledby="creatorAccessTitle">
+        <h3 id="creatorAccessTitle">Código de criador</h3>
+        <p>Recebeu um convite da Selo Cavalcanti? Ative seu código para liberar acesso integral às obras e aos próximos lançamentos.</p>
+        <label class="auth-label" for="creatorCodeInput">Seu código</label>
+        <input class="auth-input" id="creatorCodeInput" maxlength="32" autocomplete="off" placeholder="Ex.: ANA-SOUZA">
+        <button class="auth-primary" id="creatorCodeRedeem" type="button">Ativar acesso</button>
+        <p class="auth-message" id="creatorCodeMessage" role="status" aria-live="polite"></p>
+      </section>
       <label class="auth-label" for="profileName">Nome de exibição</label>
       <input class="auth-input" id="profileName" maxlength="60" placeholder="Como quer ser chamado?">
       <label class="auth-label" for="profileReaderType">Tipo de leitor</label>
@@ -982,6 +990,13 @@ async function loadMembershipStatus(session){
    return;
   }
   if(membershipLink)membershipLink.hidden=false;
+  if(data.isCreatorPartner){
+   setMark('✦','premium');
+   seal.textContent='CRIADOR PARCEIRO · ACESSO TOTAL';
+   detail.textContent='Acesso integral às obras e aos próximos lançamentos liberado'+(data.creatorName?' para '+data.creatorName:'')+'.';
+   if(membershipLink)membershipLink.hidden=true;
+   return;
+  }
   if(data.active){
    const plan=String(data.plan||'').trim(),normalized=plan.toLowerCase();
    const tier=normalized.includes('premium')?'premium':(normalized.includes('plus')?'plus':'essential');
@@ -1056,6 +1071,21 @@ document.getElementById('authSignIn').addEventListener('click',async()=>{if(!aut
 document.getElementById('authGoogle').addEventListener('click',async()=>{if(!authClient)return showAuthMessage('A conexão com o Supabase ainda não está disponível.');showAuthMessage('Conectando ao Google…');try{const {error}=await authClient.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.origin+'/'}});if(error)showAuthMessage('Não foi possível iniciar o login Google: '+error.message)}catch(error){showAuthMessage('Falha ao iniciar o login Google. Tente novamente em instantes.')}});
 document.getElementById('authForgot').addEventListener('click',async()=>{if(!authClient)return showAuthMessage('A configuração das contas ainda não foi concluída.');const email=document.getElementById('authEmail').value.trim();if(!email)return showAuthMessage('Digite seu e-mail primeiro.');const {error}=await authClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+'/redefinir-senha.html'});showAuthMessage(error?'Não foi possível enviar o e-mail de recuperação.':'Se o endereço estiver cadastrado, você receberá um link para redefinir a senha.')});
 document.getElementById('authLogout').addEventListener('click',async()=>{if(authClient)await authClient.auth.signOut();renderAuthSession(null);showAuthMessage('Você saiu da sua conta.')});
+document.getElementById('creatorCodeRedeem').addEventListener('click',async()=>{
+ const button=document.getElementById('creatorCodeRedeem'),message=document.getElementById('creatorCodeMessage'),code=document.getElementById('creatorCodeInput').value.trim();
+ if(!currentReaderSession?.access_token){message.textContent='Entre na sua conta para ativar o código.';return}
+ if(!code){message.textContent='Digite o código recebido.';return}
+ button.disabled=true;message.textContent='Validando código...';
+ try{
+  const response=await fetch('/api/creator/redeem',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+currentReaderSession.access_token},body:JSON.stringify({code})});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||'Não foi possível ativar o código.');
+  document.getElementById('creatorCodeInput').value='';
+  message.textContent='Código ativado! Seu acesso integral já está liberado.';
+  await loadMembershipStatus(currentReaderSession);
+ }catch(error){message.textContent=error.message}
+ finally{button.disabled=false}
+});
 setupReaderAuth();
 
 const menu=document.getElementById('menu'),nav=document.getElementById('nav');
