@@ -1150,12 +1150,12 @@ function renderCoverStack(swapRoles=false){
  const romance=publicationIndex===1,suspense=publicationIndex===2,oneCover=romance||suspense;
  const total=oneCover?1:seloCovers.length;
  const front=romance?{title:'Antes Que Você Fosse Embora',url:'/api/romance-public-image/cover'}:suspense?{title:'A Menina do Outro Lado',url:suspenseWorld.coverUrl||'',fallback:'A MENINA<br>DO OUTRO LADO'}:(total?seloCovers[activeCover%total]:null);
- const back=oneCover?null:(total>1?seloCovers[(activeCover+1)%total]:null);
- backCard.hidden=oneCover||!back;
+ const back=oneCover?front:(total>1?seloCovers[(activeCover+1)%total]:null);
+ backCard.hidden=!back;
  fillCover(frontCard,front,1);if(!backCard.hidden)fillCover(backCard,back,2);
  const href=publications[publicationIndex].href;
  [frontCard,backCard].forEach(card=>{card.href=href;card.setAttribute('aria-label','Abrir '+publications[publicationIndex].title)});
- frontCard.className='cover-card front'+(suspense?' is-physical-book':'');backCard.className='cover-card back';
+ frontCard.className='cover-card front';backCard.className='cover-card back';
  document.getElementById('prevCovers').disabled=publications.length<2;
  document.getElementById('nextCovers').disabled=publications.length<2;
  document.getElementById('coverCount').textContent=oneCover?String(publicationIndex+1).padStart(2,'0')+' / '+String(publications.length).padStart(2,'0'):(total?String(activeCover+1).padStart(2,'0')+' / '+String(total).padStart(2,'0'):'01 / 01');
