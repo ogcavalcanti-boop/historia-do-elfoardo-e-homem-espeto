@@ -1,4 +1,4 @@
-import { authenticateReader, billingKeyPrefix, emailEntitlementKey, json } from "./_shared.js";
+import { authenticateReader, billingKeyPrefix, emailEntitlementKey, getCreatorPartnerAccess, json } from "./_shared.js";
 
 const CEO_EMAIL = "og.cavalcanti@gmail.com";
 
@@ -17,6 +17,7 @@ export async function onRequestGet({ request, env }) {
     });
   }
 
+  const creatorAccess = await getCreatorPartnerAccess(env, user, request);
   const prefix = billingKeyPrefix(env, request);
   let entitlement = await env.COMICS_IMAGES.get(prefix + "entitlement:" + user.id, "json").catch(() => null);
   if (!entitlement && user.email) {
@@ -30,6 +31,9 @@ export async function onRequestGet({ request, env }) {
     isCEO: false,
     plan: active ? entitlement.planName : null,
     activeUntil: active ? entitlement.activeUntil : null,
-    paymentMethod: active ? entitlement.method : null
+    paymentMethod: active ? entitlement.method : null,
+    isCreatorPartner: !!creatorAccess,
+    creatorName: creatorAccess?.creatorName || null,
+    creatorCode: creatorAccess?.code || null
   });
 }
