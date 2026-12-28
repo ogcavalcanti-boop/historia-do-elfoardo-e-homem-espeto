@@ -1055,8 +1055,8 @@ const menu=document.getElementById('menu'),nav=document.getElementById('nav');
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});
 const puller=document.getElementById('universePuller');
 let pullerRotation=null,pullerIndex=0,pullerPaused=false;
-const pullerWorks=[
- {title:'Elfoardo & Homem Espeto',href:'/universos/taboas-city/',alt:'Capa de Elfoardo e Homem Espeto',kind:'city'},
+const pinnedLastWork={title:'Elfoardo & Homem Espeto',href:'/universos/taboas-city/',alt:'Capa de Elfoardo e Homem Espeto',kind:'city'};
+const rotatingBooks=[
  {title:'Antes Que Você Fosse Embora',href:'/universos/antes-que-voce-fosse-embora/',src:'/api/romance-public-image/cover',alt:'Capa de Antes Que Você Fosse Embora'},
  {title:'A Menina do Outro Lado',href:'/universos/a-menina-do-outro-lado/',alt:'Capa de A Menina do Outro Lado',kind:'suspense'}
 ];
@@ -1071,8 +1071,9 @@ function pullerImage(work){
  return work.src||'';
 }
 function paintPuller(){
+ const visibleWorks=[pinnedLastWork,rotatingBooks[pullerIndex],rotatingBooks[(pullerIndex+1)%rotatingBooks.length]];
  pullerCards.forEach((card,position)=>{
-  const work=pullerWorks[(pullerIndex+position)%pullerWorks.length],image=pullerImage(work);
+  const work=visibleWorks[position],image=pullerImage(work);
   card.href=work.href;card.setAttribute('aria-label','Abrir '+work.title);
   card.innerHTML=image?'<img src="'+image+'" alt="'+work.alt+'" loading="eager">':'<span class="puller-cover-fallback">'+(work.kind==='suspense'?'A MENINA<br>DO OUTRO LADO':work.kind==='city'?'ELFOARDO &amp;<br>HOMEM ESPETO':'ANTES QUE VOCÊ<br>FOSSE EMBORA')+'</span>';
   card.dataset.work=work.title;
@@ -1080,7 +1081,7 @@ function paintPuller(){
  });
 }
 function rotatePuller(direction=1){
- pullerIndex=(pullerIndex+direction+pullerWorks.length)%pullerWorks.length;
+ pullerIndex=(pullerIndex+direction+rotatingBooks.length)%rotatingBooks.length;
  puller.classList.add('is-rotating');
  paintPuller();
  window.setTimeout(()=>puller.classList.remove('is-rotating'),1050);
@@ -1088,7 +1089,7 @@ function rotatePuller(direction=1){
 function startPullerRotation(){
  clearInterval(pullerRotation);
  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!pullerPaused)
-  pullerRotation=setInterval(rotatePuller,3900);
+  pullerRotation=setInterval(rotatePuller,5200);
 }
 puller.addEventListener('mouseenter',()=>{pullerPaused=true;clearInterval(pullerRotation)});
 puller.addEventListener('mouseleave',()=>{pullerPaused=false;startPullerRotation()});
