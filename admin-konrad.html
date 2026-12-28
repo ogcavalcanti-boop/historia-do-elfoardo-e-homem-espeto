@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2a0b12">
+<title>Manuscrito · As Fitas de Konrad Weiss · Selo Cavalcanti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#3a111b;--wine2:#762d3b;--paper:#f4ecdf;--panel:#fffaf3;--ink:#32151b;--muted:#806c68;--line:#762d3b25;--gold:#b78d58}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f5eee4,#eee1d4);color:var(--ink);font:14px "DM Sans",sans-serif}
+header{height:66px;background:var(--wine);color:#f7eee2;display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 1440px)/2));gap:14px}
+.brand{font-size:11px;font-weight:700;letter-spacing:.2em}.links{display:flex;gap:18px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#dfcfc5}
+a{color:inherit;text-decoration:none}.wrap{width:min(1440px,calc(100% - 36px));margin:30px auto 70px}
+.login{max-width:460px;margin:9vh auto;background:var(--panel);border:1px solid var(--line);padding:30px;box-shadow:0 18px 55px #32151b12}
+.eyebrow{font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--wine2)}
+h1{font:600 clamp(34px,5vw,54px)/1.08 "Playfair Display";margin:12px 0 10px;color:var(--wine)}
+h2{font:600 24px "Playfair Display";margin:0 0 8px;color:var(--wine)}
+p{color:var(--muted);line-height:1.75}.field{display:grid;gap:7px;margin:18px 0}.field label,.editor-label{font-size:9px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--wine2)}
+input,textarea{font:14px "DM Sans";color:var(--ink);background:#fff;border:1px solid #762d3b40;border-radius:5px;padding:12px;width:100%;min-width:0}
+input:focus,textarea:focus{outline:2px solid #b78d58;outline-offset:1px}
+button{font:700 10px "DM Sans";letter-spacing:.1em;text-transform:uppercase;border:0;border-radius:4px;padding:12px 16px;background:var(--wine2);color:#fff;cursor:pointer}
+button.secondary{background:transparent;border:1px solid #762d3b55;color:var(--wine)}button:disabled{opacity:.5;cursor:wait}
+.status{font-size:11px;color:var(--muted);min-height:18px;margin-top:10px}.bad{color:#a33d48}.good{color:#36724c}
+.hidden{display:none!important}.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:18px;align-items:start}
+.side,.main{background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 36px #32151b0a}
+.side{padding:18px;position:sticky;top:16px}.side h2{font-size:19px}.chapter-list{display:grid;gap:6px;margin:14px 0;max-height:62vh;overflow:auto}
+.chapter{display:flex;align-items:center;gap:8px;text-align:left;width:100%;background:#f6eee4;color:#5b4545;border:1px solid #762d3b20;letter-spacing:0;text-transform:none;font-size:11px;padding:10px}
+.chapter.active{background:#762d3b;color:white}.chapter small{opacity:.7}.main{padding:clamp(18px,3vw,32px);min-width:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}.pill{padding:7px 10px;border:1px solid var(--line);border-radius:30px;color:var(--wine2);font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}.toolbar .spacer{flex:1}
+#chapterTitle{font:600 24px "Playfair Display";margin:16px 0}
+#chapterText{min-height:58vh;resize:vertical;font:15px/1.9 Georgia,serif;padding:20px;background:#fffdf9;border-color:#dfd0c2}
+#premise,#notes{min-height:115px;line-height:1.7}
+.editor-foot{font-size:10px;color:#887773;line-height:1.7;border-top:1px solid var(--line);padding-top:14px;margin-top:18px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static}.chapter-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:250px}.main{padding:16px}}
+@media(max-width:520px){header{height:auto;min-height:62px;padding:12px 14px;align-items:flex-start;flex-direction:column}.links{width:100%;justify-content:space-between}.wrap{width:calc(100% - 20px);margin:16px auto 40px}.chapter-list{grid-template-columns:1fr 1fr}.toolbar button{flex:1}#chapterText{min-height:52vh;padding:14px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/admin-selo.html">SELO CAVALCANTI · EDITORIAL</a><div class="links"><a href="/admin-selo.html">← Painel editorial</a><a href="/">Site</a></div></header>
+<main class="wrap">
+<section id="loginPanel" class="login">
+<div class="eyebrow">Área privada · manuscrito inédito</div>
+<h1>As Fitas de<br>Konrad Weiss</h1>
+<p>Este espaço é exclusivo para edição e revisão. O manuscrito não aparece no catálogo nem é acessível aos leitores.</p>
+<div class="field"><label for="password">Senha do editor</label><input id="password" type="password" autocomplete="current-password" placeholder="Digite a senha"></div>
+<button id="loginBtn">Entrar no manuscrito</button><div id="loginStatus" class="status" role="status"></div>
+</section>
+<section id="editor" class="hidden">
+<div class="eyebrow">Projeto privado · não publicado</div><h1>AS FITAS DE KONRAD WEISS</h1>
+<p>Manuscrito de trabalho. Salve cada capítulo e o projeto; nada aqui é publicado para leitores.</p>
+<div class="meta"><span class="pill">Terror psicológico</span><span class="pill">Found footage</span><span class="pill">Investigação criminal</span><span class="pill">Rascunho privado</span></div>
+<div class="layout">
+<aside class="side">
+<h2>Estrutura do livro</h2><p id="chapterCount">Nenhum capítulo salvo.</p>
+<div class="toolbar"><button id="addChapter">Novo capítulo</button></div>
+<div id="chapterList" class="chapter-list"></div>
+<div class="editor-foot">A ordem desta lista é a ordem de leitura. Use títulos claros e mantenha a cronologia na bíblia editorial.</div>
+</aside>
+<section class="main">
+<div class="toolbar"><button class="secondary" id="projectSettings">Premissa e notas editoriais</button><span class="spacer"></span><button id="saveAll">Salvar projeto</button></div>
+<div id="projectMeta" class="hidden">
+<label class="editor-label" for="premise">Premissa de trabalho</label><textarea id="premise"></textarea>
+<label class="editor-label" for="notes">Notas editoriais e decisões</label><textarea id="notes"></textarea>
+<div class="toolbar"><button class="secondary" id="closeSettings">Fechar notas</button></div>
+</div>
+<div id="chapterEditor">
+<label class="editor-label" for="chapterTitle">Título do capítulo</label><input id="chapterTitle" maxlength="140" placeholder="Ex.: Prólogo — A última cópia">
+<label class="editor-label" for="chapterText">Texto do capítulo</label><textarea id="chapterText" spellcheck="true" placeholder="Escreva aqui. Preserve a voz dos personagens, o ritmo e a continuidade."></textarea>
+<div class="toolbar"><button id="saveChapter">Salvar capítulo</button><button class="secondary" id="deleteChapter">Excluir capítulo</button><span class="spacer"></span><span id="wordCount" class="pill">0 palavras</span></div>
+<div id="saveStatus" class="status" role="status"></div>
+</div>
+</section>
+</div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);let secret="",project=null,activeIndex=-1;
+function status(el,msg,kind=""){el.textContent=msg;el.className="status "+kind}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function api(method="GET",body){const headers={"Authorization":"Bearer "+secret};if(body)headers["Content-Type"]="application/json";const res=await fetch("/api/admin/konrad",{method,headers,body:body?JSON.stringify(body):undefined,cache:"no-store"});const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||"Não foi possível acessar o manuscrito.");return data}
+async function login(){secret=$("password").value;if(!secret){status($("loginStatus"),"Digite a senha do editor.","bad");return}status($("loginStatus"),"Verificando acesso...");try{const data=await api();project=data.project;render();$("loginPanel").classList.add("hidden");$("editor").classList.remove("hidden")}catch(e){secret="";status($("loginStatus"),e.message,"bad")}}
+function render(){const chapters=project.chapters||[];$("chapterCount").textContent=chapters.length+" capítulo(s) no manuscrito";$("chapterList").innerHTML=chapters.length?chapters.map((c,i)=>'<button class="chapter '+(i===activeIndex?"active":"")+'" data-index="'+i+'"><small>'+String(i+1).padStart(2,"0")+'</small><span>'+escapeHtml(c.title||"Sem título")+'</span></button>').join(""):'<div class="status">Nenhum capítulo ainda. Comece pelo prólogo.</div>';document.querySelectorAll("[data-index]").forEach(b=>b.onclick=()=>selectChapter(Number(b.dataset.index)));if(activeIndex>=0&&chapters[activeIndex]){$("chapterTitle").value=chapters[activeIndex].title;$("chapterText").value=chapters[activeIndex].text}else{$("chapterTitle").value="";$("chapterText").value=""}updateWords()}
+function selectChapter(index){if(activeIndex>=0&&project.chapters[activeIndex]){project.chapters[activeIndex].title=$("chapterTitle").value;project.chapters[activeIndex].text=$("chapterText").value}activeIndex=index;render()}
+function updateWords(){$("wordCount").textContent=$("chapterText").value.trim().split(/\s+/).filter(Boolean).length+" palavras"}
+$("chapterText").addEventListener("input",updateWords);
+$("loginBtn").onclick=login;$("password").onkeydown=e=>{if(e.key==="Enter")login()};
+$("addChapter").onclick=()=>{if(activeIndex>=0){project.chapters[activeIndex].title=$("chapterTitle").value;project.chapters[activeIndex].text=$("chapterText").value}project.chapters.push({id:"chapter-"+Date.now(),title:"Novo capítulo",text:""});activeIndex=project.chapters.length-1;render();$("chapterTitle").focus()};
+$("saveChapter").onclick=async()=>{if(activeIndex<0){status($("saveStatus"),"Crie ou selecione um capítulo primeiro.","bad");return}project.chapters[activeIndex].title=$("chapterTitle").value;project.chapters[activeIndex].text=$("chapterText").value;await saveProject()};
+$("saveAll").onclick=async()=>{if(activeIndex>=0){project.chapters[activeIndex].title=$("chapterTitle").value;project.chapters[activeIndex].text=$("chapterText").value}await saveProject()};
+async function saveProject(){const buttons=[$("saveAll"),$("saveChapter")];buttons.forEach(b=>b.disabled=true);status($("saveStatus"),"Salvando no armazenamento privado...");try{const data=await api("PUT",project);project=data.project;render();status($("saveStatus"),"Manuscrito salvo · "+new Date(project.updatedAt).toLocaleString("pt-BR"),"good")}catch(e){status($("saveStatus"),e.message,"bad")}finally{buttons.forEach(b=>b.disabled=false)}}
+$("deleteChapter").onclick=()=>{if(activeIndex<0)return;if(!confirm("Excluir este capítulo do rascunho?"))return;project.chapters.splice(activeIndex,1);activeIndex=Math.min(activeIndex,project.chapters.length-1);render();status($("saveStatus"),"Capítulo removido localmente. Salve o projeto para confirmar.")};
+$("projectSettings").onclick=()=>{$("projectMeta").classList.toggle("hidden");$("chapterEditor").classList.toggle("hidden");$("premise").value=project.premise||"";$("notes").value=project.editorialNotes||""};
+$("closeSettings").onclick=()=>{$("projectMeta").classList.add("hidden");$("chapterEditor").classList.remove("hidden");project.premise=$("premise").value;project.editorialNotes=$("notes").value};
+$("saveAll").addEventListener("click",()=>{if(!$("projectMeta").classList.contains("hidden")){project.premise=$("premise").value;project.editorialNotes=$("notes").value}});
+</script>
+</body></html>
