@@ -1031,7 +1031,6 @@ function paintPuller(){
  });
 }
 function rotatePuller(direction=1){
- if(pullerPaused&&direction===0)return;
  pullerIndex=(pullerIndex+direction+pullerWorks.length)%pullerWorks.length;
  puller.classList.add('is-rotating');
  paintPuller();
