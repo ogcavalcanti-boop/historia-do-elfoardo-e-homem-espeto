@@ -98,8 +98,8 @@ function renderSuspenseReader(data){
   const gate=document.createElement("section");gate.className="reader-paywall";
   const eyebrow=document.createElement("div");eyebrow.className="eyebrow";eyebrow.textContent="O ARQUIVO CONTINUA";
   const title=document.createElement("h2");title.textContent="A história não termina aqui.";
-  const copy=document.createElement("p");copy.textContent="Você chegou ao fim da leitura gratuita. Assine a Selo Cavalcanti para atravessar o restante do mistério e descobrir o que realmente aconteceu do outro lado.";
-  const link=document.createElement("a");link.href="/assinaturas.html?return="+encodeURIComponent("/universos/a-menina-do-outro-lado/");link.textContent="DESBLOQUEAR A LEITURA COMPLETA";
+  const copy=document.createElement("p");copy.textContent="Você chegou ao fim das 10 páginas gratuitas. O restante do livro está disponível a partir da primeira assinatura, no plano Essencial. Assine para continuar lendo e descobrir o que realmente aconteceu do outro lado.";
+  const link=document.createElement("a");link.href="/assinaturas.html?return="+encodeURIComponent("/universos/a-menina-do-outro-lado/");link.textContent="ASSINAR PARA CONTINUAR LENDO";
   gate.append(eyebrow,title,copy,link);readerStack.append(gate);
  }
  byId("readerPageIndicator").textContent="PÁGINA 01 / "+String(readerPages.length).padStart(2,"0");
