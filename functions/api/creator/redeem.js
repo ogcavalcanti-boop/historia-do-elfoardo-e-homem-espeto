@@ -1,5 +1,6 @@
 import { authenticateReader, creatorKeyPrefix, json } from "../billing/_shared.js";
 
+async function rateKey(ip) { const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip)); return Array.from(new Uint8Array(digest).slice(0, 16), byte => byte.toString(16).padStart(2, "0")).join(""); }
 function normalizeCode(value) {
   return String(value || "").trim().toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 32);
 }
@@ -11,9 +12,13 @@ export async function onRequestPost({ request, env }) {
   const code = normalizeCode(body.code);
   if (!code) return json({ error: "Digite o código recebido do criador." }, 400);
   const prefix = creatorKeyPrefix(env, request);
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const attemptsKey = prefix + "attempts:" + await rateKey(ip);
+  const attempts = Number(await env.COMICS_IMAGES.get(attemptsKey) || 0);
+  if (attempts >= 10) return json({ error: "Muitas tentativas. Aguarde 15 minutos antes de tentar novamente." }, 429);
   const key = prefix + "code:" + code;
   const record = await env.COMICS_IMAGES.get(key, "json").catch(() => null);
-  if (!record || record.status !== "active") return json({ error: "Código inválido ou indisponível." }, 404);
+  if (!record || record.status !== "active") { await env.COMICS_IMAGES.put(attemptsKey, String(attempts + 1), { expirationTtl: 900 }); return json({ error: "Código inválido ou indisponível." }, 404); }
   if (record.redeemedBy && record.redeemedBy !== user.id) return json({ error: "Este código já foi ativado em outra conta." }, 409);
   const existing = await env.COMICS_IMAGES.get(prefix + "access:" + user.id, "json").catch(() => null);
   if (existing?.code && existing.code !== code) return json({ error: "Sua conta já possui um código de parceria ativo." }, 409);
