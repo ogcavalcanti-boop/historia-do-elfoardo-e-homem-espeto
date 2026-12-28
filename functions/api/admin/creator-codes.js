@@ -33,8 +33,12 @@ export async function onRequestPost({ request, env }) {
   if (!env.COMICS_IMAGES) return json({ error: "Armazenamento indisponível." }, 503);
   let body; try { body = await request.json(); } catch { return json({ error: "Dados inválidos." }, 400); }
   const creatorName = clean(body.creatorName, 80);
-  const code = normalizeCode(body.code || creatorName);
-  if (!creatorName || !code || !/[A-Z0-9]/.test(code)) return json({ error: "Informe o nome do criador e um código válido." }, 400);
+  const baseCode = normalizeCode(body.code || creatorName);
+  if (!creatorName || !baseCode || !/[A-Z0-9]/.test(baseCode)) return json({ error: "Informe o nome do criador e um código válido." }, 400);
+  const random = new Uint8Array(3);
+  crypto.getRandomValues(random);
+  const suffix = Array.from(random, byte => byte.toString(16).padStart(2, "0")).join("").toUpperCase();
+  const code = baseCode.slice(0, 25) + "-" + suffix;
   const p = prefix(request, env);
   const key = p + "code:" + code;
   if (await env.COMICS_IMAGES.get(key)) return json({ error: "Esse código já existe. Escolha outro nome ou acrescente um identificador." }, 409);
