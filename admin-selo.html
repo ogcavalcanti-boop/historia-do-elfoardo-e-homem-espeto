@@ -285,8 +285,7 @@ h1{color:var(--wine-deep)}.lead{color:var(--muted)}
  <article class="asset">
   <h3>Imagem do livro</h3>
   <div class="preview featured-admin-preview" id="featuredBookPreview"><span>Nenhuma foto enviada</span></div>
-  <label for="featuredBookFile">Enviar fotografia do livro</label>
-  <input id="featuredBookFile" type="file" accept="image/png,image/jpeg,image/webp">
+  <label for="featuredBookPublication">Livro que receberá a fotografia</label><select id="featuredBookPublication"><option value="antes-que-voce-fosse-embora">Antes Que Você Fosse Embora</option><option value="a-menina-do-outro-lado">A Menina do Outro Lado</option><option value="elfoardo-homem-espeto">Elfoardo &amp; Homem Espeto</option></select><label for="featuredBookFile">Enviar fotografia exclusiva deste livro</label><input id="featuredBookFile" type="file" accept="image/png,image/jpeg,image/webp">
   <p class="hint">Prefira uma foto vertical, com o livro físico inteiro visível e fundo limpo. PNG, JPG ou WEBP de até 20 MB.</p>
   <div class="row"><button class="btn" id="featuredBookUpload" type="button">Enviar foto</button><button class="btn secondary" id="featuredBookRemove" type="button">Remover foto</button></div>
   <div class="status" id="featuredBookUploadStatus" role="status" aria-live="polite"></div>
@@ -297,10 +296,10 @@ h1{color:var(--wine-deep)}.lead{color:var(--muted)}
    <label>Cor de fundo<input id="featuredBookBg" type="color" value="#351019"></label>
    <label>Cor do título<input id="featuredBookTitleColor" type="color" value="#f3eadc"></label>
    <label>Altura do bloco (px)<input id="featuredBookHeight" type="number" min="260" max="900" value="480"></label>
-   <label>Espaçamento interno (px)<input id="featuredBookPadding" type="number" min="8" max="80" value="28"></label>
-   <label>Largura da imagem (%)<input id="featuredBookWidth" type="number" min="25" max="100" value="78"></label>
-   <label>Altura da imagem (%)<input id="featuredBookImageHeight" type="number" min="30" max="100" value="82"></label>
-   <label>Enquadramento<select id="featuredBookFit"><option value="contain">Mostrar imagem inteira</option><option value="cover">Preencher o espaço</option></select></label>
+   
+   
+   
+   <label>Enquadramento<select id="featuredBookFit"><option value="cover">Preencher o quadrado inteiro</option><option value="contain">Mostrar imagem inteira</option></select></label>
    <label>Posição vertical<select id="featuredBookPosition"><option value="center">Centro</option><option value="top">Topo</option><option value="bottom">Base</option></select></label>
   </div>
   <div class="featured-live-preview" id="featuredBookLivePreview"><strong>LIVRO EM DESTAQUE · CAPA</strong><div id="featuredBookLiveImage">Prévia da fotografia</div></div>
@@ -518,35 +517,38 @@ function filterCovers(){const term=($('coverSearch')?.value||'').trim().toLocale
 $('coverSearch').addEventListener('input',filterCovers);
 $('publicationForm').addEventListener('submit',async event=>{event.preventDefault();const title=$('pubTitle').value.trim(),universe=$('pubUniverse').value.trim(),href=$('pubHref').value.trim(),description=$('pubDescription').value.trim();let cover=$('pubCover').value.trim();if(!href.startsWith('/')||href.startsWith('//')){status($('pubStatus'),'Use um caminho interno começando com /.','bad');return}const file=$('pubCoverFile').files[0];if(file){const form=new FormData();form.append('file',file);form.append('issue','Capas do catálogo Selo Cavalcanti');form.append('page','cover');form.append('title',title);form.append('chapter','1');form.append('imageType','selo-publication-cover');try{status($('pubStatus'),'Enviando capa...');const uploaded=await api('/api/admin/upload',{method:'POST',body:form});cover=uploaded.url}catch(error){status($('pubStatus'),error.message,'bad');return}}const previous=[...publications];publications.push({title,universe,href,cover,description});const saved=await savePublications(previous);if(saved)$('publicationForm').reset()});
 
-let featuredBookConfig={imageUrl:"",background:"#351019",titleColor:"#f3eadc",height:480,padding:28,imageWidth:78,imageHeight:82,fit:"contain",position:"center"};
+let featuredBookConfigs={},featuredBookConfig={imageUrl:"",background:"#351019",titleColor:"#f3eadc",height:480,fit:"cover",position:"center"};
+function selectedFeaturedPublication(){return $("featuredBookPublication").value}
+function loadSelectedFeaturedBook(){featuredBookConfig={...(featuredBookConfigs[selectedFeaturedPublication()]||{})};loadFeaturedBookControls()}
 function paintFeaturedBookPreview(){
- const bg=$("featuredBookBg").value,color=$("featuredBookTitleColor").value,width=$("featuredBookWidth").value,height=$("featuredBookImageHeight").value;
- const box=$("featuredBookLivePreview");box.style.setProperty("--featured-bg",bg);box.style.setProperty("--featured-title",color);box.style.setProperty("--featured-width",width+"%");box.style.setProperty("--featured-image-height",Math.max(90,Math.min(260,Number(height)*2.1))+"px");
+ const bg=$("featuredBookBg").value,color=$("featuredBookTitleColor").value;
+ const box=$("featuredBookLivePreview");box.style.setProperty("--featured-bg",bg);box.style.setProperty("--featured-title",color);
  const host=$("featuredBookLiveImage");host.innerHTML=featuredBookConfig.imageUrl?'<img src="'+escapeHtml(featuredBookConfig.imageUrl)+'" alt="Prévia da foto do livro">':"Prévia da fotografia";
 }
 function loadFeaturedBookControls(){
  $("featuredBookBg").value=featuredBookConfig.background||"#351019";$("featuredBookTitleColor").value=featuredBookConfig.titleColor||"#f3eadc";
- $("featuredBookHeight").value=featuredBookConfig.height||480;$("featuredBookPadding").value=featuredBookConfig.padding||28;
- $("featuredBookWidth").value=featuredBookConfig.imageWidth||78;$("featuredBookImageHeight").value=featuredBookConfig.imageHeight||82;
+ $("featuredBookHeight").value=featuredBookConfig.height||480;
+ 
  $("featuredBookFit").value=featuredBookConfig.fit||"contain";$("featuredBookPosition").value=featuredBookConfig.position||"center";
  $("featuredBookPreview").innerHTML=featuredBookConfig.imageUrl?'<img src="'+escapeHtml(featuredBookConfig.imageUrl)+'" alt="Foto atual do livro">':"<span>Nenhuma foto enviada</span>";
  $("featuredBookRemove").disabled=!featuredBookConfig.imageUrl;paintFeaturedBookPreview();
 }
-async function loadFeaturedBook(){try{const data=await api("/api/admin/featured-book");featuredBookConfig={...featuredBookConfig,...(data.config||{})}}catch(error){featuredBookConfig={...featuredBookConfig}}loadFeaturedBookControls()}
-["featuredBookBg","featuredBookTitleColor","featuredBookWidth","featuredBookImageHeight"].forEach(id=>$(id).addEventListener("input",paintFeaturedBookPreview));
+async function loadFeaturedBook(){try{const data=await api("/api/admin/featured-book");featuredBookConfigs=data.configs||{}}catch(error){featuredBookConfigs={}}loadSelectedFeaturedBook()}
+$("featuredBookPublication").addEventListener("change",loadSelectedFeaturedBook);
+["featuredBookBg","featuredBookTitleColor"].forEach(id=>$(id).addEventListener("input",paintFeaturedBookPreview));
 $("featuredBookUpload").addEventListener("click",async()=>{
  const file=$("featuredBookFile").files[0],button=$("featuredBookUpload");if(!file){status($("featuredBookUploadStatus"),"Escolha uma fotografia primeiro.","bad");return}
  button.disabled=true;status($("featuredBookUploadStatus"),"Enviando fotografia...");
- try{const form=new FormData();form.append("file",file);form.append("issue","Homepage Selo Cavalcanti");form.append("page","destaque");form.append("title","Fotografia realista do livro em destaque");form.append("chapter","1");form.append("imageType","featured-book-photo");const uploaded=await api("/api/admin/upload",{method:"POST",body:form});featuredBookConfig.imageUrl=uploaded.url;await saveFeaturedBook(false);$("featuredBookFile").value="";loadFeaturedBookControls();status($("featuredBookUploadStatus"),"Fotografia enviada e salva.","good")}
+ try{const form=new FormData();form.append("file",file);form.append("issue","Homepage Selo Cavalcanti");form.append("page",selectedFeaturedPublication());form.append("title","Fotografia de "+selectedFeaturedPublication());form.append("chapter","1");form.append("imageType","featured-book-photo");const uploaded=await api("/api/admin/upload",{method:"POST",body:form});featuredBookConfig.imageUrl=uploaded.url;await saveFeaturedBook(false);$("featuredBookFile").value="";loadFeaturedBookControls();status($("featuredBookUploadStatus"),"Fotografia enviada e salva.","good")}
  catch(error){status($("featuredBookUploadStatus"),error.message,"bad")}finally{button.disabled=false}
 });
 async function saveFeaturedBook(show=true){
- const config={...featuredBookConfig,background:$("featuredBookBg").value,titleColor:$("featuredBookTitleColor").value,height:Math.max(260,Math.min(900,Number($("featuredBookHeight").value)||480)),padding:Math.max(8,Math.min(80,Number($("featuredBookPadding").value)||28)),imageWidth:Math.max(25,Math.min(100,Number($("featuredBookWidth").value)||78)),imageHeight:Math.max(30,Math.min(100,Number($("featuredBookImageHeight").value)||82)),fit:$("featuredBookFit").value,position:$("featuredBookPosition").value};
- const data=await api("/api/admin/featured-book",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({config})});featuredBookConfig=data.config||config;loadFeaturedBookControls();if(show)status($("featuredBookSaveStatus"),"Aparência salva e publicada na homepage.","good");
+ const config={...featuredBookConfig,background:$("featuredBookBg").value,titleColor:$("featuredBookTitleColor").value,height:Math.max(260,Math.min(900,Number($("featuredBookHeight").value)||480)),fit:$("featuredBookFit").value,position:$("featuredBookPosition").value};
+ const data=await api("/api/admin/featured-book",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({publication:selectedFeaturedPublication(),config})});featuredBookConfig=data.config||config;featuredBookConfigs[selectedFeaturedPublication()]=featuredBookConfig;loadFeaturedBookControls();if(show)status($("featuredBookSaveStatus"),"Aparência salva e publicada na homepage.","good");
 }
 $("featuredBookSave").addEventListener("click",async()=>{const b=$("featuredBookSave");b.disabled=true;status($("featuredBookSaveStatus"),"Salvando aparência...");try{await saveFeaturedBook()}catch(error){status($("featuredBookSaveStatus"),error.message,"bad")}finally{b.disabled=false}});
 $("featuredBookRemove").addEventListener("click",async()=>{featuredBookConfig.imageUrl="";try{await saveFeaturedBook(false);status($("featuredBookUploadStatus"),"Foto removida do destaque.","good")}catch(error){status($("featuredBookUploadStatus"),error.message,"bad")}});
-$("featuredBookReset").addEventListener("click",()=>{featuredBookConfig={...featuredBookConfig,background:"#351019",titleColor:"#f3eadc",height:480,padding:28,imageWidth:78,imageHeight:82,fit:"contain",position:"center"};loadFeaturedBookControls();status($("featuredBookSaveStatus"),"Padrão restaurado na prévia. Salve para publicar.")});
+$("featuredBookReset").addEventListener("click",()=>{featuredBookConfig={...featuredBookConfig,background:"#351019",titleColor:"#f3eadc",height:480,fit:"cover",position:"center"};loadFeaturedBookControls();status($("featuredBookSaveStatus"),"Padrão restaurado na prévia. Salve para publicar.")});
 async function loadItems(){const data=await api("/api/admin/list");items=data.items||[];render()}
 function bindPreview(inputId,previewId,label){$(inputId).addEventListener('change',()=>{const file=$(inputId).files[0];if(!file)return;if(!['image/png','image/jpeg','image/webp'].includes(file.type)){status($(previewId).parentElement.querySelector('.status')||$('heroStatus'),'Formato inválido. Use PNG, JPG ou WEBP.','bad');return}const reader=new FileReader();reader.onload=()=>{$(previewId).innerHTML='<img src="'+reader.result+'" alt="Prévia de '+label+'">'};reader.readAsDataURL(file)})}
 bindPreview('heroFile','heroPreview','arte de abertura');bindPreview('pullerFile','pullerPreview','puxador');bindPreview('cityFile','cityPreview','cenário de Taboas City');
