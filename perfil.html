@@ -143,7 +143,8 @@ async function load(){
  $('planShort').textContent=billing.isCEO?'CEO':billing.isCreatorPartner?'Criador':billing.active?(billing.plan||'Ativo'):'Gratuito';
  $('membershipName').textContent=billing.isCEO?'Selo Oficial · Editora':billing.isCreatorPartner?'Criador Parceiro':billing.active?(billing.plan||'Assinatura ativa'):'Leitor gratuito';
  $('membershipState').textContent=billing.isCEO?'Acesso total':billing.isCreatorPartner?'Acesso total':billing.active?'Ativa':'Sem assinatura ativa';
- const activePlan=plans.find(p=>String(p.name||'').toLowerCase()===String(billing.plan||'').toLowerCase()||String(p.id||'').toLowerCase()===String(billing.plan||'').toLowerCase());
+ const normalizePlan=value=>String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/plus/g,'intermediario').trim();
+ const activePlan=plans.find(p=>normalizePlan(p.name)===normalizePlan(billing.plan)||String(p.id||'').toLowerCase()===String(billing.plan||'').toLowerCase());
  const price=activePlan?.priceCents?new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(activePlan.priceCents/100):'';
  const period=activePlan?.interval==='MONTHLY'?' por mês':activePlan?.interval==='YEARLY'?' por ano':'';
  const paymentLabel=billing.paymentMethod?String(billing.paymentMethod).toUpperCase():null;
