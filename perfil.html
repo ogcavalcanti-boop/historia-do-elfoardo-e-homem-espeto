@@ -62,13 +62,14 @@ function renderBooks(publications,images){
 function renderBenefits(){
  const host=$('benefitGrid');host.innerHTML='';
  const items=[];
+ const currentPlan=plans.find(p=>String(p.name||'').toLowerCase()===String(billing?.plan||'').toLowerCase());
  if(billing?.isCEO)items.push(['Acesso editorial total','Conta oficial com acesso integral aos conteúdos e benefícios de todos os planos.']);
  else if(billing?.isCreatorPartner)items.push(['Acesso de Criador Parceiro','Acesso integral às obras participantes e aos próximos lançamentos.']);
  else if(billing?.active){
   const plan=String(billing.plan||'').toLowerCase();
-  items.push(['Leitura para assinantes','Acesso às obras destinadas a assinantes enquanto a assinatura estiver ativa.']);
-  if(plan.includes('plus')||plan.includes('premium'))items.push(['Benefícios adicionais do plano','Consulte a página de assinaturas para os itens vigentes e as condições atuais.']);
-  if(plan.includes('premium'))items.push(['Categoria Premium','Seu plano Premium está ativo. O Clube Editorial aparecerá aqui quando houver conteúdo publicado.']);
+  const features=currentPlan?.features||['Acesso às obras destinadas a assinantes enquanto a assinatura estiver ativa.'];
+  for(const feature of features)items.push(['Benefício do plano',feature]);
+  if(plan.includes('premium'))items.push(['Clube Editorial','Seu plano Premium está ativo. Os conteúdos do Clube aparecerão aqui quando forem publicados.']);
  }else items.push(['Leitura gratuita','Você pode acessar as obras e capítulos disponibilizados gratuitamente no catálogo.']);
  for(const [name,desc] of items){const el=document.createElement('article');el.className='detail';const h=document.createElement('h3');h.textContent=name;const p=document.createElement('p');p.textContent=desc;el.append(h,p);host.appendChild(el)}
 }
@@ -95,6 +96,7 @@ async function load(){
  $('membershipText').textContent=billing.isCEO?'Conta oficial da editora, com acesso a todos os conteúdos.':billing.isCreatorPartner?'Seu convite de Criador Parceiro está ativo.':billing.active?'Sua assinatura está ativa'+(billing.activeUntil?' até '+new Date(billing.activeUntil).toLocaleDateString('pt-BR'):'')+'.':'Você está no acesso gratuito. Consulte os planos para conhecer as opções de assinatura.';
  if(billing.isCEO||billing.isCreatorPartner)$('plansLink').hidden=true;
  if(billing.isCEO||billing.isCreatorPartner||billing.active)$('readCount').textContent='—';else $('readCount').textContent='—';
+ plans=plansResult.plans||[];
  renderBooks(pubResult.publications||[],imagesResult.items||[]);
  renderBenefits();
  if(String(billing.plan||'').toLowerCase().includes('premium')||billing.isCEO)$('clube').hidden=false;
