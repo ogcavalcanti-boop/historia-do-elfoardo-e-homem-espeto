@@ -1242,7 +1242,7 @@ function renderPublication(){
  const scene=document.getElementById('universeScene');scene.style.backgroundImage=publicationIndex===1?'linear-gradient(145deg,#49383cbb,#21171be8),url("/api/romance-public-image/background")':publicationIndex===2?(suspenseWorld.backgroundUrl?'linear-gradient(145deg,#101116c9,#171018a8),url("'+suspenseWorld.backgroundUrl+'")':'linear-gradient(145deg,#28232b,#111318)'):(cityBackgroundUrl?'linear-gradient(145deg,#241b20a8,#241b2080),url("'+cityBackgroundUrl+'")':'');
  scene.style.backgroundColor=publicationIndex===1?'#49383c':publicationIndex===2?'#171318':'#6b303c';
  scene.style.backgroundSize='cover';scene.style.backgroundPosition='center';scene.style.backgroundRepeat='no-repeat';
- activeCover=0;renderCoverStack();
+ activeCover=0;renderCoverStack();if(featuredBookConfig?.imageUrl)applyFeaturedBookConfig(featuredBookConfig);
 }
 function stepPublication(direction=1){
  if(publicationAnimating)return;
