@@ -1194,6 +1194,24 @@ function fillCover(card,item,fallbackNumber){
  else{const fallback=item?.fallback||'Elfoardo &amp;<br>Homem Espeto';card.innerHTML='<div class="cover-placeholder">'+fallback+'<small>'+label+'</small></div>'}
  card.setAttribute('aria-label','Abrir '+label);
 }
+
+let featuredBookConfig=null;
+function applyFeaturedBookConfig(config){
+ if(!config)return;const side=document.querySelector("#featuredPublication .covers-side"),stage=document.getElementById("coverStage"),controls=document.querySelector("#featuredPublication .cover-controls"),label=document.getElementById("publicationCoverLabel");
+ if(!side||!stage||!label)return;
+ label.textContent="LIVRO EM DESTAQUE · CAPA";
+ side.style.background=config.background||"#351019";side.style.padding=(Number(config.padding)||28)+"px";
+ side.style.minHeight=(Number(config.height)||480)+"px";label.style.color=config.titleColor||"#f3eadc";
+ if(config.imageUrl){
+  stage.innerHTML='<a class="cover-card front is-physical-book" id="featuredCustomBook" href="'+publications[publicationIndex].href+'" aria-label="Abrir '+publications[publicationIndex].title+'"><img src="'+config.imageUrl+'" alt="Livro em destaque" loading="eager"></a>';
+  stage.style.height=Math.max(180,(Number(config.height)||480)-105)+"px";stage.style.display="grid";stage.style.placeItems="center";
+  const img=stage.querySelector("img");img.style.width=Math.max(25,Math.min(100,Number(config.imageWidth)||78))+"%";img.style.height=Math.max(30,Math.min(100,Number(config.imageHeight)||82))+"%";img.style.objectFit=config.fit==="cover"?"cover":"contain";img.style.objectPosition="center "+(config.position||"center");
+  if(controls)controls.hidden=true;
+ }else{
+  if(controls)controls.hidden=false;stage.style.height="";stage.style.display="";side.style.minHeight="";
+ }
+}
+async function loadFeaturedBookPublic(){try{const r=await fetch("/api/featured-book",{cache:"no-store"});if(!r.ok)return;const data=await r.json();featuredBookConfig=data.config||null;if(featuredBookConfig?.imageUrl)applyFeaturedBookConfig(featuredBookConfig)}catch(error){console.warn("Destaque editorial não carregado:",error)}}
 function renderCoverStack(swapRoles=false){
  if(swapRoles)[frontCard,backCard]=[backCard,frontCard];
  const romance=publicationIndex===1,suspense=publicationIndex===2,oneCover=romance||suspense;
@@ -1304,7 +1322,7 @@ cityBackgroundUrl=city?.url||'';
 const originalHeroCovers=all.filter(x=>x.imageType==='hero-cover');
 seloCovers=originalHeroCovers.length?originalHeroCovers:all.filter(x=>x.imageType==='selo-cover');
 seloCovers.sort((a,b)=>String(a.createdAt||'').localeCompare(String(b.createdAt||'')));
-paintPuller();startPullerRotation();renderCoverStack();renderPublication();renderWorksLibrary();startPublicationRotation();
+paintPuller();startPullerRotation();renderCoverStack();renderPublication();renderWorksLibrary();startPublicationRotation();loadFeaturedBookPublic();
 }).catch(()=>{paintPuller();startPullerRotation();renderCoverStack();renderPublication();renderWorksLibrary();startPublicationRotation()});
 </script>
 <script src="/site-style.js" defer></script>
