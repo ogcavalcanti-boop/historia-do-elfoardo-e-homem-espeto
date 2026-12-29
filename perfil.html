@@ -50,7 +50,7 @@ function renderReading(books){
  const host=$('readingState');host.innerHTML='';
  const completed=progressRows.filter(x=>x.status==='completed').length;
  $('readCount').textContent=String(completed);
- if(!progressRows.length){host.innerHTML='<div class="empty">Você ainda não registrou uma leitura. Na biblioteca abaixo, use “Começar leitura” ou “Marcar como concluído”. As capas exibidas no seu histórico serão as mesmas imagens cadastradas no editor.</div>';return}
+ if(!progressRows.length){host.innerHTML='<div class="empty">Você ainda não registrou nenhuma leitura.</div>';return}
  const grid=document.createElement('div');grid.className='book-grid';
  for(const row of progressRows){
   const book=books.find(x=>x.key===row.publication_key)||{title:row.publication_title,href:row.publication_href,cover:''};
