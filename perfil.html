@@ -36,7 +36,7 @@
 <footer class="footer"><div class="wrap"><strong>SELO CAVALCANTI</strong><span>Uma editora. Muitas formas de contar.</span></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/auth-config.js"></script>
 <script>
-const $=id=>document.getElementById(id);let client=null,user=null,session=null,billing=null,profile=null;
+const $=id=>document.getElementById(id);let client=null,user=null,session=null,billing=null,profile=null,plans=[];
 const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function avatarView(url,name){const host=$('heroAvatar');host.innerHTML='';if(url){const img=document.createElement('img');img.src=url;img.alt='Foto do perfil';host.appendChild(img)}else host.textContent=(name||'L').trim().slice(0,1).toUpperCase()||'L'}
 function titleMatch(a,b){return String(a||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()===String(b||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
