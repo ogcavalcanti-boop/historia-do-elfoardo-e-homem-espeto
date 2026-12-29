@@ -1205,7 +1205,7 @@ function applyFeaturedBookConfig(config){
  if(config.imageUrl){
   stage.innerHTML='<a class="cover-card front is-physical-book" id="featuredCustomBook" href="'+publications[publicationIndex].href+'" aria-label="Abrir '+publications[publicationIndex].title+'"><img src="'+config.imageUrl+'" alt="Livro em destaque" loading="eager"></a>';
   stage.style.height=Math.max(180,(Number(config.height)||480)-105)+"px";stage.style.display="grid";stage.style.placeItems="center";
-  const img=stage.querySelector("img");img.style.width=Math.max(25,Math.min(100,Number(config.imageWidth)||78))+"%";img.style.height=Math.max(30,Math.min(100,Number(config.imageHeight)||82))+"%";img.style.objectFit=config.fit==="cover"?"cover":"contain";img.style.objectPosition="center "+(config.position||"center");
+  const book=stage.querySelector("a");book.style.width=Math.max(25,Math.min(100,Number(config.imageWidth)||78))+"%";book.style.height=Math.max(30,Math.min(100,Number(config.imageHeight)||82))+"%";const img=stage.querySelector("img");img.style.width="100%";img.style.height="100%";img.style.objectFit=config.fit==="cover"?"cover":"contain";img.style.objectPosition="center "+(config.position||"center");
   if(controls)controls.hidden=true;
  }else{
   if(controls)controls.hidden=false;stage.style.height="";stage.style.display="";side.style.minHeight="";
