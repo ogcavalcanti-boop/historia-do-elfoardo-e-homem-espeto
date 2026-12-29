@@ -907,6 +907,7 @@ main > .section:not(.about){
       <button class="auth-forgot" id="authForgot" type="button">Esqueci minha senha</button>
     </div>
     <div class="auth-user" id="authUser" hidden>
+      <a class="auth-primary" href="/perfil.html" style="display:block;text-align:center;text-decoration:none;margin-bottom:16px">Abrir minha área de leitor</a>
       <div class="profile-heading">
         <div class="profile-avatar-wrap">
           <img id="profileAvatarPreview" class="profile-avatar" alt="Foto de perfil" hidden>
@@ -961,7 +962,7 @@ let authClient=null;
 function showAuthMessage(message){authMessage.textContent=message}
 function openAuth(){authOverlay.hidden=false;document.body.style.overflow='hidden';showAuthMessage('');document.getElementById('authEmail').focus()}
 function closeAuth(){authOverlay.hidden=true;document.body.style.overflow=''}
-accountBtn.addEventListener('click',openAuth);
+accountBtn.addEventListener('click',()=>{if(currentReaderUser)window.location.href='/perfil.html';else openAuth()});
 document.getElementById('authClose').addEventListener('click',closeAuth);
 authOverlay.addEventListener('click',event=>{if(event.target===authOverlay)closeAuth()});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!authOverlay.hidden)closeAuth()});
@@ -972,8 +973,8 @@ function renderAuthSession(session){
  const googleButton=document.getElementById('authGoogle'),divider=document.querySelector('.auth-divider'),intro=document.querySelector('.auth-intro'),title=document.getElementById('authTitle');
  [googleButton,divider,intro].forEach(el=>{if(el)el.style.display=user?'none':''});
  if(title)title.textContent=user?'Seu perfil de leitor.':'Entre para acompanhar suas histórias.';
- if(user){document.getElementById('authUserEmail').textContent=user.email||'Conta conectada';loadReaderProfile(user);loadMembershipStatus(session)}
- else{const seal=document.getElementById('membershipSeal'),detail=document.getElementById('membershipDetail');if(seal)seal.textContent='Entre na sua conta';if(detail)detail.textContent='Faça login para consultar sua assinatura.'}
+ if(user){document.getElementById('authUserEmail').textContent=user.email||'Conta conectada';loadReaderProfile(user);loadMembershipStatus(session);if(new URLSearchParams(location.search).get('conta')==='entrar')location.replace('/perfil.html')}
+ else{const seal=document.getElementById('membershipSeal'),detail=document.getElementById('membershipDetail');if(seal)seal.textContent='Entre na sua conta';if(detail)detail.textContent='Faça login para consultar sua assinatura.';if(new URLSearchParams(location.search).get('conta')==='entrar')openAuth()}
 }
 async function loadMembershipStatus(session){
  const seal=document.getElementById('membershipSeal'),detail=document.getElementById('membershipDetail'),mark=document.getElementById('membershipSealMark');
