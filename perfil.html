@@ -36,28 +36,66 @@
 <footer class="footer"><div class="wrap"><strong>SELO CAVALCANTI</strong><span>Uma editora. Muitas formas de contar.</span></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/auth-config.js"></script>
 <script>
-const $=id=>document.getElementById(id);let client=null,user=null,session=null,billing=null,profile=null,plans=[];
+const $=id=>document.getElementById(id);let client=null,user=null,session=null,billing=null,profile=null,plans=[],progressRows=[];
 const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function avatarView(url,name){const host=$('heroAvatar');host.innerHTML='';if(url){const img=document.createElement('img');img.src=url;img.alt='Foto do perfil';host.appendChild(img)}else host.textContent=(name||'L').trim().slice(0,1).toUpperCase()||'L'}
 function titleMatch(a,b){return String(a||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()===String(b||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
+function bookKey(title){return String(title||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+function resolveCover(book,images){
+ let cover=book.cover||'';
+ if(!cover){const match=images.find(x=>titleMatch(x.title,book.title)&&['selo-publication-cover','cover','romance-cover','book-cover'].includes(x.imageType));if(match)cover=match.url}
+ return cover;
+}
+function renderReading(books){
+ const host=$('readingState');host.innerHTML='';
+ const completed=progressRows.filter(x=>x.status==='completed').length;
+ $('readCount').textContent=String(completed);
+ if(!progressRows.length){host.innerHTML='<div class="empty">Você ainda não registrou uma leitura. Na biblioteca abaixo, use “Começar leitura” ou “Marcar como concluído”. As capas exibidas no seu histórico serão as mesmas imagens cadastradas no editor.</div>';return}
+ const grid=document.createElement('div');grid.className='book-grid';
+ for(const row of progressRows){
+  const book=books.find(x=>x.key===row.publication_key)||{title:row.publication_title,href:row.publication_href,cover:''};
+  const card=document.createElement('article');card.className='book';
+  const cover=document.createElement('div');cover.className='book-cover';
+  if(book.cover){const img=document.createElement('img');img.src=book.cover;img.alt='Capa de '+row.publication_title;img.loading='lazy';cover.appendChild(img)}else cover.textContent='Capa não cadastrada';
+  const title=document.createElement('h3');title.textContent=row.publication_title;
+  const status=document.createElement('small');status.textContent=row.status==='completed'?'Leitura concluída':'Em andamento';
+  card.append(cover,title,status);grid.appendChild(card);
+ }
+ host.appendChild(grid);
+}
+async function saveBookProgress(book){
+ const key=book.key,existing=progressRows.find(x=>x.publication_key===key);
+ const nextStatus=existing?.status==='completed'?'reading':existing?.status==='reading'?'completed':'reading';
+ const payload={user_id:user.id,publication_key:key,publication_title:book.title,publication_href:book.href||null,status:nextStatus,updated_at:new Date().toISOString(),completed_at:nextStatus==='completed'?new Date().toISOString():null};
+ const result=await client.from('reader_book_progress').upsert(payload,{onConflict:'user_id,publication_key'});
+ if(result.error)throw result.error;
+ const refreshed=await client.from('reader_book_progress').select('publication_key,publication_title,publication_href,status,started_at,completed_at,updated_at').eq('user_id',user.id).order('updated_at',{ascending:false});
+ if(refreshed.error)throw refreshed.error;
+ progressRows=refreshed.data||[];
+ return nextStatus;
+}
 function renderBooks(publications,images){
  const grid=$('bookGrid'),books=[...publications];
  if(!books.some(p=>titleMatch(p.title,'Antes Que Você Fosse Embora')))books.push({title:'Antes Que Você Fosse Embora',universe:'Romance',href:'/universos/antes-que-voce-fosse-embora/',cover:'/api/romance-public-image/cover'});
- const used=new Set();grid.innerHTML='';
+ const used=new Set(),resolved=[];grid.innerHTML='';
  for(const p of books){
   const title=p.title||'Publicação';if(used.has(title.toLowerCase()))continue;used.add(title.toLowerCase());
-  let cover=p.cover||'';
-  if(!cover){const match=images.find(x=>titleMatch(x.title,title)&&['selo-publication-cover','cover','romance-cover','book-cover'].includes(x.imageType));if(match)cover=match.url}
+  const book={key:bookKey(title),title,href:p.href||'',universe:p.universe||'Publicação Selo Cavalcanti',cover:resolveCover(p,images)};
+  resolved.push(book);
   const card=document.createElement('article');card.className='book';
   const coverBox=document.createElement('div');coverBox.className='book-cover';
-  if(cover){const img=document.createElement('img');img.src=cover;img.alt='Capa de '+title;img.loading='lazy';img.onerror=()=>{img.remove();coverBox.textContent='Capa não disponível no editor'};coverBox.appendChild(img)}else coverBox.textContent='Capa ainda não cadastrada';
-  const h=document.createElement('h3');h.textContent=title;const small=document.createElement('small');small.textContent=p.universe||'Publicação Selo Cavalcanti';
+  if(book.cover){const img=document.createElement('img');img.src=book.cover;img.alt='Capa de '+title;img.loading='lazy';img.onerror=()=>{img.remove();coverBox.textContent='Capa não disponível no editor'};coverBox.appendChild(img)}else coverBox.textContent='Capa ainda não cadastrada';
+  const h=document.createElement('h3');h.textContent=title;const small=document.createElement('small');small.textContent=book.universe;
   card.append(coverBox,h,small);
-  if(p.href&&p.href.startsWith('/')&&!p.href.startsWith('//')){const a=document.createElement('a');a.className='btn';a.href=p.href;a.textContent='Abrir obra';card.appendChild(a)}
-  else if(titleMatch(title,'Antes Que Você Fosse Embora')){const a=document.createElement('a');a.className='btn';a.href='/universos/antes-que-voce-fosse-embora/';a.textContent='Abrir obra';card.appendChild(a)}
-  grid.appendChild(card);
+  const href=book.href&&book.href.startsWith('/')&&!book.href.startsWith('//')?book.href:(titleMatch(title,'Antes Que Você Fosse Embora')?'/universos/antes-que-voce-fosse-embora/':'');
+  if(href){const a=document.createElement('a');a.className='btn';a.href=href;a.textContent='Abrir obra';card.appendChild(a);book.href=href}
+  const record=progressRows.find(x=>x.publication_key===book.key);
+  const action=document.createElement('button');action.className='btn';action.style.marginTop='7px';action.textContent=record?.status==='completed'?'Marcar em andamento':record?.status==='reading'?'Marcar como concluído':'Começar leitura';
+  action.addEventListener('click',async()=>{action.disabled=true;try{await saveBookProgress(book);renderBooks(publications,images)}catch(e){action.textContent='Não foi possível salvar';action.disabled=false}});
+  card.appendChild(action);grid.appendChild(card);
  }
- $('libraryCount').textContent=String(books.length);
+ $('libraryCount').textContent=String(resolved.length);
+ renderReading(resolved);
 }
 function renderBenefits(){
  const host=$('benefitGrid');host.innerHTML='';
@@ -79,12 +117,13 @@ async function load(){
  client=window.supabase.createClient(config.url,config.anonKey);
  const {data,error}=await client.auth.getSession();if(error||!data.session){location.replace('/?conta=entrar');return}
  session=data.session;user=session.user;
- const [profileResult,billResult,pubResult,imagesResult,plansResult]=await Promise.all([
+ const [profileResult,billResult,pubResult,imagesResult,plansResult,progressResult]=await Promise.all([
   client.from('reader_profiles').select('display_name,reader_type,avatar_url').eq('id',user.id).maybeSingle(),
   fetch('/api/billing/status',{headers:{Authorization:'Bearer '+session.access_token},cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
   fetch('/api/publications',{cache:'no-store'}).then(r=>r.ok?r.json():{publications:[]}).catch(()=>({publications:[]})),
   fetch('/api/gallery',{cache:'no-store'}).then(r=>r.ok?r.json():{items:[]}).catch(()=>({items:[]})),
-  fetch('/api/plans',{cache:'no-store'}).then(r=>r.ok?r.json():{plans:[]}).catch(()=>({plans:[]}))
+  fetch('/api/plans',{cache:'no-store'}).then(r=>r.ok?r.json():{plans:[]}).catch(()=>({plans:[]})),
+  client.from('reader_book_progress').select('publication_key,publication_title,publication_href,status,started_at,completed_at,updated_at').eq('user_id',user.id).order('updated_at',{ascending:false})
  ]);
  profile=profileResult.data||{};billing=billResult||{};
  const name=profile.display_name||user.user_metadata?.display_name||user.user_metadata?.full_name||user.email?.split('@')[0]||'Leitor';
