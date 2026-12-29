@@ -50,7 +50,7 @@ function renderReading(books){
  const host=$('readingState');host.innerHTML='';
  const completed=progressRows.filter(x=>x.status==='completed').length;
  $('readCount').textContent=String(completed);
- if(!progressRows.length){host.innerHTML='<div class="empty">Você ainda não registrou nenhuma leitura.</div>';return}
+ if(!progressRows.length){host.innerHTML='<p class="section-intro">Você ainda não registrou nenhuma leitura.</p>';return}
  const grid=document.createElement('div');grid.className='book-grid';
  for(const row of progressRows){
   const book=books.find(x=>x.key===row.publication_key)||{title:row.publication_title,href:row.publication_href,cover:''};
@@ -99,17 +99,28 @@ function renderBooks(publications,images){
 }
 function renderBenefits(){
  const host=$('benefitGrid');host.innerHTML='';
- const items=[];
- const currentPlan=plans.find(p=>String(p.name||'').toLowerCase()===String(billing?.plan||'').toLowerCase());
- if(billing?.isCEO)items.push(['Acesso editorial total','Conta oficial com acesso integral aos conteúdos e benefícios de todos os planos.']);
- else if(billing?.isCreatorPartner)items.push(['Acesso de Criador Parceiro','Acesso integral às obras participantes e aos próximos lançamentos.']);
- else if(billing?.active){
-  const plan=String(billing.plan||'').toLowerCase();
-  const features=currentPlan?.features||['Acesso às obras destinadas a assinantes enquanto a assinatura estiver ativa.'];
-  for(const feature of features)items.push(['Benefício do plano',feature]);
-  if(plan.includes('premium'))items.push(['Clube Editorial','Seu plano Premium está ativo. Os conteúdos do Clube aparecerão aqui quando forem publicados.']);
- }else items.push(['Leitura gratuita','Você pode acessar as obras e capítulos disponibilizados gratuitamente no catálogo.']);
- for(const [name,desc] of items){const el=document.createElement('article');el.className='detail';const h=document.createElement('h3');h.textContent=name;const p=document.createElement('p');p.textContent=desc;el.append(h,p);host.appendChild(el)}
+ const planName=String(billing?.plan||'');
+ const normalized=value=>String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/plus/g,'intermediario').trim();
+ const currentPlan=plans.find(p=>normalized(p.name)===normalized(planName)||String(p.id||'').toLowerCase()===planName.toLowerCase());
+ const add=(name,desc)=>{const el=document.createElement('article');el.className='detail';const h=document.createElement('h3');h.textContent=name;const p=document.createElement('p');p.textContent=desc;el.append(h,p);host.appendChild(el)};
+ if(billing?.isCEO){
+  add('Acesso editorial total','Esta conta tem acesso integral às obras e aos benefícios dos planos da Selo Cavalcanti.');
+  add('Acesso sem cobrança','O acesso editorial está associado à função da conta, não a uma assinatura paga.');
+ }else if(billing?.isCreatorPartner){
+  add('Acesso de Criador Parceiro','Seu convite está ativo. Você tem acesso integral às obras participantes e aos próximos lançamentos.');
+  add('Benefício da parceria','A parceria é gratuita e não exige a contratação de um plano pago.');
+ }else if(billing?.active){
+  add('Leitura integral','Enquanto a assinatura estiver ativa, você tem acesso completo às publicações destinadas a assinantes, conforme as regras de cada lançamento.');
+  const features=currentPlan?.features||[];
+  features.forEach((feature,index)=>add(index===0?'Incluído no seu plano':'Benefício adicional',feature));
+  if(!features.length)add('Benefícios do plano','O plano está ativo. A lista detalhada de benefícios ainda não foi cadastrada no catálogo; consulte a página de assinaturas para ver as informações disponíveis.');
+  if(normalized(planName).includes('premium'))add('Clube Editorial','O plano Premium prevê acesso ao Clube Editorial. Os conteúdos serão apresentados nesta área quando forem publicados; a assinatura, por si só, não significa que materiais ainda não publicados já estejam disponíveis.');
+  add('Validade do acesso',billing.activeUntil?'Seu acesso está ativo até '+new Date(billing.activeUntil).toLocaleDateString('pt-BR')+'.':'Sua assinatura consta como ativa. A data final de vigência não foi informada pela conta.');
+ }else{
+  add('Acesso gratuito','Você pode ler as obras e os capítulos que a editora disponibiliza gratuitamente no catálogo.');
+  add('Como liberar o acesso integral','Ao escolher um plano e ter o pagamento confirmado, os benefícios correspondentes são vinculados à sua conta.');
+  add('Sem assinatura ativa','Nenhuma cobrança de assinatura está ativa nesta conta neste momento.');
+ }
 }
 async function load(){
  const config=window.SELO_AUTH_CONFIG||{};
@@ -132,7 +143,11 @@ async function load(){
  $('planShort').textContent=billing.isCEO?'CEO':billing.isCreatorPartner?'Criador':billing.active?(billing.plan||'Ativo'):'Gratuito';
  $('membershipName').textContent=billing.isCEO?'Selo Oficial · Editora':billing.isCreatorPartner?'Criador Parceiro':billing.active?(billing.plan||'Assinatura ativa'):'Leitor gratuito';
  $('membershipState').textContent=billing.isCEO?'Acesso total':billing.isCreatorPartner?'Acesso total':billing.active?'Ativa':'Sem assinatura ativa';
- $('membershipText').textContent=billing.isCEO?'Conta oficial da editora, com acesso a todos os conteúdos.':billing.isCreatorPartner?'Seu convite de Criador Parceiro está ativo.':billing.active?'Sua assinatura está ativa'+(billing.activeUntil?' até '+new Date(billing.activeUntil).toLocaleDateString('pt-BR'):'')+'.':'Você está no acesso gratuito. Consulte os planos para conhecer as opções de assinatura.';
+ const activePlan=plans.find(p=>String(p.name||'').toLowerCase()===String(billing.plan||'').toLowerCase()||String(p.id||'').toLowerCase()===String(billing.plan||'').toLowerCase());
+ const price=activePlan?.priceCents?new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(activePlan.priceCents/100):'';
+ const period=activePlan?.interval==='MONTHLY'?' por mês':activePlan?.interval==='YEARLY'?' por ano':'';
+ const paymentLabel=billing.paymentMethod?String(billing.paymentMethod).toUpperCase():null;
+ $('membershipText').textContent=billing.isCEO?'Conta oficial da editora: acesso integral às obras e aos benefícios, sem cobrança de assinatura.':billing.isCreatorPartner?'Seu convite de Criador Parceiro está ativo. O acesso é concedido pela parceria, sem necessidade de contratar um plano.':billing.active?'Sua assinatura está ativa'+(price?' no valor de '+price+period:'')+(billing.activeUntil?' até '+new Date(billing.activeUntil).toLocaleDateString('pt-BR'):'')+'.'+(paymentLabel?' Forma de pagamento registrada: '+paymentLabel+'.':'')+' Os benefícios listados abaixo são os cadastrados para este plano.':'Você está no acesso gratuito. Aqui você pode ler os conteúdos liberados gratuitamente. Ao contratar um plano, o acesso pago é liberado após a confirmação do pagamento e fica vinculado a esta conta.';
  if(billing.isCEO||billing.isCreatorPartner)$('plansLink').hidden=true;
  plans=plansResult.plans||[];
  renderBooks(pubResult.publications||[],imagesResult.items||[]);
