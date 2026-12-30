@@ -816,6 +816,83 @@ main > .section:not(.about){
 .universe-puller.is-dragging{cursor:grabbing;user-select:none}
 #featuredPublication .covers-side{position:relative;min-height:var(--featured-block-height,480px);overflow:hidden}#featuredPublication .covers-side.has-full-photo{padding:0!important;background-size:cover;background-position:center top;background-repeat:no-repeat}#featuredPublication .covers-side.has-full-photo .covers-title{display:none!important}#featuredPublication .covers-side.has-full-photo .cover-stage,#featuredPublication .covers-side.has-full-photo .cover-controls{display:none!important}
 #featuredPublication .covers-side.has-full-photo .cover-controls{display:flex!important}#featuredPublication .covers-side.has-full-photo .arrow{color:#f3eadc}
+
+/* Hero: três livros físicos em 3D, alinhados e centralizados como vitrine editorial */
+.hero-books-heading{
+ position:absolute;z-index:6;top:2.5%;left:50%;width:100%;transform:translateX(-50%);
+ text-align:center;color:#f3eadc;font:800 clamp(17px,2.05vw,27px)/1.1 "Manrope",sans-serif;
+ letter-spacing:.24em;text-shadow:0 3px 16px #160407a8;white-space:nowrap;
+}
+.universe-puller{
+ right:0!important;top:17%!important;width:58%!important;height:74%!important;
+ min-height:0!important;transform:none!important;filter:none!important;overflow:visible!important;
+}
+.puller-stack{inset:0!important;perspective:1500px!important;transform-style:preserve-3d!important}
+.puller-cover{
+ top:55%!important;left:50%!important;width:clamp(145px,15.3vw,222px)!important;
+ height:auto!important;aspect-ratio:2/3!important;overflow:visible!important;
+ border:0!important;border-radius:2px!important;background:#241016!important;
+ transform-style:preserve-3d!important;backface-visibility:hidden!important;
+ transform-origin:50% 58%!important;
+ transition:transform .95s cubic-bezier(.2,.78,.18,1),filter .95s,opacity .95s!important;
+ box-shadow:0 30px 40px -18px #000c,0 18px 28px #08020570!important;
+}
+.puller-cover img{
+ position:absolute!important;z-index:2!important;inset:0 10px 8px 0!important;
+ width:calc(100% - 10px)!important;height:calc(100% - 8px)!important;
+ object-fit:cover!important;display:block!important;
+ border:1px solid #17101488!important;box-shadow:inset 9px 0 13px #0005,0 1px 2px #0005!important;
+}
+.puller-cover:before{
+ content:"";position:absolute;z-index:1;left:-12px;top:1px;bottom:7px;width:13px;
+ background:linear-gradient(90deg,#2a1018 0%,#8b4b55 34%,#3a1720 100%);
+ border:1px solid #b18a78;border-right:0;transform:rotateY(-72deg);
+ transform-origin:right center;box-shadow:inset 2px 0 5px #fff2, -3px 3px 7px #0006;
+}
+.puller-cover:after{
+ content:"";position:absolute;z-index:0;top:6px;bottom:8px;right:-8px;width:9px;
+ background:repeating-linear-gradient(0deg,#f8f3e8 0 1px,#d1c6b2 1px 2px,#e9dfcd 2px 3px);
+ border:1px solid #b8aa91;border-left:0;transform:translateZ(-2px) skewY(-1deg);
+ box-shadow:4px 3px 8px #0005;
+}
+.puller-cover.slot-back-left{
+ z-index:1!important;transform:translate(-167%,-50%) rotateY(17deg) rotateZ(-1deg) scale(.91)!important;
+ filter:brightness(.84) saturate(.88)!important;
+}
+.puller-cover.slot-back-right{
+ z-index:2!important;transform:translate(67%,-50%) rotateY(-17deg) rotateZ(1deg) scale(.91)!important;
+ filter:brightness(.86) saturate(.9)!important;
+}
+.puller-cover.slot-front{
+ z-index:3!important;transform:translate(-50%,-50%) rotateY(-8deg) rotateZ(0deg) scale(1.04)!important;
+ filter:brightness(1.04) drop-shadow(0 22px 22px #0008)!important;
+}
+.puller-cover:hover{filter:brightness(1.08) drop-shadow(0 26px 24px #0009)!important}
+.puller-cover-fallback{inset:0 10px 8px 0!important}
+.puller-indicator{
+ left:50%!important;right:auto!important;bottom:1%!important;transform:translateX(-50%)!important;
+ background:#762d3bd9!important;border-color:#f3eadc55!important;
+}
+@media(max-width:800px){
+ .hero-books-heading{top:1%;font-size:clamp(14px,3.2vw,20px);letter-spacing:.2em}
+ .universe-puller{left:50%!important;right:auto!important;top:49%!important;width:100%!important;height:45%!important;transform:translateX(-50%)!important}
+ .puller-cover{width:clamp(112px,27vw,174px)!important;top:53%!important}
+ .puller-cover.slot-back-left{transform:translate(-164%,-50%) rotateY(15deg) scale(.88)!important}
+ .puller-cover.slot-back-right{transform:translate(64%,-50%) rotateY(-15deg) scale(.88)!important}
+ .puller-cover.slot-front{transform:translate(-50%,-50%) rotateY(-7deg) scale(.98)!important}
+ .puller-indicator{bottom:-1%!important}
+}
+@media(max-width:480px){
+ .hero-books-heading{top:0%;font-size:13px;letter-spacing:.17em}
+ .universe-puller{top:51%!important;width:100%!important;height:42%!important}
+ .puller-cover{width:clamp(104px,28vw,135px)!important}
+ .puller-cover.slot-back-left{transform:translate(-164%,-50%) rotateY(14deg) scale(.86)!important}
+ .puller-cover.slot-back-right{transform:translate(64%,-50%) rotateY(-14deg) scale(.86)!important}
+ .puller-cover.slot-front{transform:translate(-50%,-50%) rotateY(-6deg) scale(.96)!important}
+ .puller-indicator{bottom:-2%!important;padding:8px 10px!important}
+}
+@media(prefers-reduced-motion:reduce){.puller-cover{transition:none!important}}
+
 </style>
 
 <!-- Cloudflare Web Analytics -->
@@ -838,14 +915,16 @@ main > .section:not(.about){
 <div class="hero-instruction">Deslize para explorar · toque em uma capa para entrar</div>
 </div>
 <div class="universe-puller" id="universePuller" role="group" tabindex="0" aria-roledescription="carrossel de capas" aria-label="Capas das publicações da Selo Cavalcanti. Deslize para explorar ou use as setas do teclado.">
+<div class="hero-books-heading" aria-label="Selo Cavalcanti">SELO CAVALCANTI</div>
 <div class="puller-stack" id="pullerStack">
 <a class="puller-cover slot-back-left" id="pullerCoverBack" href="/universos/antes-que-voce-fosse-embora/" aria-label="Abrir Antes Que Você Fosse Embora"></a>
 <a class="puller-cover slot-back-right" id="pullerCoverThird" href="/universos/a-menina-do-outro-lado/" aria-label="Abrir A Menina do Outro Lado"></a>
 <a class="puller-cover slot-front" id="pullerCoverFront" href="/universos/taboas-city/" aria-label="Abrir Elfoardo e Homem Espeto"></a>
 </div>
 <div class="puller-indicator" id="pullerIndicator" role="group" aria-label="Escolher livro em destaque">
-<button type="button" class="puller-dot is-active" data-puller-index="0" aria-label="Destacar Antes Que Você Fosse Embora" aria-pressed="true"></button>
-<button type="button" class="puller-dot" data-puller-index="1" aria-label="Destacar A Menina do Outro Lado" aria-pressed="false"></button>
+<button type="button" class="puller-dot is-active" data-puller-index="0" aria-label="Destacar Elfoardo e Homem Espeto" aria-pressed="true"></button>
+<button type="button" class="puller-dot" data-puller-index="1" aria-label="Destacar Antes Que Você Fosse Embora" aria-pressed="false"></button>
+<button type="button" class="puller-dot" data-puller-index="2" aria-label="Destacar A Menina do Outro Lado" aria-pressed="false"></button>
 <span class="puller-indicator-label" id="pullerIndicatorLabel">LIVROS · 01 / 02</span>
 </div>
 </div>
@@ -1096,8 +1175,8 @@ const menu=document.getElementById('menu'),nav=document.getElementById('nav');
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});
 const puller=document.getElementById('universePuller');
 let pullerRotation=null,pullerIndex=0,pullerPaused=false;
-const pinnedLastWork={title:'Elfoardo & Homem Espeto',href:'/universos/taboas-city/',alt:'Capa de Elfoardo e Homem Espeto',kind:'city'};
 const rotatingBooks=[
+ {title:'Elfoardo & Homem Espeto',href:'/universos/taboas-city/',alt:'Capa de Elfoardo e Homem Espeto',kind:'city'},
  {title:'Antes Que Você Fosse Embora',href:'/universos/antes-que-voce-fosse-embora/',src:'/api/romance-public-image/cover',alt:'Capa de Antes Que Você Fosse Embora'},
  {title:'A Menina do Outro Lado',href:'/universos/a-menina-do-outro-lado/',alt:'Capa de A Menina do Outro Lado',kind:'suspense'}
 ];
@@ -1114,15 +1193,15 @@ function pullerImage(work){
 function updatePullerIndicator(){
  const dots=[...document.querySelectorAll('.puller-dot')];
  dots.forEach((dot,index)=>{const active=index===pullerIndex;dot.classList.toggle('is-active',active);dot.setAttribute('aria-pressed',String(active))});
- const label=document.getElementById('pullerIndicatorLabel');if(label)label.textContent='LIVROS · 0'+(pullerIndex+1)+' / 02';
+ const label=document.getElementById('pullerIndicatorLabel');if(label)label.textContent='LIVROS · 0'+(pullerIndex+1)+' / 03';
 }
 document.getElementById('pullerIndicator')?.addEventListener('click',event=>{
  const button=event.target.closest('[data-puller-index]');if(!button)return;
- const next=Number(button.dataset.pullerIndex);if(!Number.isInteger(next)||next<0||next>1||next===pullerIndex)return;
+ const next=Number(button.dataset.pullerIndex);if(!Number.isInteger(next)||next<0||next>2||next===pullerIndex)return;
  pullerIndex=next;paintPuller();updatePullerIndicator();startPullerRotation();
 });
 function paintPuller(){
- const visibleWorks=[pinnedLastWork,rotatingBooks[pullerIndex],rotatingBooks[(pullerIndex+1)%rotatingBooks.length]];
+ const visibleWorks=[rotatingBooks[(pullerIndex+2)%rotatingBooks.length],rotatingBooks[(pullerIndex+1)%rotatingBooks.length],rotatingBooks[pullerIndex]];
  pullerCards.forEach((card,position)=>{
   const work=visibleWorks[position],image=pullerImage(work);
   card.href=work.href;card.setAttribute('aria-label','Abrir '+work.title);
