@@ -1188,8 +1188,8 @@ const pullerCards=[
  document.getElementById('pullerCoverFront')
 ];
 function pullerImage(work){
- if(work.kind==='suspense')return suspenseWorld.coverUrl||'';
- if(work.kind==='city')return seloCovers[0]?.url||'';
+ if(work.kind==='suspense')return '/api/comic-image/dac6572d-47fe-44ac-ac2f-018da90139af';
+ if(work.kind==='city')return '/api/comic-image/8aa7d5a0-0882-4963-9d9b-d2d2810d1e6a';
  return work.src||'';
 }
 function updatePullerIndicator(){
@@ -1263,6 +1263,8 @@ puller.addEventListener('keydown',event=>{
  }
 });
 window.addEventListener('pagehide',()=>clearInterval(pullerRotation));
+// Mostra as três capas oficiais imediatamente, sem depender do carregamento da galeria.
+paintPuller();updatePullerIndicator();startPullerRotation();
 
 document.getElementById('year').textContent=new Date().getFullYear();
 let seloCovers=[],cityBackgroundUrl='',activeCover=0,coverTimer=null,publicationIndex=0,publicationTimer=null,suspenseWorld={},publicationAnimating=false;
