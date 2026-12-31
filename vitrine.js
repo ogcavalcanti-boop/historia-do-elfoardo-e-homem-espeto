@@ -3,7 +3,7 @@
 (() => {
   'use strict';
   const hero = document.getElementById('inicio');
-  if (!hero || typeof publications === 'undefined' || typeof rotatingBooks === 'undefined') return;
+  if (!hero || typeof publications === 'undefined' ) return;
 
   const el = (tag, cls, text) => {
     const node = document.createElement(tag);
@@ -18,15 +18,16 @@
     return b;
   };
   const pad = n => String(n).padStart(2, '0');
-  // Mesmo endereço que o site já usa, lido sempre do próprio domínio.
-  const sameOrigin = url => String(url || '').replace(/^https:\/\/taboas-city-comics\.pages\.dev/, '');
 
-  const books = publications.map((p, i) => ({
-    title: p.title, eyebrow: p.eyebrow, desc: p.description, tags: p.tags.slice(), href: p.href, cta: p.button,
-    cover: sameOrigin(pullerImage(rotatingBooks[i])),
-    // Verso ilustrado dos dois livros que têm arte própria.
-    back: ['', '/capas/antes-verso.jpg', '/capas/menina-verso.jpg'][i]
-  }));
+  // Capas definidas por endereço da obra, sem depender da ordem do carrossel antigo.
+  const COVERS = {
+    '/universos/taboas-city/': { cover: '/api/comic-image/8aa7d5a0-0882-4963-9d9b-d2d2810d1e6a', back: '' },
+    '/universos/antes-que-voce-fosse-embora/': { cover: '/capas/antes-frente.jpg', back: '/capas/antes-verso.jpg' },
+    '/universos/a-menina-do-outro-lado/': { cover: '/capas/menina-frente.jpg', back: '/capas/menina-verso.jpg' }
+  };
+  const books = publications.map(p => Object.assign({
+    title: p.title, eyebrow: p.eyebrow, desc: p.description, tags: p.tags.slice(), href: p.href, cta: p.button
+  }, COVERS[p.href] || { cover: '', back: '' }));
 
   /* ---------- livro em 3D ---------- */
   function makeBook(data) {
