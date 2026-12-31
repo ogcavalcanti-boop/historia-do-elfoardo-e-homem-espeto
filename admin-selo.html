@@ -730,6 +730,6 @@ async function removeImage(id){const image=items.find(item=>item.id===id);if(!im
 $("refreshBtn").addEventListener("click",async()=>{try{await loadItems()}catch(error){alert(error.message)}});
 $("logoutBtn").addEventListener("click",()=>{Object.values(romanceObjectUrls).forEach(url=>URL.revokeObjectURL(url));Object.keys(romanceObjectUrls).forEach(key=>delete romanceObjectUrls[key]);secret="";items=[];$("password").value="";$("romanceNav").hidden=true;$("bookNav").hidden=true;$("suspenseNav").hidden=true;$("suspenseUniverseNav").hidden=true;$("suspenseFeatureNav").hidden=true;activateEditorSection("dashboard");$("editor").hidden=true;$("loginPanel").hidden=false;status($("loginStatus"),"Você saiu do editor.")});
 </script>
-<script src="/gestao.js?v=1"></script>
+<script src="/gestao.js?v=2"></script>
 </body>
 </html>
