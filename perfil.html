@@ -42,6 +42,8 @@ function avatarView(url,name){const host=$('heroAvatar');host.innerHTML='';if(ur
 function titleMatch(a,b){return String(a||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()===String(b||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
 function bookKey(title){return String(title||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 function resolveCover(book,images){
+ if(titleMatch(book.title,'Antes Que Você Fosse Embora'))return '/capas/antes-frente.jpg';
+ if(titleMatch(book.title,'A Menina do Outro Lado'))return '/capas/menina-frente.jpg';
  let cover=book.cover||'';
  if(!cover){const match=images.find(x=>titleMatch(x.title,book.title)&&['selo-publication-cover','cover','romance-cover','book-cover'].includes(x.imageType));if(match)cover=match.url}
  return cover;
@@ -76,7 +78,7 @@ async function saveBookProgress(book){
 }
 function renderBooks(publications,images){
  const grid=$('bookGrid'),books=[...publications];
- if(!books.some(p=>titleMatch(p.title,'Antes Que Você Fosse Embora')))books.push({title:'Antes Que Você Fosse Embora',universe:'Romance',href:'/universos/antes-que-voce-fosse-embora/',cover:'/api/romance-public-image/cover'});
+ if(!books.some(p=>titleMatch(p.title,'Antes Que Você Fosse Embora')))books.push({title:'Antes Que Você Fosse Embora',universe:'Romance',href:'/universos/antes-que-voce-fosse-embora/',cover:'/capas/antes-frente.jpg'});
  const used=new Set(),resolved=[];grid.innerHTML='';
  for(const p of books){
   const title=p.title||'Publicação';if(used.has(title.toLowerCase()))continue;used.add(title.toLowerCase());

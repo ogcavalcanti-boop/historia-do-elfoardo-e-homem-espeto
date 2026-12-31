@@ -902,7 +902,7 @@ main > .section:not(.about){
 <!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="/mobile-overrides.css?v=20261226">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/vitrine.css?v=4">
+<link rel="stylesheet" href="/vitrine.css?v=5">
 </head>
 <body>
 <section class="hero" id="inicio">
@@ -959,7 +959,7 @@ main > .section:not(.about){
   <button class="works-arrow" id="worksPrev" type="button" aria-label="Obra anterior">‹</button>
   <div class="works-carousel" id="worksCarousel" aria-live="polite">
    <a class="work-tile" href="/universos/taboas-city/"><div class="work-cover"><div class="work-cover-fallback">ELFOARDO &amp;<br>HOMEM ESPETO</div></div><span>Elfoardo &amp; Homem Espeto</span></a>
-   <a class="work-tile" href="/universos/antes-que-voce-fosse-embora/"><div class="work-cover"><img src="/api/romance-public-image/cover" alt="Capa de Antes Que Você Fosse Embora" loading="lazy"></div><span>Antes Que Você Fosse Embora</span></a>
+   <a class="work-tile" href="/universos/antes-que-voce-fosse-embora/"><div class="work-cover"><img src="/capas/antes-frente.jpg" alt="Capa de Antes Que Você Fosse Embora" loading="lazy"></div><span>Antes Que Você Fosse Embora</span></a>
   </div>
   <button class="works-arrow" id="worksNext" type="button" aria-label="Próxima obra">›</button>
  </div>
@@ -1181,7 +1181,7 @@ const puller=document.getElementById('universePuller');
 let pullerRotation=null,pullerIndex=0,pullerPaused=false;
 const rotatingBooks=[
  {title:'Elfoardo & Homem Espeto',href:'/universos/taboas-city/',alt:'Capa de Elfoardo e Homem Espeto',kind:'city'},
- {title:'Antes Que Você Fosse Embora',href:'/universos/antes-que-voce-fosse-embora/',src:'https://taboas-city-comics.pages.dev/api/romance-public-image/cover',alt:'Capa de Antes Que Você Fosse Embora'},
+ {title:'Antes Que Você Fosse Embora',href:'/universos/antes-que-voce-fosse-embora/',src:'/capas/antes-frente.jpg',alt:'Capa de Antes Que Você Fosse Embora'},
  {title:'A Menina do Outro Lado',href:'/universos/a-menina-do-outro-lado/',alt:'Capa de A Menina do Outro Lado',kind:'suspense'}
 ];
 const pullerCards=[
@@ -1190,7 +1190,7 @@ const pullerCards=[
  document.getElementById('pullerCoverFront')
 ];
 function pullerImage(work){
- if(work.kind==='suspense')return 'https://taboas-city-comics.pages.dev/api/comic-image/dac6572d-47fe-44ac-ac2f-018da90139af';
+ if(work.kind==='suspense')return '/capas/menina-frente.jpg';
  if(work.kind==='city')return 'https://taboas-city-comics.pages.dev/api/comic-image/8aa7d5a0-0882-4963-9d9b-d2d2810d1e6a';
  return work.src||'';
 }
@@ -1299,7 +1299,7 @@ function renderCoverStack(swapRoles=false){
  if(swapRoles)[frontCard,backCard]=[backCard,frontCard];
  const romance=publicationIndex===1,suspense=publicationIndex===2,oneCover=romance||suspense;
  const total=oneCover?1:seloCovers.length;
- const front=romance?{title:'Antes Que Você Fosse Embora',url:'/api/romance-public-image/cover'}:suspense?{title:'A Menina do Outro Lado',url:suspenseWorld.coverUrl||'',fallback:'A MENINA<br>DO OUTRO LADO'}:(total?seloCovers[activeCover%total]:null);
+ const front=romance?{title:'Antes Que Você Fosse Embora',url:'/capas/antes-frente.jpg'}:suspense?{title:'A Menina do Outro Lado',url:'/capas/menina-frente.jpg',fallback:'A MENINA<br>DO OUTRO LADO'}:(total?seloCovers[activeCover%total]:null);
  const back=oneCover?front:(total>1?seloCovers[(activeCover+1)%total]:null);
  backCard.hidden=!back;
  fillCover(frontCard,front,1);if(!backCard.hidden)fillCover(backCard,back,2);
@@ -1370,8 +1370,8 @@ function renderWorksLibrary(){
   const img=document.createElement('img');img.alt='Capa de '+item.title;img.loading='lazy';
   if(index===0&&seloCovers[0]?.url){img.src=seloCovers[0].url;cover.appendChild(img)}
   else if(index===0){const fallback=document.createElement('div');fallback.className='work-cover-fallback';fallback.innerHTML='ELFOARDO &amp;<br>HOMEM ESPETO';cover.appendChild(fallback)}
-  else if(index===1){img.src='/api/romance-public-image/cover';cover.appendChild(img)}
-  else if(index===2&&suspenseWorld.coverUrl){img.src=suspenseWorld.coverUrl;cover.appendChild(img)}
+  else if(index===1){img.src='/capas/antes-frente.jpg';cover.appendChild(img)}
+  else if(index===2){img.src='/capas/menina-frente.jpg';cover.appendChild(img)}
   else{const fallback=document.createElement('div');fallback.className='work-cover-fallback';fallback.innerHTML='A MENINA<br>DO OUTRO LADO';cover.appendChild(fallback)}
   const name=document.createElement('span');name.textContent=item.title;
   link.append(cover,name);worksCarousel.appendChild(link);
@@ -1408,6 +1408,6 @@ seloCovers.sort((a,b)=>String(a.createdAt||'').localeCompare(String(b.createdAt|
 paintPuller();startPullerRotation();renderCoverStack();renderPublication();renderWorksLibrary();startPublicationRotation();loadFeaturedBookPublic();
 }).catch(()=>{paintPuller();startPullerRotation();renderCoverStack();renderPublication();renderWorksLibrary();startPublicationRotation()});
 </script>
-<script src="/vitrine.js?v=1"></script>
+<script src="/vitrine.js?v=2"></script>
 <script src="/site-style.js" defer></script>
 </body></html>

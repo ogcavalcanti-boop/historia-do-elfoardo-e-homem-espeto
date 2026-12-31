@@ -23,7 +23,9 @@
 
   const books = publications.map((p, i) => ({
     title: p.title, eyebrow: p.eyebrow, desc: p.description, tags: p.tags.slice(), href: p.href, cta: p.button,
-    cover: sameOrigin(pullerImage(rotatingBooks[i]))
+    cover: sameOrigin(pullerImage(rotatingBooks[i])),
+    // Verso ilustrado dos dois livros que têm arte própria.
+    back: ['', '/capas/antes-verso.jpg', '/capas/menina-verso.jpg'][i]
   }));
 
   /* ---------- livro em 3D ---------- */
@@ -32,7 +34,16 @@
     const face = name => { const f = el('div', 'bk-face bk-' + name); book.append(f); return f; };
 
     const back = face('back');
-    back.append(el('strong', '', data.title), el('p', '', data.desc), el('small', '', data.tags.join(' · ')), el('em', '', 'SELO CAVALCANTI'));
+    if (data.back) {
+      const art = new Image();
+      art.src = data.back;
+      art.alt = 'Verso de ' + data.title + '. ' + data.desc;
+      art.draggable = false;
+      back.classList.add('art');
+      back.append(art);
+    } else {
+      back.append(el('strong', '', data.title), el('p', '', data.desc), el('small', '', data.tags.join(' · ')), el('em', '', 'SELO CAVALCANTI'));
+    }
     const spine = face('spine');
     spine.append(el('span', '', data.title), el('b', '', 'SC'));
     face('top'); face('bottom'); face('edge');

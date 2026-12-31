@@ -64,6 +64,8 @@ html body.vitrine .vt-title{font:600 clamp(32px,5vw,70px)/1 "Inter Tight",sans-s
 .bk-page strong{display:block;margin:calc(var(--w) * .08) 0;font:600 calc(var(--w) * .095)/1.05 "Inter Tight",sans-serif;letter-spacing:-.03em}
 .bk-page p{margin:0;font:400 calc(var(--w) * .046)/1.45 Georgia,serif}
 .bk-back{inset:0;transform:rotateY(180deg) translateZ(calc(var(--d) / 2));background:var(--cloth);color:#fff;padding:calc(var(--w) * .1)}
+.bk-back.art{padding:0}
+.bk-back.art img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .bk-back strong{display:block;font:600 calc(var(--w) * .08)/1.1 "Inter Tight",sans-serif;margin-bottom:calc(var(--w) * .06)}
 .bk-back p{margin:0 0 calc(var(--w) * .06);font:400 calc(var(--w) * .047)/1.45 "Inter Tight",sans-serif;opacity:.9}
 .bk-back em{position:absolute;left:calc(var(--w) * .1);bottom:calc(var(--w) * .08);font-style:normal}
