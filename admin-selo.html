@@ -54,7 +54,7 @@ h1{font-size:clamp(42px,6vw,68px);letter-spacing:-.055em}
 .cover-item:hover{border-color:#d4ad7877;transform:translateY(-2px)}
 .cover-item img{border-radius:1px}
 .cover-item strong{font-size:11px;min-height:32px}
-.cover-item .btn{min-height:36px}
+.cover-item .btn{min-height:36px}.publication-cover-preview{aspect-ratio:2/3;max-width:230px;margin:10px auto}.publication-carousel-cover-grid .btn{width:100%;margin-top:9px}
 .empty{border-radius:2px;padding:32px}
 .editor-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
 .stat-card{padding:16px 18px;background:#ffffff08;border:1px solid var(--line)}
@@ -344,6 +344,11 @@ h1{color:var(--wine-deep)}.lead{color:var(--muted)}
 <section class="panel" id="capas">
 <div class="eyebrow">Publicações em destaque</div><h2>Capas da pilha / carrossel</h2>
 <p>Adicione aqui as capas que aparecem sobrepostas na página inicial. A ordem é a ordem de envio: a primeira fica à frente, a seguinte aparece parcialmente atrás. Ao avançar o carrossel, elas trocam de posição. Esta galeria é separada das capas internas cadastradas no painel das HQs.</p>
+<div class="grid publication-carousel-cover-grid" style="margin:18px 0">
+ <article class="asset"><h3>Antes Que Você Fosse Embora</h3><div class="preview publication-cover-preview" id="carouselRomancePreview"><span>Nenhuma capa personalizada enviada</span></div><label for="carouselRomanceFile">Imagem da capa para o carrossel</label><input id="carouselRomanceFile" type="file" accept="image/png,image/jpeg,image/webp"><button class="btn" id="carouselRomanceSave" type="button">Enviar / substituir capa</button><button class="btn secondary" id="carouselRomanceRemove" type="button">Remover imagem personalizada</button><div class="status" id="carouselRomanceStatus" aria-live="polite"></div></article>
+ <article class="asset"><h3>A Menina do Outro Lado</h3><div class="preview publication-cover-preview" id="carouselSuspensePreview"><span>Nenhuma capa personalizada enviada</span></div><label for="carouselSuspenseFile">Imagem da capa para o carrossel</label><input id="carouselSuspenseFile" type="file" accept="image/png,image/jpeg,image/webp"><button class="btn" id="carouselSuspenseSave" type="button">Enviar / substituir capa</button><button class="btn secondary" id="carouselSuspenseRemove" type="button">Remover imagem personalizada</button><div class="status" id="carouselSuspenseStatus" aria-live="polite"></div></article>
+</div>
+<p class="hint">Estas imagens controlam somente as capas dos dois livros no carrossel editorial do meio da página inicial. Não alteram a vitrine da primeira tela nem as capas internas dos livros.</p>
 <form id="coversForm">
 <div class="cover-upload"><div class="field"><label for="coversFiles">Selecionar uma ou mais capas</label><input id="coversFiles" type="file" accept="image/png,image/jpeg,image/webp" multiple><div class="hint">Selecione várias capas ao mesmo tempo. Os arquivos serão enviados em ordem alfabética pelo nome e adicionados ao final da sequência.</div></div><button class="btn" id="coversSave" type="submit">Adicionar capas</button></div>
 </form>
@@ -497,6 +502,49 @@ $("statImages").textContent=items.length;
 $("statCovers").textContent=coversCount;
 $("statPublications").textContent=publications.length;
 filterCovers();
+renderPublicationCarouselCovers();
+}
+
+
+const publicationCarouselCoverFields={
+ romance:{type:"publication-cover-romance",input:"carouselRomanceFile",preview:"carouselRomancePreview",status:"carouselRomanceStatus",button:"carouselRomanceSave",remove:"carouselRomanceRemove",title:"Antes Que Você Fosse Embora"},
+ suspense:{type:"publication-cover-suspense",input:"carouselSuspenseFile",preview:"carouselSuspensePreview",status:"carouselSuspenseStatus",button:"carouselSuspenseSave",remove:"carouselSuspenseRemove",title:"A Menina do Outro Lado"}
+};
+function renderPublicationCarouselCovers(){
+ for(const field of Object.values(publicationCarouselCoverFields)){
+  const current=findLatest(field.type);
+  showPreview(field.preview,current,"Nenhuma capa personalizada enviada");
+  $(field.remove).disabled=!current;
+ }
+}
+async function savePublicationCarouselCover(key){
+ const field=publicationCarouselCoverFields[key],file=$(field.input).files[0],button=$(field.button);
+ if(!file){status($(field.status),"Escolha uma imagem primeiro.","bad");return}
+ if(!["image/png","image/jpeg","image/webp"].includes(file.type)||file.size<=0||file.size>20*1024*1024){status($(field.status),"Use PNG, JPG ou WEBP de até 20 MB.","bad");return}
+ const previous=findLatest(field.type);button.disabled=true;status($(field.status),"Enviando capa...");
+ let uploaded=null;
+ try{
+  const form=new FormData();form.append("file",file);form.append("issue","Capas do carrossel editorial Selo Cavalcanti");form.append("page","homepage-carrossel");form.append("title","Capa · "+field.title);form.append("chapter","1");form.append("imageType",field.type);
+  uploaded=await api("/api/admin/upload",{method:"POST",body:form});
+  items.push({...uploaded,imageType:field.type,title:"Capa · "+field.title,createdAt:new Date().toISOString()});
+  render();
+  if(previous?.id){await api("/api/admin/delete/"+encodeURIComponent(previous.id),{method:"DELETE"}).catch(()=>{});items=items.filter(item=>item.id!==previous.id)}
+  render();status($(field.status),"Capa salva. O carrossel público será atualizado.","good");$(field.input).value="";
+ }catch(error){
+  if(uploaded?.id)await api("/api/admin/delete/"+encodeURIComponent(uploaded.id),{method:"DELETE"}).catch(()=>{});
+  status($(field.status),error.message,"bad");
+ }finally{button.disabled=false}
+}
+async function removePublicationCarouselCover(key){
+ const field=publicationCarouselCoverFields[key],current=findLatest(field.type);if(!current)return;
+ if(!confirm("Remover a capa personalizada de "+field.title+"? O site voltará a usar a capa padrão."))return;
+ const button=$(field.remove);button.disabled=true;
+ try{await api("/api/admin/delete/"+encodeURIComponent(current.id),{method:"DELETE"});items=items.filter(item=>item.id!==current.id);render();status($(field.status),"Imagem personalizada removida.","good")}
+ catch(error){status($(field.status),error.message,"bad")}finally{button.disabled=false}
+}
+for(const [key,field] of Object.entries(publicationCarouselCoverFields)){
+ $(field.button).addEventListener("click",()=>savePublicationCarouselCover(key));
+ $(field.remove).addEventListener("click",()=>removePublicationCarouselCover(key));
 }
 
 let readerSealConfig={essencial:"",plus:"",premium:""};
