@@ -78,7 +78,8 @@ button.secondary{background:transparent;border:1px solid #762d3b55;color:var(--w
 </section>
 </main>
 <script src="/livro3d.js?v=3"></script>
-<script src="/konrad-universo.js?v=1"></script>
+<script src="/konrad-fitas.js?v=1"></script>
+<script src="/konrad-universo.js?v=2"></script>
 <script>
 const $=id=>document.getElementById(id);let secret="",project=null,activeIndex=-1;
 function status(el,msg,kind=""){el.textContent=msg;el.className="status "+kind}
@@ -90,7 +91,7 @@ function selectChapter(index){if(activeIndex>=0&&project.chapters[activeIndex]){
 function updateWords(){$("wordCount").textContent=$("chapterText").value.trim().split(/\s+/).filter(Boolean).length+" palavras"}
 $("chapterText").addEventListener("input",updateWords);
 $("loginBtn").onclick=login;
-$("openUniverse").onclick=async()=>{const button=$("openUniverse"),msg=$("universeStatus");button.disabled=true;status(msg,"Abrindo...");try{const res=await fetch("/api/admin/konrad-universo",{headers:{"Authorization":"Bearer "+secret},cache:"no-store"});const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||"Não foi possível abrir o universo.");window.UniversoKonrad.abrir(data.universe);status(msg,"")}catch(e){status(msg,e.message,"bad")}finally{button.disabled=false}};$("password").onkeydown=e=>{if(e.key==="Enter")login()};
+$("openUniverse").onclick=async()=>{const button=$("openUniverse"),msg=$("universeStatus");button.disabled=true;status(msg,"Abrindo...");try{const res=await fetch("/api/admin/konrad-universo",{headers:{"Authorization":"Bearer "+secret},cache:"no-store"});const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||"Não foi possível abrir o universo.");window.UniversoKonrad.abrir(data.universe,{senha:secret,gravacoes:data.gravacoes});status(msg,"")}catch(e){status(msg,e.message,"bad")}finally{button.disabled=false}};$("password").onkeydown=e=>{if(e.key==="Enter")login()};
 $("addChapter").onclick=()=>{if(activeIndex>=0){project.chapters[activeIndex].title=$("chapterTitle").value;project.chapters[activeIndex].text=$("chapterText").value}project.chapters.push({id:"chapter-"+Date.now(),title:"Novo capítulo",text:""});activeIndex=project.chapters.length-1;render();$("chapterTitle").focus()};
 $("saveChapter").onclick=async()=>{if(activeIndex<0){status($("saveStatus"),"Crie ou selecione um capítulo primeiro.","bad");return}project.chapters[activeIndex].title=$("chapterTitle").value;project.chapters[activeIndex].text=$("chapterText").value;await saveProject()};
 $("saveAll").onclick=async()=>{if(activeIndex>=0){project.chapters[activeIndex].title=$("chapterTitle").value;project.chapters[activeIndex].text=$("chapterText").value}await saveProject()};

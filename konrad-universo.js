@@ -10,7 +10,7 @@
   };
   let host = null, fechar = () => {};
 
-  function abrir(u) {
+  function abrir(u, extra = {}) {
     if (host) fechar();
     const voltarPara = document.activeElement;
     host = document.createElement('div');
@@ -18,7 +18,8 @@
     const folha = href => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; root.append(l); return l; };
     folha('https://fonts.googleapis.com/css2?family=Anton&display=swap');
     folha('/livro3d.css?v=3');
-    const estilo = folha('/konrad-universo.css?v=1');
+    folha('https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap');
+    const estilo = folha('/konrad-universo.css?v=2');
 
     const tela = el('div', 'u');
     tela.setAttribute('role', 'dialog');
@@ -54,17 +55,9 @@
     corpo.append(capa);
 
     const fitas = el('div', 'tapes');
-    u.tapes.forEach(f => {
-      const b = el('button', 'tape');
-      b.type = 'button';
-      b.setAttribute('aria-expanded', 'false');
-      const rolos = el('span', 'reels');
-      rolos.append(el('i'), el('i'));
-      b.append(el('span', 'label', f.label), rolos, el('span', 'note', f.note));
-      b.addEventListener('click', () => b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true')));
-      fitas.append(b);
-    });
-    secao('Acervo · toque numa fita', u.tapesTitle).append(fitas);
+    const deck = window.FitasKonrad.deck(u.tapes, extra.gravacoes, extra.senha);
+    u.tapes.forEach((f, i) => fitas.append(deck.cassete(f, i)));
+    secao('Acervo · aperte o play', u.tapesTitle).append(fitas);
 
     const mural = el('div', 'board');
     u.evidence.forEach(e => {
@@ -128,6 +121,7 @@
     fechar = () => {
       document.removeEventListener('keydown', tecla);
       olho.disconnect();
+      deck.fechar();
       if (audio) audio.close();
       host.remove();
       host = null;
