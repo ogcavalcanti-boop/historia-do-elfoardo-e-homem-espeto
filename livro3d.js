@@ -79,6 +79,17 @@
     } catch (error) { /* mantém a cor padrão */ }
   }
 
+  // O Safari do iPhone pode desenhar faces viradas para trás por cima das outras durante o giro.
+  // Aqui quem está de costas é escondido de fato, sem depender da ordenação 3D do navegador.
+  function cull(book, angle) {
+    const rad = angle * Math.PI / 180, c = Math.cos(rad), s = Math.sin(rad), open = book.classList.contains('open');
+    book.classList.toggle('sem-frente', !open && c < -0.001);
+    book.classList.toggle('sem-verso', !open && c > 0.001);
+    book.classList.toggle('sem-lombada', !open && s < -0.001);
+    book.classList.toggle('sem-corte', !open && s > 0.001);
+  }
+  const semCorte = book => book.classList.remove('sem-frente', 'sem-verso', 'sem-lombada', 'sem-corte');
+
   /* ---------- vitrine individual: girar, ver o verso e abrir ---------- */
   function viewer(host, data) {
     const root = el('div', 'l3');
@@ -93,7 +104,9 @@
       book.style.setProperty('--shade-spine', shade(-90));
       book.style.setProperty('--shade-back', (shade(180) * .5).toFixed(3));
       book.style.setProperty('--glare', (50 + 60 * Math.sin(angle * Math.PI / 180)).toFixed(1) + '%');
+      if (grab || swaying) cull(book, angle);
     };
+    let settle = 0;
     const stop = () => { swaying = false; stage.classList.remove('sway'); };
     const tick = time => {
       if (!swaying || !root.isConnected) return;
@@ -114,7 +127,10 @@
       book.classList.remove('open');
       open.textContent = 'Abrir';
       angle = to + Math.round((angle - to) / 360) * 360;
+      clearTimeout(settle);
+      semCorte(book);
       rotate();
+      settle = setTimeout(() => cull(book, angle), 900);
     };
     button('Capa', () => turn(-24));
     button('Lombada', () => turn(90));
@@ -122,11 +138,13 @@
     open = button('Abrir', () => {
       if (book.classList.contains('open')) return turn(-24);
       turn(12);
+      clearTimeout(settle);
       book.classList.add('open');
       open.textContent = 'Fechar';
     });
     stage.addEventListener('pointerdown', e => {
       stop();
+      clearTimeout(settle);
       grab = { x: e.clientX, angle };
       stage.setPointerCapture(e.pointerId);
       stage.classList.add('dragging');
@@ -193,6 +211,6 @@
     });
   }
 
-  window.Selo3D = { el, makeBook, holdBook, viewer, novas, todas, prateleira, obras: OBRAS };
+  window.Selo3D = { el, cull, semCorte, makeBook, holdBook, viewer, novas, todas, prateleira, obras: OBRAS };
   document.querySelectorAll('[data-prateleira]').forEach(h => prateleira(h, h.dataset.prateleira));
 })();

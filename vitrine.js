@@ -142,11 +142,13 @@
     current.style.setProperty('--shade-spine', shade(-90));
     current.style.setProperty('--shade-back', (shade(180) * .5).toFixed(3));
     current.style.setProperty('--glare', (50 + 60 * Math.sin(angle * Math.PI / 180)).toFixed(1) + '%');
+    if (grab) window.Selo3D.cull(current, angle);
   };
   function turn(to) {
     current.classList.remove('open');
     openBtn.textContent = 'Abrir capa';
     angle = to + Math.round((angle - to) / 360) * 360;
+    window.Selo3D.semCorte(current);
     rotate();
   }
   [['Capa', -25], ['Lombada', 90], ['Verso', 180]].forEach(([name, deg]) => {
@@ -192,7 +194,7 @@
   close.addEventListener('click', closeDetail);
   detail.addEventListener('keydown', e => {
     if (e.key === 'Escape') closeDetail();
-    else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { angle += e.key === 'ArrowRight' ? 30 : -30; rotate(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { angle += e.key === 'ArrowRight' ? 30 : -30; window.Selo3D.semCorte(current); rotate(); }
     else if (e.key === 'Tab') {
       const focusable = [...detail.querySelectorAll('button,a[href]')];
       const first = focusable[0], last = focusable[focusable.length - 1];

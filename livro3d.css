@@ -108,3 +108,10 @@ html body .lanc-copy p{margin:0;font-size:16px;line-height:1.6;color:#e5dbcc!imp
 .lanc-books .bk{--ry:28deg;--cloth:#2a1d16}
 .lanc-books .vt-hold:last-child .bk{--ry:-28deg;--cloth:#171c2a}
 @media(max-width:700px){.lanc-box{grid-template-columns:1fr;text-align:center}}
+
+/* ---------- faces escondidas (evita que "saltem" durante o giro no iPhone) ---------- */
+.bk:not(.open) .bk-page,.bk:not(.open) .bk-inside,.bk:not(.open) .bk-liner{visibility:hidden;transition:visibility 0s linear 1s}
+.bk.sem-frente .bk-front{visibility:hidden}
+.bk.sem-verso .bk-back{visibility:hidden}
+.bk.sem-lombada .bk-spine{visibility:hidden}
+.bk.sem-corte .bk-edge,.bk.sem-corte .bk-rim-r{visibility:hidden}
