@@ -52,7 +52,7 @@ button.secondary{background:transparent;border:1px solid #762d3b55;color:var(--w
 <section id="editor" class="hidden">
 <div class="eyebrow">Projeto privado · não publicado</div><h1>AS FITAS DE KONRAD WEISS</h1>
 <p>Manuscrito de trabalho. Salve cada capítulo e o projeto; nada aqui é publicado para leitores.</p>
-<div class="meta"><span class="pill">Terror psicológico</span><span class="pill">Found footage</span><span class="pill">Investigação criminal</span><span class="pill">Rascunho privado</span></div>
+<div class="toolbar"><button id="openUniverse">◉ Abrir o universo do livro</button><span id="universeStatus" class="status" role="status"></span></div><div class="meta"><span class="pill">Terror psicológico</span><span class="pill">Found footage</span><span class="pill">Investigação criminal</span><span class="pill">Rascunho privado</span></div>
 <div class="layout">
 <aside class="side">
 <h2>Estrutura do livro</h2><p id="chapterCount">Nenhum capítulo salvo.</p>
@@ -77,6 +77,8 @@ button.secondary{background:transparent;border:1px solid #762d3b55;color:var(--w
 </div>
 </section>
 </main>
+<script src="/livro3d.js?v=3"></script>
+<script src="/konrad-universo.js?v=1"></script>
 <script>
 const $=id=>document.getElementById(id);let secret="",project=null,activeIndex=-1;
 function status(el,msg,kind=""){el.textContent=msg;el.className="status "+kind}
@@ -87,7 +89,8 @@ function render(){const chapters=project.chapters||[];$("chapterCount").textCont
 function selectChapter(index){if(activeIndex>=0&&project.chapters[activeIndex]){project.chapters[activeIndex].title=$("chapterTitle").value;project.chapters[activeIndex].text=$("chapterText").value}activeIndex=index;render()}
 function updateWords(){$("wordCount").textContent=$("chapterText").value.trim().split(/\s+/).filter(Boolean).length+" palavras"}
 $("chapterText").addEventListener("input",updateWords);
-$("loginBtn").onclick=login;$("password").onkeydown=e=>{if(e.key==="Enter")login()};
+$("loginBtn").onclick=login;
+$("openUniverse").onclick=async()=>{const button=$("openUniverse"),msg=$("universeStatus");button.disabled=true;status(msg,"Abrindo...");try{const res=await fetch("/api/admin/konrad-universo",{headers:{"Authorization":"Bearer "+secret},cache:"no-store"});const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||"Não foi possível abrir o universo.");window.UniversoKonrad.abrir(data.universe);status(msg,"")}catch(e){status(msg,e.message,"bad")}finally{button.disabled=false}};$("password").onkeydown=e=>{if(e.key==="Enter")login()};
 $("addChapter").onclick=()=>{if(activeIndex>=0){project.chapters[activeIndex].title=$("chapterTitle").value;project.chapters[activeIndex].text=$("chapterText").value}project.chapters.push({id:"chapter-"+Date.now(),title:"Novo capítulo",text:""});activeIndex=project.chapters.length-1;render();$("chapterTitle").focus()};
 $("saveChapter").onclick=async()=>{if(activeIndex<0){status($("saveStatus"),"Crie ou selecione um capítulo primeiro.","bad");return}project.chapters[activeIndex].title=$("chapterTitle").value;project.chapters[activeIndex].text=$("chapterText").value;await saveProject()};
 $("saveAll").onclick=async()=>{if(activeIndex>=0){project.chapters[activeIndex].title=$("chapterTitle").value;project.chapters[activeIndex].text=$("chapterText").value}await saveProject()};
