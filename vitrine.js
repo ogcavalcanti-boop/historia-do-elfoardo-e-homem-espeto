@@ -46,7 +46,9 @@
     }
     const spine = face('spine');
     spine.append(el('span', '', data.title), el('b', '', 'SC'));
-    face('top'); face('bottom'); face('edge');
+    face('top'); face('bottom'); face('edge'); face('liner');
+    // Espessura das duas capas duras (topo, pé e corte).
+    face('rim bk-rim-back bk-rim-t'); face('rim bk-rim-back bk-rim-b'); face('rim bk-rim-back bk-rim-r');
     const page = face('page');
     page.append(el('small', '', data.eyebrow), el('strong', '', data.title), el('p', '', data.desc));
 
@@ -64,7 +66,8 @@
       });
       img.src = data.cover;
     }
-    hinge.append(front, el('div', 'bk-face bk-inside'));
+    hinge.append(front, el('div', 'bk-face bk-inside'),
+      el('div', 'bk-face bk-rim bk-rim-t'), el('div', 'bk-face bk-rim bk-rim-b'), el('div', 'bk-face bk-rim bk-rim-r'));
     book.append(hinge);
     return book;
   }
@@ -189,7 +192,16 @@
   document.body.append(detail);
 
   let current = null, angle = -25, opener = null, grab = null;
-  const rotate = () => { if (current) current.style.setProperty('--ry', angle + 'deg'); };
+  const rotate = () => {
+    if (!current) return;
+    current.style.setProperty('--ry', angle + 'deg');
+    // Cada face escurece conforme se afasta da luz, que vem da frente e um pouco da esquerda.
+    const shade = normal => (0.55 * (1 - Math.max(0, Math.cos((angle + normal + 20) * Math.PI / 180)))).toFixed(3);
+    current.style.setProperty('--shade-front', shade(0));
+    current.style.setProperty('--shade-spine', shade(-90));
+    current.style.setProperty('--shade-back', (shade(180) * .5).toFixed(3));
+    current.style.setProperty('--glare', (50 + 60 * Math.sin(angle * Math.PI / 180)).toFixed(1) + '%');
+  };
   function turn(to) {
     current.classList.remove('open');
     openBtn.textContent = 'Abrir capa';
