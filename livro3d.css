@@ -1,0 +1,110 @@
+/* Livro físico em 3D, usado na página inicial e nas páginas das obras. */
+/* ---------- livro ---------- */
+.bk{--ratio:.6667;--cloth:#26161a;--h:calc(var(--w) / var(--ratio));--d:calc(var(--w) * .15);
+  display:block;position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;transform:rotateX(-4deg) rotateY(var(--ry));transition:transform .8s var(--v-ease);text-align:left}
+.bk-face{position:absolute;box-sizing:border-box;backface-visibility:hidden;overflow:hidden;display:block}
+.bk-front{inset:0;background:var(--cloth)}
+.bk-front img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.bk-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;color:#fff;font:700 18px/1.2 "Playfair Display",serif}
+.bk-hinge{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:left center;transform:translateZ(calc(var(--d) / 2));transition:transform 1s var(--v-ease)}
+.bk.open .bk-hinge{transform:translateZ(calc(var(--d) / 2)) rotateY(-150deg)}
+.bk-inside{inset:0;background:#e9e1cf;transform:rotateY(180deg)}
+.bk-page{inset:5px 6px 5px 0;transform:translateZ(calc(var(--d) / 2 - 3px));background:linear-gradient(90deg,#0000003d,#0000 14%),#f4eedf;color:#1b1712;padding:calc(var(--w) * .1);text-align:center}
+.bk-page small,.bk-back small,.bk-back em{display:block;font:500 calc(var(--w) * .032) "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
+.bk-page strong{display:block;margin:calc(var(--w) * .08) 0;font:600 calc(var(--w) * .095)/1.05 "Inter Tight",sans-serif;letter-spacing:-.03em}
+.bk-page p{margin:0;font:400 calc(var(--w) * .046)/1.45 Georgia,serif}
+.bk-back{inset:0;transform:rotateY(180deg) translateZ(calc(var(--d) / 2));background:var(--cloth);color:#fff;padding:calc(var(--w) * .1)}
+.bk-back.art{padding:0}
+.bk-back.art img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.bk-back strong{display:block;font:600 calc(var(--w) * .08)/1.1 "Inter Tight",sans-serif;margin-bottom:calc(var(--w) * .06)}
+.bk-back p{margin:0 0 calc(var(--w) * .06);font:400 calc(var(--w) * .047)/1.45 "Inter Tight",sans-serif;opacity:.9}
+.bk-back em{position:absolute;left:calc(var(--w) * .1);bottom:calc(var(--w) * .08);font-style:normal}
+.bk-spine{width:var(--d);height:var(--h);left:calc(var(--d) / -2);top:0;transform:rotateY(-90deg);background:linear-gradient(90deg,#0006,#ffffff17 30%,#0000 70%,#0007),var(--cloth);color:#fff}
+.bk-spine span{position:absolute;left:50%;top:calc(var(--w) * .08);writing-mode:vertical-rl;transform:translateX(-50%);max-height:80%;overflow:hidden;white-space:nowrap;font:600 calc(var(--d) * .38)/1 "Inter Tight",sans-serif}
+.bk-spine b{position:absolute;left:0;right:0;bottom:calc(var(--w) * .06);text-align:center;font:700 calc(var(--d) * .34) "Playfair Display",serif}
+.bk-edge{width:var(--d);height:calc(var(--h) - 10px);left:calc(var(--w) - var(--d) / 2 - 6px);top:5px;transform:rotateY(90deg);background:repeating-linear-gradient(90deg,#efe7d6 0 2px,#c4b69d 2px 3px)}
+.bk-top,.bk-bottom{width:calc(var(--w) - 6px);height:var(--d);left:0;background:repeating-linear-gradient(0deg,#efe7d6 0 2px,#c4b69d 2px 3px)}
+.bk-top{top:calc(var(--d) / -2 + 5px);transform:rotateX(90deg)}
+.bk-bottom{top:calc(var(--h) - var(--d) / 2 - 5px);transform:rotateX(-90deg)}
+
+/* ---------- acabamento de livro físico (capa dura) ---------- */
+.bk{--t:calc(var(--w) * .022);--s:calc(var(--w) * .026);--d:calc(var(--w) * .17);--block:calc(var(--d) - var(--t) * 2);
+  --shade-front:.04;--shade-spine:.22;--shade-back:.1;--glare:30%}
+.bk-front{border-radius:1px 3px 3px 1px}
+/* vinco da dobradiça, brilho do verniz e luz: camada por cima, o arquivo da capa não é alterado */
+.bk-front:after,.bk-back:after{content:"";position:absolute;inset:0;pointer-events:none}
+.bk-front:after{background:
+  linear-gradient(90deg,#0006 0,#ffffff26 1.2%,#0000 3%,#0000 4.6%,#00000061 6%,#ffffff2e 7.4%,#0000 9.5%),
+  linear-gradient(105deg,#0000 calc(var(--glare) - 24%),#ffffff1c var(--glare),#0000 calc(var(--glare) + 24%)),
+  linear-gradient(rgb(0 0 0 / var(--shade-front)),rgb(0 0 0 / var(--shade-front)));
+  box-shadow:inset 0 1px 0 #ffffff55,inset 0 -1px 1px #0007,inset -1px 0 1px #ffffff40}
+.bk-back:after{background:linear-gradient(270deg,#0006 0,#ffffff26 1.2%,#0000 3%,#0000 4.6%,#00000061 6%,#ffffff2e 7.4%,#0000 9.5%),linear-gradient(rgb(0 0 0 / var(--shade-back)),rgb(0 0 0 / var(--shade-back)))}
+.bk-back{border-radius:3px 1px 1px 3px}
+.bk-spine{background:
+  linear-gradient(rgb(0 0 0 / var(--shade-spine)),rgb(0 0 0 / var(--shade-spine))),
+  linear-gradient(90deg,#000a 0,#0003 8%,#ffffff2b 34%,#ffffff0d 55%,#0004 86%,#000b 100%),var(--cloth)}
+.bk-spine:before,.bk-spine:after{content:"";position:absolute;left:0;right:0;height:calc(var(--w) * .014);background:repeating-linear-gradient(90deg,#b5473f 0 2px,#e8d9b8 2px 4px);opacity:.85}
+.bk-spine:before{top:0}.bk-spine:after{bottom:0}
+/* bordas das capas duras */
+.bk-rim{background:linear-gradient(#ffffff1f,#0006),var(--cloth)}
+.bk-rim-t,.bk-rim-b{left:0;width:var(--w);height:var(--t);transform:rotateX(90deg)}
+.bk-rim-t{top:calc(var(--t) / -2)}.bk-rim-b{top:calc(var(--h) - var(--t) / 2)}
+.bk-rim-r{top:0;height:var(--h);width:var(--t);left:calc(var(--w) - var(--t) / 2);transform:rotateY(90deg)}
+.bk-hinge .bk-rim-t,.bk-hinge .bk-rim-b{transform:translateZ(calc(var(--t) / -2)) rotateX(90deg)}
+.bk-hinge .bk-rim-r{transform:translateZ(calc(var(--t) / -2)) rotateY(90deg)}
+.bk .bk-rim-back.bk-rim-t,.bk .bk-rim-back.bk-rim-b{transform:translateZ(calc(var(--d) / -2 + var(--t) / 2)) rotateX(90deg)}
+.bk .bk-rim-back.bk-rim-r{transform:translateZ(calc(var(--d) / -2 + var(--t) / 2)) rotateY(90deg)}
+.bk-inside{transform:rotateY(180deg) translateZ(var(--t));background:linear-gradient(270deg,#0003,#0000 12%),#e7dfce}
+.bk-liner{inset:0;background:#e7dfce;transform:translateZ(calc(var(--d) / -2 + var(--t)))}
+/* miolo: recuado em relação à capa, com folhas irregulares */
+.bk-top,.bk-bottom,.bk-edge{background-color:#efe8d8}
+.bk-top,.bk-bottom{left:0;width:calc(var(--w) - var(--s));height:var(--block);background-image:
+  linear-gradient(90deg,#0000005c,#0000 7%,#0000 92%,#0000001f),
+  repeating-linear-gradient(0deg,#0000 0 1px,#8d7a5a40 1px 1.6px,#0000 1.6px 3px),
+  repeating-linear-gradient(0deg,#0000 0 6px,#8d7a5a30 6px 7px,#0000 7px 11px)}
+.bk-top{top:calc(var(--s) - var(--block) / 2);transform:rotateX(90deg)}
+.bk-bottom{top:calc(var(--h) - var(--s) - var(--block) / 2);transform:rotateX(-90deg);filter:brightness(.78)}
+.bk-edge{top:var(--s);height:calc(var(--h) - var(--s) * 2);width:var(--block);left:calc(var(--w) - var(--s) - var(--block) / 2);transform:rotateY(90deg);background-image:
+  linear-gradient(90deg,#00000040,#0000 18%,#ffffff55 50%,#0000 82%,#00000040),
+  repeating-linear-gradient(90deg,#0000 0 1px,#8d7a5a4d 1px 1.6px,#0000 1.6px 3px),
+  repeating-linear-gradient(90deg,#0000 0 7px,#8d7a5a33 7px 8px,#0000 8px 13px)}
+.bk-page{inset:var(--s) var(--s) var(--s) 0;transform:translateZ(calc(var(--d) / 2 - var(--t) - .6px))}
+/* ---------- nitidez ---------- */
+.vt-hold{display:block;position:relative;width:var(--sw);height:calc(var(--sw) * 1.5)}
+.vt-hold .bk{--w:calc(var(--sw) * 2);position:absolute;left:50%;top:50%;translate:-50% -50%;scale:.5 .5 .5}
+.bk{--shade-front:0}
+.bk-front img,.bk-back img{image-rendering:auto;-webkit-backface-visibility:hidden}
+.bk-front:after{background:
+  linear-gradient(90deg,#0005 0,#ffffff1f 1.2%,#0000 3%,#0000 4.8%,#00000048 6%,#ffffff24 7.2%,#0000 9%),
+  linear-gradient(105deg,#0000 calc(var(--glare) - 20%),#ffffff0f var(--glare),#0000 calc(var(--glare) + 20%)),
+  linear-gradient(rgb(0 0 0 / var(--shade-front)),rgb(0 0 0 / var(--shade-front)))}
+.bk-back.gen{background:linear-gradient(#0000 0,#0000 24%,var(--cloth) 40%,var(--cloth) 100%),var(--art,none) center top/cover,var(--cloth);padding-top:calc(var(--w) * .62)}
+
+
+/* ---------- vitrine individual (topo das páginas de obra) ---------- */
+.l3{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;min-width:0;font-family:"DM Sans",system-ui,sans-serif}
+.l3-stage{position:relative;width:100%;height:calc(var(--sz) * 1.5 + 70px);--sz:min(300px,58vw);display:grid;place-items:center;perspective:1600px;touch-action:pan-y;cursor:grab;user-select:none}
+.l3-stage.dragging{cursor:grabbing}
+.l3-stage .vt-hold{--sw:var(--sz);perspective:1600px;z-index:1}
+.l3-stage .bk{--ry:-24deg;transition:transform .8s cubic-bezier(.2,.7,.2,1),translate .8s cubic-bezier(.2,.7,.2,1),scale .8s}
+.l3-stage.dragging .bk,.l3-stage.sway .bk{transition:none}
+.l3-stage .bk.open{translate:-10% -50%}
+.l3-stage:after{content:"";position:absolute;bottom:4px;left:18%;right:18%;height:26px;border-radius:50%;background:radial-gradient(closest-side,#000a,#0000)}
+.l3-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.l3-controls button{font:700 11px "DM Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;border:1px solid currentColor;background:transparent!important;color:inherit!important;padding:10px 14px;cursor:pointer;opacity:.82}
+.l3-controls button:hover,.l3-controls button[aria-pressed=true]{opacity:1;box-shadow:inset 0 0 0 1px currentColor}
+.l3-hint{font-size:11px;opacity:.65;letter-spacing:.04em}
+@media(max-width:700px){.l3-stage{--sz:min(230px,60vw)}.l3-stage .bk.open{translate:-6% -50%;scale:.4 .4 .4}}
+@media(prefers-reduced-motion:reduce){.bk,.bk-hinge{transition:none!important}}
+
+/* ---------- próximos lançamentos ---------- */
+.lanc{display:block;padding:40px 18px}
+.lanc-box{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;padding:clamp(28px,5vw,56px);border-radius:18px;background:radial-gradient(ellipse at 75% 50%,#4a2a14,#14100d 70%);color:#fbf6ee;border:1px solid #ffd21f40;overflow:hidden}
+.lanc-copy small{display:block;font:700 11px "DM Sans",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#FFD21F!important}
+html body .lanc-copy h2{font:600 clamp(40px,6vw,68px)/1 "Playfair Display",serif;color:#fbf6ee!important;-webkit-text-fill-color:#fbf6ee!important;margin:14px 0}
+html body .lanc-copy p{margin:0;font-size:16px;line-height:1.6;color:#e5dbcc!important;-webkit-text-fill-color:#e5dbcc!important}
+.lanc-books{display:flex;justify-content:center;gap:clamp(16px,4vw,44px);padding:10px 0}
+.lanc-books .vt-hold{--sw:min(160px,34vw);perspective:1400px}
+.lanc-books .bk{--ry:28deg;--cloth:#2a1d16}
+.lanc-books .vt-hold:last-child .bk{--ry:-28deg;--cloth:#171c2a}
+@media(max-width:700px){.lanc-box{grid-template-columns:1fr;text-align:center}}

@@ -937,7 +937,7 @@ main > .section:not(.about){
 @media(prefers-reduced-motion:reduce){.puller-cover{transition:none!important}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/vitrine.css?v=8">
+<link rel="stylesheet" href="/livro3d.css?v=1"><link rel="stylesheet" href="/vitrine.css?v=9">
 </head>
 <body>
 <section class="hero" id="inicio">
@@ -970,6 +970,7 @@ main > .section:not(.about){
 <div class="hero-scroll">Explore a editora</div>
 </section>
 <main>
+<section data-lancamentos></section>
 <section class="section wrap" id="universos">
 <div class="section-heading"><div><div class="eyebrow">Catálogo editorial</div><h2>CONHEÇA NOSSAS OBRAS</h2></div><div class="section-heading-side"><p class="section-note">Cada publicação abre as portas para um mundo próprio. Conheça as histórias que fazem parte da Selo Cavalcanti.</p><a class="button button-outline" href="#worksLibrary">Explorar publicações <span aria-hidden="true">↗</span></a></div></div>
 <article class="universe" id="featuredPublication">
@@ -1447,6 +1448,8 @@ seloCovers.sort((a,b)=>String(a.createdAt||'').localeCompare(String(b.createdAt|
 paintPuller();startPullerRotation();renderCoverStack();renderPublication();renderWorksLibrary();startPublicationRotation();loadFeaturedBookPublic();
 }).catch(()=>{paintPuller();startPullerRotation();renderCoverStack();renderPublication();renderWorksLibrary();startPublicationRotation()});
 </script>
-<script src="/vitrine.js?v=5"></script>
+<script src="/livro3d.js?v=1"></script>
+<script src="/vitrine.js?v=6"></script>
+<script src="/lancamentos.js?v=1"></script>
 <script src="/site-style.js" defer></script>
 </body></html>

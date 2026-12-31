@@ -29,76 +29,7 @@
     title: p.title, eyebrow: p.eyebrow, desc: p.description, tags: p.tags.slice(), href: p.href, cta: p.button
   }, COVERS[p.href] || { cover: '', back: '' }));
 
-  /* ---------- livro em 3D ---------- */
-  function makeBook(data) {
-    const book = el('div', 'bk');
-    const face = name => { const f = el('div', 'bk-face bk-' + name); book.append(f); return f; };
-
-    const back = face('back');
-    if (data.back) {
-      const art = new Image();
-      art.src = data.back;
-      art.alt = 'Verso de ' + data.title + '. ' + data.desc;
-      art.draggable = false;
-      back.classList.add('art');
-      back.append(art);
-    } else {
-      back.classList.add('gen');
-      if (data.cover) back.style.setProperty('--art', 'url("' + data.cover + '")');
-      back.append(el('strong', '', data.title), el('p', '', data.desc), el('small', '', data.tags.join(' · ')), el('em', '', 'SELO CAVALCANTI'));
-    }
-    const spine = face('spine');
-    spine.append(el('span', '', data.title), el('b', '', 'SC'));
-    face('top'); face('bottom'); face('edge'); face('liner');
-    // Espessura das duas capas duras (topo, pé e corte).
-    face('rim bk-rim-back bk-rim-t'); face('rim bk-rim-back bk-rim-b'); face('rim bk-rim-back bk-rim-r');
-    const page = face('page');
-    page.append(el('small', '', data.eyebrow), el('strong', '', data.title), el('p', '', data.desc));
-
-    const hinge = el('div', 'bk-hinge');
-    const front = el('div', 'bk-face bk-front');
-    front.append(el('span', 'bk-fallback', data.title));
-    if (data.cover) {
-      const img = new Image();
-      img.alt = 'Capa de ' + data.title;
-      img.draggable = false;
-      img.addEventListener('load', () => {
-        front.replaceChildren(img);
-        book.style.setProperty('--ratio', (img.naturalWidth / img.naturalHeight).toFixed(4));
-        paint(book, img);
-      });
-      img.src = data.cover;
-    }
-    hinge.append(front, el('div', 'bk-face bk-inside'),
-      el('div', 'bk-face bk-rim bk-rim-t'), el('div', 'bk-face bk-rim bk-rim-b'), el('div', 'bk-face bk-rim bk-rim-r'));
-    book.append(hinge);
-    return book;
-  }
-
-  function holdBook(data) {
-    const hold = el('span', 'vt-hold');
-    const book = makeBook(data);
-    hold.append(book);
-    return { hold, book };
-  }
-
-  // Lombada e verso usam um tom escuro retirado da própria capa.
-  function paint(book, img) {
-    try {
-      const c = document.createElement('canvas');
-      c.width = c.height = 16;
-      const x = c.getContext('2d', { willReadFrequently: true });
-      x.drawImage(img, 0, 0, 16, 16);
-      const d = x.getImageData(0, 0, 16, 16).data;
-      let r = 0, g = 0, b = 0;
-      for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
-      const n = d.length / 4;
-      r /= n; g /= n; b /= n;
-      const lum = .299 * r + .587 * g + .114 * b;
-      const k = lum > 70 ? 70 / lum : 1;
-      book.style.setProperty('--cloth', 'rgb(' + [r, g, b].map(v => Math.round(v * k)).join(',') + ')');
-    } catch (error) { /* mantém a cor padrão */ }
-  }
+  const { makeBook, holdBook } = window.Selo3D;
 
   /* ---------- palco ---------- */
   const stage = el('div', 'vt');
@@ -344,5 +275,30 @@
       changed = true;
     });
     if (changed) build();
+  });
+
+  // Obras novas cadastradas no painel entram sozinhas na vitrine e na lista de publicações.
+  window.Selo3D.novas().then(extra => {
+    if (!extra.length) return;
+    books.push(...extra);
+    build();
+    const addTiles = () => {
+      if (typeof worksCarousel === 'undefined') return;
+      extra.forEach(o => {
+        if (worksCarousel.querySelector('[href="' + CSS.escape(o.href) + '"]')) return;
+        const link = el('a', 'work-tile');
+        link.href = o.href;
+        const cover = el('div', 'work-cover');
+        if (o.cover) { const img = new Image(); img.src = o.cover; img.alt = 'Capa de ' + o.title; cover.append(img); }
+        else cover.append(el('div', 'work-cover-fallback', o.title));
+        link.append(cover, el('span', '', o.title));
+        worksCarousel.append(link);
+      });
+    };
+    if (typeof renderWorksLibrary === 'function') {
+      const original = renderWorksLibrary;
+      renderWorksLibrary = function () { original(); addTiles(); };
+    }
+    addTiles();
   });
 })();

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171210">
+<title>Obra · Selo Cavalcanti</title>
+<link rel="icon" type="image/webp" href="/api/favicon?v=20261223b"><link rel="apple-touch-icon" href="/api/favicon?v=20261223b">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter+Tight:wght@500;600&family=JetBrains+Mono:wght@500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/livro3d.css?v=1"><link rel="stylesheet" href="/editora.css?v=1">
+</head>
+<body class="u">
+<header class="u-top"><div class="u-wrap"><a class="u-brand" href="/" aria-label="Selo Cavalcanti, página inicial"><b>SC</b><span>SELO CAVALCANTI</span></a><nav aria-label="Navegação principal"><a href="/obras/">Catálogo</a><a href="/assinaturas.html">Assinaturas</a><a href="/">Início</a></nav></div></header>
+<main>
+<section class="u-hero"><div class="u-wrap">
+<div><div class="u-kicker" id="obraSelo">Selo Cavalcanti</div><h1 id="obraTitulo">Carregando…</h1><p class="u-lead" id="obraSinopse"></p>
+<div class="u-actions"><a class="u-btn" href="/assinaturas.html">Ver assinaturas</a><a class="u-btn ghost" href="/obras/">Ver catálogo</a></div></div>
+<div class="u-3d" id="livro"></div>
+</div></section>
+<section class="u-sec"><div class="u-wrap"><div class="u-kicker">Continue explorando</div><h2>Outras obras da Selo</h2><div class="u-shelf" id="outras"></div></div></section>
+</main>
+<footer class="u-foot"><div class="u-wrap"><div><strong>SELO CAVALCANTI</strong><p>Editora independente. Histórias originais, universos próprios.</p></div><nav aria-label="Rodapé"><a href="/obras/">Catálogo</a><a href="/assinaturas.html">Assinaturas</a><a href="/termos/">Termos</a><a href="/privacidade/">Privacidade</a></nav></div></footer>
+<script src="/livro3d.js?v=1"></script>
+<script>
+(()=>{
+ const href=new URLSearchParams(location.search).get('livro')||'';
+ const id=x=>document.getElementById(x);
+ Selo3D.novas().then(list=>{
+  const obra=list.find(o=>o.source===href);
+  if(!obra){id('obraTitulo').textContent='Obra não encontrada';id('obraSinopse').textContent='Veja todas as publicações no catálogo.';Selo3D.prateleira(id('outras'),'');return}
+  document.title=obra.title+' · Selo Cavalcanti';
+  id('obraSelo').textContent=obra.eyebrow;id('obraTitulo').textContent=obra.title;id('obraSinopse').textContent=obra.desc;
+  Selo3D.viewer(id('livro'),obra);
+  Selo3D.prateleira(id('outras'),obra.href);
+ });
+})();
+</script>
+</body>
+</html>
