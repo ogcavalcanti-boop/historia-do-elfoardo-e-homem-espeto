@@ -1407,8 +1407,8 @@ function renderWorksLibrary(){
   const img=document.createElement('img');img.alt='Capa de '+item.title;img.loading='lazy';
   if(index===0&&seloCovers[0]?.url){img.src=seloCovers[0].url;cover.appendChild(img)}
   else if(index===0){const fallback=document.createElement('div');fallback.className='work-cover-fallback';fallback.innerHTML='ELFOARDO &amp;<br>HOMEM ESPETO';cover.appendChild(fallback)}
-  else if(index===1){img.src='/capas/antes-frente.jpg';cover.appendChild(img)}
-  else if(index===2){img.src='/capas/menina-frente.jpg';cover.appendChild(img)}
+  else if(index===1){img.src=publicationCoverUrls.romance||'/capas/antes-frente.jpg';cover.appendChild(img)}
+  else if(index===2){img.src=publicationCoverUrls.suspense||'/capas/menina-frente.jpg';cover.appendChild(img)}
   else{const fallback=document.createElement('div');fallback.className='work-cover-fallback';fallback.innerHTML='A MENINA<br>DO OUTRO LADO';cover.appendChild(fallback)}
   const name=document.createElement('span');name.textContent=item.title;
   link.append(cover,name);worksCarousel.appendChild(link);
@@ -1436,7 +1436,8 @@ document.getElementById('featuredPublication').addEventListener('mouseleave',sta
 document.getElementById('featuredPublication').addEventListener('focusin',()=>clearInterval(publicationTimer));
 document.getElementById('featuredPublication').addEventListener('focusout',startPublicationRotation);
 fetch('/api/suspense-world').then(r=>r.ok?r.json():null).then(worldData=>{suspenseWorld=worldData?.world||{};return fetch('/api/gallery')}).then(r=>r.ok?r.json():null).then(data=>{const all=data?.items||[];
-publicationCoverUrls={romance:all.find(x=>x.imageType==='publication-cover-romance')?.url||'',suspense:all.find(x=>x.imageType==='publication-cover-suspense')?.url||''};
+const latestGalleryImage=type=>all.filter(x=>x.imageType===type).sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')))[0];
+ publicationCoverUrls={romance:latestGalleryImage('publication-cover-romance')?.url||'',suspense:latestGalleryImage('publication-cover-suspense')?.url||''};
 const city=all.find(x=>x.imageType==='selo-city-background');
 const heroArt=all.find(x=>x.imageType==='brand-hero');if(heroArt){document.getElementById('heroArt').style.backgroundImage='url("'+heroArt.url+'")';document.getElementById('heroArt').style.opacity='.3'}
 cityBackgroundUrl=city?.url||'';
