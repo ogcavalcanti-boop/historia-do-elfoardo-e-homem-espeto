@@ -27,7 +27,14 @@
       back.append(el('strong', '', data.title), el('p', '', data.desc), el('small', '', data.tags.join(' · ')), el('em', '', 'SELO CAVALCANTI'));
     }
     const spine = face('spine');
-    spine.append(el('span', '', data.title), el('b', '', 'SC'));
+    if (data.spine) {
+      const art = new Image();
+      art.src = data.spine;
+      art.alt = '';
+      art.draggable = false;
+      spine.classList.add('art');
+      spine.append(art);
+    } else spine.append(el('span', '', data.title), el('b', '', 'SC'));
     face('top'); face('bottom'); face('edge'); face('liner');
     // Espessura das duas capas duras (topo, pé e corte).
     face('rim bk-rim-back bk-rim-t'); face('rim bk-rim-back bk-rim-b'); face('rim bk-rim-back bk-rim-r');

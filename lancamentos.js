@@ -8,10 +8,17 @@
   host.className = 'lanc';
   const box = el('div', 'lanc-box');
   const copy = el('div', 'lanc-copy');
-  copy.append(el('small', '', 'Próximos lançamentos'), el('h2', '', '5 de janeiro'), el('p', '', 'Dois novos títulos chegam ao catálogo da Selo Cavalcanti.'));
+  copy.append(el('small', '', 'Próximos lançamentos'), el('h2', '', '5 de janeiro'), el('p', '', 'Doze Segundos e As Fitas de Konrad Weiss chegam ao catálogo da Selo Cavalcanti.'));
   const books = el('div', 'lanc-books');
-  books.setAttribute('aria-hidden', 'true');
-  ['Novo título I', 'Novo título II'].forEach(title => books.append(holdBook({ title, desc: 'Em breve.', tags: ['05 · 01'], eyebrow: 'Selo Cavalcanti', cover: '', back: '' }).hold));
+  [
+    { title: 'Doze Segundos', cover: '/capas/doze-segundos.jpg', desc: 'Em breve.', tags: ['05 · 01'] },
+    { title: 'As Fitas de Konrad Weiss', cover: '/capas/konrad-capa.jpg', spine: '/capas/konrad-lombada.jpg', tags: ['05 · 01'],
+      desc: 'Algumas gravações deveriam ter permanecido esquecidas. O que essas fitas registram — e por que alguém tentou deixá-las para trás?' }
+  ].forEach(data => {
+    const item = el('div', 'lanc-book');
+    item.append(holdBook(Object.assign({ eyebrow: 'Selo Cavalcanti', back: '' }, data)).hold, el('strong', '', data.title));
+    books.append(item);
+  });
   box.append(copy, books);
   host.append(box);
 })();
