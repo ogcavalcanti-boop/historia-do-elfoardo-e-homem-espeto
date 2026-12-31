@@ -10,6 +10,10 @@
   const VOZES = { narrador: { rate: .82, pitch: .7 }, mulher: { rate: 1.02, pitch: 1.35 }, homem: { rate: .9, pitch: .45 }, medo: { rate: .72, pitch: 1.1 } };
   const NOMES = { narrador: 'Narração', mulher: 'Voz feminina', homem: 'Voz masculina', medo: 'Voz na fita' };
 
+  const FEMININA = /luciana|francisca|maria|joana|catarina|fernanda|let[ií]cia|vit[óo]ria|female|feminin|flo|sandy|shelley/i;
+  const MASCULINA = /felipe|ant[oô]nio|daniel|ricardo|thiago|julio|donato|\bmale\b|masculin|reed|eddy|rocko/i;
+  const nota = v => (/premium|enhanced|aprimorad|natural|neural|online/i.test(v.name + v.voiceURI) ? 4 : 0) + (/^pt[-_]BR/i.test(v.lang) ? 2 : 0) - (/eloquence|flo|sandy|shelley|reed|eddy|rocko|grand/i.test(v.name + v.voiceURI) ? 1 : 0);
+
   function deck(fitas, gravacoes, senha) {
     let ctx = null, atual = null, ruido = null;
     const tem = new Set(gravacoes || []);
@@ -137,14 +141,22 @@
         return;
       }
       if (!fala || !window.SpeechSynthesisUtterance) return legendas(a);
-      const voz = fala.getVoices().find(v => /^pt[-_]BR/i.test(v.lang)) || fala.getVoices().find(v => /^pt/i.test(v.lang));
+      // voz de homem e de mulher de verdade quando o aparelho tiver; as melhorias instaladas vêm primeiro
+      const vozes = fala.getVoices().filter(v => /^pt/i.test(v.lang))
+        .sort((x, y) => nota(y) - nota(x));
+      const feminina = vozes.find(v => FEMININA.test(v.name)) || vozes[0];
+      const masculina = vozes.find(v => MASCULINA.test(v.name));
+      const escolher = quem => quem === 'homem' || quem === 'narrador' ? (masculina || feminina) : feminina;
       let comecou = false;
       a.falas.forEach((linha, k) => {
         const u = new SpeechSynthesisUtterance(linha.texto);
         const t = VOZES[linha.quem] || VOZES.narrador;
-        u.lang = 'pt-BR';
+        const voz = escolher(linha.quem), homem = voz && voz === masculina;
+        u.lang = voz ? voz.lang : 'pt-BR';
         if (voz) u.voice = voz;
-        u.rate = t.rate; u.pitch = t.pitch;
+        u.rate = t.rate;
+        // com voz masculina real não precisa forçar o grave, que soa artificial
+        u.pitch = homem ? (linha.quem === 'narrador' ? .9 : 1) : (feminina === voz && !masculina ? t.pitch : (linha.quem === 'medo' ? 1.08 : 1));
         u.onstart = () => { comecou = true; if (a.vivo) mostrar(ui, linha); };
         if (k === a.falas.length - 1) u.onend = () => a.tempos.push(setTimeout(() => { if (atual === a) parar(); }, 1400));
         fala.speak(u);
