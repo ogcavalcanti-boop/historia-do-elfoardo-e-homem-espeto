@@ -502,6 +502,7 @@ $("statImages").textContent=items.length;
 $("statCovers").textContent=coversCount;
 $("statPublications").textContent=publications.length;
 filterCovers();
+renderPublicationCarouselCovers();
 }
 
 
@@ -527,8 +528,8 @@ async function savePublicationCarouselCover(key){
   uploaded=await api("/api/admin/upload",{method:"POST",body:form});
   items.push({...uploaded,imageType:field.type,title:"Capa · "+field.title,createdAt:new Date().toISOString()});
   render();
-  if(previous?.id)await api("/api/admin/delete/"+encodeURIComponent(previous.id),{method:"DELETE"}).catch(()=>{});
-  status($(field.status),"Capa salva. O carrossel público será atualizado.","good");$(field.input).value="";
+  if(previous?.id){await api("/api/admin/delete/"+encodeURIComponent(previous.id),{method:"DELETE"}).catch(()=>{});items=items.filter(item=>item.id!==previous.id)}
+  render();status($(field.status),"Capa salva. O carrossel público será atualizado.","good");$(field.input).value="";
  }catch(error){
   if(uploaded?.id)await api("/api/admin/delete/"+encodeURIComponent(uploaded.id),{method:"DELETE"}).catch(()=>{});
   status($(field.status),error.message,"bad");
