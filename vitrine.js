@@ -22,7 +22,7 @@
   // Capas definidas por endereço da obra, sem depender da ordem do carrossel antigo.
   const COVERS = {
     '/universos/taboas-city/': { cover: '/api/comic-image/8aa7d5a0-0882-4963-9d9b-d2d2810d1e6a', back: '' },
-    '/universos/antes-que-voce-fosse-embora/': { cover: '/capas/antes-frente.jpg', back: '/capas/antes-verso.jpg' },
+    '/universos/antes-que-voce-fosse-embora/': { cover: '/capas/antes-frente.webp', back: '/capas/antes-verso.jpg' },
     '/universos/a-menina-do-outro-lado/': { cover: '/capas/menina-frente.jpg', back: '/capas/menina-verso.jpg' }
   };
   const books = publications.map(p => Object.assign({
@@ -43,6 +43,8 @@
       back.classList.add('art');
       back.append(art);
     } else {
+      back.classList.add('gen');
+      if (data.cover) back.style.setProperty('--art', 'url("' + data.cover + '")');
       back.append(el('strong', '', data.title), el('p', '', data.desc), el('small', '', data.tags.join(' · ')), el('em', '', 'SELO CAVALCANTI'));
     }
     const spine = face('spine');
@@ -71,6 +73,13 @@
       el('div', 'bk-face bk-rim bk-rim-t'), el('div', 'bk-face bk-rim bk-rim-b'), el('div', 'bk-face bk-rim bk-rim-r'));
     book.append(hinge);
     return book;
+  }
+
+  function holdBook(data) {
+    const hold = el('span', 'vt-hold');
+    const book = makeBook(data);
+    hold.append(book);
+    return { hold, book };
   }
 
   // Lombada e verso usam um tom escuro retirado da própria capa.
@@ -122,7 +131,7 @@
     ruler.replaceChildren();
     items = books.map((data, i) => {
       const slot = button('vt-slot', undefined, 'Ver ' + data.title);
-      slot.append(makeBook(data));
+      slot.append(holdBook(data).hold);
       slot.addEventListener('click', () => {
         if (swiped) return;
         if (i === active) openDetail(i, slot); else select(i);
@@ -226,11 +235,12 @@
   function openDetail(i, from) {
     const data = books[i];
     opener = from;
-    current = makeBook(data);
+    const made = holdBook(data);
+    current = made.book;
     angle = -25;
     openBtn.textContent = 'Abrir capa';
     rotate();
-    view3d.replaceChildren(current);
+    view3d.replaceChildren(made.hold);
     const link = el('a', 'vd-cta', data.cta);
     link.href = data.href;
     const list = el('div', 'vd-tags');
@@ -268,6 +278,47 @@
   const release = () => { grab = null; view3d.classList.remove('dragging'); };
   view3d.addEventListener('pointerup', release);
   view3d.addEventListener('pointercancel', release);
+
+  /* ---------- carrossel de destaque: livro de pé, frente e verso ---------- */
+  const side3d = document.querySelector('#featuredPublication .covers-side');
+  if (side3d && typeof applyFeaturedBookConfig === 'function') {
+    const pair = el('a', 'fb-pair');
+    side3d.append(pair);
+    let shown = '';
+    const renderPair = () => {
+      // Uma foto de destaque cadastrada no painel tem prioridade sobre os livros em 3D.
+      const photo = side3d.classList.contains('has-full-photo');
+      side3d.classList.toggle('has-pair', !photo);
+      pair.hidden = photo;
+      let data = books.find(b => b.href === publications[publicationIndex].href);
+      if (photo || !data) return;
+      // Capa enviada no painel especificamente para este carrossel.
+      const own = typeof publicationCoverUrls === 'undefined' ? '' :
+        publicationIndex === 1 ? publicationCoverUrls.romance : publicationIndex === 2 ? publicationCoverUrls.suspense : '';
+      if (own) data = Object.assign({}, data, { cover: own });
+      pair.href = data.href;
+      pair.setAttribute('aria-label', 'Abrir ' + data.title);
+      const state = publicationIndex + '|' + data.cover;
+      if (shown === state) return;
+      shown = state;
+      const back = holdBook(data), front = holdBook(data);
+      back.hold.classList.add('fb-back');
+      front.hold.classList.add('fb-front');
+      pair.replaceChildren(back.hold, front.hold);
+    };
+    const original = applyFeaturedBookConfig;
+    applyFeaturedBookConfig = function () { original(); renderPair(); };
+    renderPair();
+    // O gesto de deslizar continua trocando de obra.
+    let from = null, moved = false;
+    pair.addEventListener('pointerdown', e => { from = e.clientX; moved = false; });
+    pair.addEventListener('pointerup', e => {
+      if (from !== null && Math.abs(e.clientX - from) > 42) { moved = true; stepPublication(e.clientX < from ? 1 : -1); }
+      from = null;
+    });
+    pair.addEventListener('click', e => { if (moved) e.preventDefault(); });
+    pair.addEventListener('dragstart', e => e.preventDefault());
+  }
 
   setView(view);
   build();

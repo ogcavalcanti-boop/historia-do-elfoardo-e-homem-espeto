@@ -152,7 +152,7 @@ async function loadImages(){
  }
  if(background.querySelectorAll("img").length===1)background.classList.add("single");
  for(const [role,id] of [["cover","heroArt"],["gabriel","gabrielPortrait"],["helena","helenaPortrait"]]){
-  try{const img=document.createElement("img");img.src=role==="cover"?"/capas/antes-frente.jpg":await getRomanceImage(role);img.alt=role==="cover"?"Capa de Antes Que Você Fosse Embora":"Retrato de "+(role==="gabriel"?"Gabriel":"Helena");document.getElementById(id).append(img)}catch(e){console.info(e.message)}
+  try{const img=document.createElement("img");img.src=role==="cover"?"/capas/antes-frente.webp":await getRomanceImage(role);img.alt=role==="cover"?"Capa de Antes Que Você Fosse Embora":"Retrato de "+(role==="gabriel"?"Gabriel":"Helena");document.getElementById(id).append(img)}catch(e){console.info(e.message)}
  }
 }
 loadImages();
