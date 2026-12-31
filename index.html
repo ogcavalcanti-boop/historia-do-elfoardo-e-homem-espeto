@@ -1306,7 +1306,7 @@ window.addEventListener('pagehide',()=>clearInterval(pullerRotation));
 paintPuller();updatePullerIndicator();startPullerRotation();
 
 document.getElementById('year').textContent=new Date().getFullYear();
-let seloCovers=[],cityBackgroundUrl='',activeCover=0,coverTimer=null,publicationIndex=0,publicationTimer=null,suspenseWorld={},publicationAnimating=false;
+let seloCovers=[],cityBackgroundUrl='',activeCover=0,coverTimer=null,publicationIndex=0,publicationTimer=null,suspenseWorld={},publicationAnimating=false,publicationCoverUrls={romance:'',suspense:''};
 let frontCard=document.getElementById('coverFront'),backCard=document.getElementById('coverBack');
 const publications=[
  {title:'Elfoardo & Homem Espeto',eyebrow:'Universo · Taboas City',description:'Em uma cidade cheia de contrastes, heróis, figuras improváveis e forças que agem nos bastidores se cruzam em uma história de aventura, mistério e conflitos. Conheça a primeira publicação da Selo Cavalcanti.',tags:['Quadrinhos','Super-heróis','Suspense'],href:'/universos/taboas-city/',button:'Entrar na história',coverLabel:'Publicação em destaque · Capas'},
@@ -1336,7 +1336,7 @@ function renderCoverStack(swapRoles=false){
  if(swapRoles)[frontCard,backCard]=[backCard,frontCard];
  const romance=publicationIndex===1,suspense=publicationIndex===2,oneCover=romance||suspense;
  const total=oneCover?1:seloCovers.length;
- const front=romance?{title:'Antes Que Você Fosse Embora',url:'/capas/antes-frente.jpg'}:suspense?{title:'A Menina do Outro Lado',url:'/capas/menina-frente.jpg',fallback:'A MENINA<br>DO OUTRO LADO'}:(total?seloCovers[activeCover%total]:null);
+ const front=romance?{title:'Antes Que Você Fosse Embora',url:publicationCoverUrls.romance||'/capas/antes-frente.jpg'}:suspense?{title:'A Menina do Outro Lado',url:publicationCoverUrls.suspense||'/capas/menina-frente.jpg',fallback:'A MENINA<br>DO OUTRO LADO'}:(total?seloCovers[activeCover%total]:null);
  const back=oneCover?front:(total>1?seloCovers[(activeCover+1)%total]:null);
  backCard.hidden=!back;
  fillCover(frontCard,front,1);if(!backCard.hidden)fillCover(backCard,back,2);
@@ -1407,8 +1407,8 @@ function renderWorksLibrary(){
   const img=document.createElement('img');img.alt='Capa de '+item.title;img.loading='lazy';
   if(index===0&&seloCovers[0]?.url){img.src=seloCovers[0].url;cover.appendChild(img)}
   else if(index===0){const fallback=document.createElement('div');fallback.className='work-cover-fallback';fallback.innerHTML='ELFOARDO &amp;<br>HOMEM ESPETO';cover.appendChild(fallback)}
-  else if(index===1){img.src='/capas/antes-frente.jpg';cover.appendChild(img)}
-  else if(index===2){img.src='/capas/menina-frente.jpg';cover.appendChild(img)}
+  else if(index===1){img.src=publicationCoverUrls.romance||'/capas/antes-frente.jpg';cover.appendChild(img)}
+  else if(index===2){img.src=publicationCoverUrls.suspense||'/capas/menina-frente.jpg';cover.appendChild(img)}
   else{const fallback=document.createElement('div');fallback.className='work-cover-fallback';fallback.innerHTML='A MENINA<br>DO OUTRO LADO';cover.appendChild(fallback)}
   const name=document.createElement('span');name.textContent=item.title;
   link.append(cover,name);worksCarousel.appendChild(link);
@@ -1436,6 +1436,8 @@ document.getElementById('featuredPublication').addEventListener('mouseleave',sta
 document.getElementById('featuredPublication').addEventListener('focusin',()=>clearInterval(publicationTimer));
 document.getElementById('featuredPublication').addEventListener('focusout',startPublicationRotation);
 fetch('/api/suspense-world').then(r=>r.ok?r.json():null).then(worldData=>{suspenseWorld=worldData?.world||{};return fetch('/api/gallery')}).then(r=>r.ok?r.json():null).then(data=>{const all=data?.items||[];
+const latestGalleryImage=type=>all.filter(x=>x.imageType===type).sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')))[0];
+ publicationCoverUrls={romance:latestGalleryImage('publication-cover-romance')?.url||'',suspense:latestGalleryImage('publication-cover-suspense')?.url||''};
 const city=all.find(x=>x.imageType==='selo-city-background');
 const heroArt=all.find(x=>x.imageType==='brand-hero');if(heroArt){document.getElementById('heroArt').style.backgroundImage='url("'+heroArt.url+'")';document.getElementById('heroArt').style.opacity='.3'}
 cityBackgroundUrl=city?.url||'';
