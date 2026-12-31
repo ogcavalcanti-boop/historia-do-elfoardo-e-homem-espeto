@@ -1,0 +1,44 @@
+/* Topo único, barra do celular e padrão de botões. Apenas visual. */
+html body header.sc-top{display:block;position:sticky;top:0;z-index:30;width:100%;max-width:none;height:auto;margin:0;padding:0;background:#100e0f!important;border:0;border-bottom:1px solid #ffffff1f;box-shadow:none;transform:none}
+html body header.sc-top .sc-in{display:flex;align-items:center;justify-content:space-between;gap:14px;width:min(1120px,calc(100% - 32px))!important;height:64px;margin:0 auto!important;padding:0!important}
+html body header.sc-top a,html body header.sc-top button,html body header.sc-top span{color:#fff!important;-webkit-text-fill-color:#fff!important;font-family:"DM Sans",system-ui,sans-serif!important;text-decoration:none}
+html body header.sc-top .sc-brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:11px;letter-spacing:.2em;white-space:nowrap}
+html body header.sc-top .sc-brand b{display:grid;place-items:center;width:34px;height:34px;background:#FFD21F;color:#000!important;-webkit-text-fill-color:#000!important;font:700 13px "Playfair Display",Georgia,serif;letter-spacing:0}
+html body header.sc-top nav.sc-nav{display:flex;position:static;flex-direction:row;align-items:center;gap:26px;width:auto;margin:0;padding:0;background:transparent!important;border:0!important;box-shadow:none}
+html body header.sc-top nav.sc-nav>*{margin:0;padding:12px 0;min-height:0;width:auto;border:0;background:transparent!important;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+html body header.sc-top a.sc-cta{display:none;align-items:center;min-height:40px;padding:0 20px;border-radius:99px;background:#FFD21F;color:#000!important;-webkit-text-fill-color:#000!important;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+html body header.sc-top #menu{display:none!important}
+html body header.sc-top .sc-sub{display:flex;gap:8px;overflow-x:auto;width:min(1120px,calc(100% - 32px));margin:0 auto;padding:0 0 10px}
+html body header.sc-top .sc-sub a{flex:none;border:1px solid #ffffff3d;border-radius:99px;padding:8px 14px;font-size:12px;font-weight:600}
+
+/* botões com o mesmo formato; cada universo mantém as cores */
+html body .u-btn,html body .comic-btn,html body .vt-cta,html body.vitrine .button,html body .vd-cta,html body .reader-paywall a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;border-radius:99px}
+
+/* abertura da página inicial */
+html body .vt-views,html body .vt-arrows .vt-none{display:none!important}
+html body .vt .vt-info a.vt-cta{pointer-events:auto;margin-top:14px;padding:0 28px;background:#FFD21F;color:#000!important;-webkit-text-fill-color:#000!important;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+html body .vt .vt-ruler{transform:none;gap:2px}
+html body .vt .vt-ruler button{width:24px;height:24px;padding:0;font-size:0;background:radial-gradient(circle,#666 0 4px,#0000 5px)}
+html body .vt .vt-ruler button.on{background:radial-gradient(circle,#FFD21F 0 5px,#0000 6px)}
+
+@media(min-width:801px){html body.vitrine #inicio .vt-ruler{bottom:258px}html body.vitrine #inicio .vt-row{bottom:250px}}
+
+/* barra fixa do celular */
+.sc-tab{display:none}
+@media(max-width:800px){
+  html body header.sc-top nav.sc-nav{display:none}
+  html body header.sc-top a.sc-cta{display:inline-flex}
+  html body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+  html body nav.sc-tab{display:grid;grid-template-columns:repeat(3,1fr);position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;width:auto!important;transform:none!important;flex-direction:row;gap:0;box-shadow:none;border-radius:0;z-index:35;height:calc(66px + env(safe-area-inset-bottom))!important;margin:0;padding:0 0 env(safe-area-inset-bottom);background:#100e0f!important;border-top:1px solid #ffffff24}
+  html body nav.sc-tab a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#b9b4b0!important;-webkit-text-fill-color:#b9b4b0!important;font:600 11px "DM Sans",system-ui,sans-serif!important;text-decoration:none;text-transform:none!important;letter-spacing:0!important}
+  html body nav.sc-tab a *{color:inherit!important;-webkit-text-fill-color:inherit!important}
+  html body nav.sc-tab a[aria-current]{color:#FFD21F!important;-webkit-text-fill-color:#FFD21F!important}
+  html body nav.sc-tab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  html body.reader-open nav.sc-tab{display:none}
+  html body.vitrine #inicio .vt{bottom:66px}
+  html body.vitrine #inicio .vt-row{bottom:270px}
+  html body .vt .vt-ruler{left:10px;bottom:236px}
+  html body .vt .vt-info{left:16px;right:16px;bottom:18px}
+  html body .vt .vt-arrows{display:none}
+  html body .vt .vt-info a.vt-cta{display:flex;width:100%}
+}

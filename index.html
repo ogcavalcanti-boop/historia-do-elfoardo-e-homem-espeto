@@ -938,15 +938,12 @@ main > .section:not(.about){
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/livro3d.css?v=3"><link rel="stylesheet" href="/vitrine.css?v=9">
+<link rel="stylesheet" href="/topo.css?v=1">
 </head>
 <body>
 <section class="hero" id="inicio">
 <div class="hero-art" id="heroArt" aria-hidden="true"></div>
-<header class="wrap">
-<a class="brand" href="/" aria-label="Selo Cavalcanti"><span class="brand-mark">SC</span><span>SELO CAVALCANTI</span></a>
-<button class="menu" id="menu" aria-expanded="false" aria-label="Abrir menu">Menu</button>
-<nav id="nav"><a href="#universos">Universos</a><a href="#editora">A editora</a><a href="/assinaturas.html">Assinaturas</a><button class="account-btn" id="accountBtn" type="button">Entrar</button></nav>
-</header>
+<header class="sc-top"><div class="sc-in"><a class="sc-brand" href="/" aria-label="Selo Cavalcanti, página inicial"><b>SC</b><span>SELO CAVALCANTI</span></a><button class="menu" id="menu" aria-expanded="false" aria-label="Abrir menu" hidden>Menu</button><nav class="sc-nav" id="nav" aria-label="Navegação principal"><a href="/obras/">Catálogo</a><a href="/assinaturas.html">Assinaturas</a><button class="account-btn" id="accountBtn" type="button">Entrar</button></nav><a class="sc-cta" href="/assinaturas.html">Assinar</a></div></header>
 <div class="hero-content">
 <div class="hero-kicker">Editora independente</div>
 <h1>Existem mundos além deste.</h1>
@@ -1449,7 +1446,7 @@ paintPuller();startPullerRotation();renderCoverStack();renderPublication();rende
 }).catch(()=>{paintPuller();startPullerRotation();renderCoverStack();renderPublication();renderWorksLibrary();startPublicationRotation()});
 </script>
 <script src="/livro3d.js?v=3"></script>
-<script src="/vitrine.js?v=7"></script>
+<script src="/vitrine.js?v=8"></script>
 <script src="/lancamentos.js?v=2"></script>
 <script src="/site-style.js" defer></script>
-<script src="/stagger.js?v=1"></script></body></html>
+<script src="/topo.js?v=1"></script><script src="/stagger.js?v=1"></script></body></html>

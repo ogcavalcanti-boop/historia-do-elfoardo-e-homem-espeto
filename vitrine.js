@@ -50,7 +50,8 @@
   const shelf = button('', 'Estante');
   views.append(wave, shelf);
   nav.append(prev, next);
-  info.append(meta, title, desc);
+  const go = el('a', 'vt-cta', 'Conhecer a obra');
+  info.append(meta, title, desc, go);
   stage.append(views, tag, row, ruler, info, nav);
   hero.append(stage);
   document.body.classList.add('vitrine');
@@ -93,6 +94,8 @@
     meta.replaceChildren(el('b', '', pad(active + 1) + ' / ' + pad(n)), el('span', '', data.eyebrow));
     title.textContent = data.title;
     desc.textContent = data.desc;
+    go.href = data.href;
+    go.setAttribute('aria-label', 'Conhecer a obra ' + data.title);
   }
 
   function setView(name) {
