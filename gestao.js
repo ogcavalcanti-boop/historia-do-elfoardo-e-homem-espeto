@@ -13,7 +13,7 @@
         { name: 'Catálogo e lançamentos', ids: ['catalogo'] },
         { name: 'Antes Que Você Fosse Embora', ids: ['romance', 'livro'] },
         { name: 'A Menina do Outro Lado', ids: ['suspense-universe', 'suspense'] }],
-      links: [['HQs de Taboas City', '/admin.html'], ['As Fitas de Konrad Weiss', '/admin-konrad.html'], ['Doze Segundos', '/admin-doze.html'], ['Moderar resenhas', '/admin-resenhas.html']] },
+      links: [['HQs de Taboas City', '/admin.html'], ['As Fitas de Konrad Weiss', '/admin-konrad.html'], ['Doze Segundos', '/admin-doze.html'], ['Moderar comentários', '/admin-resenhas.html']] },
     { name: 'Aparência', views: [
         { name: 'Capas e destaques', ids: ['destaque-livro', 'capas', 'suspense-feature'] },
         { name: 'Imagens de abertura', ids: ['visual'] },

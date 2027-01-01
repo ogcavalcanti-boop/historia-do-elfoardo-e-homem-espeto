@@ -1,36 +1,62 @@
-/* Resenhas do público, antes do rodapé. Todo texto é inserido como texto puro. */
+/* Comentários do público. Todo texto é inserido como texto puro. */
 (() => {
   'use strict';
   const footer = document.querySelector('body > footer');
-  if (!footer) return;
+  const antes = document.getElementById('editora') || footer;
+  if (!antes) return;
   const ALVOS = { site: 'O site', elfoardo: 'Elfoardo & Homem Espeto', antes: 'Antes Que Você Fosse Embora', menina: 'A Menina do Outro Lado' };
   const p = location.pathname;
   const daPagina = p.includes('taboas-city') ? 'elfoardo' : p.includes('antes-que') ? 'antes' : p.includes('a-menina') ? 'menina' : '';
   const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
+  const foto = (url, nome) => {
+    const a = el('span', 'rs-foto', (nome || '?').trim().charAt(0).toUpperCase());
+    if (url) { const i = el('img'); i.alt = ''; i.referrerPolicy = 'no-referrer'; i.onerror = () => i.remove(); i.src = url; a.append(i); }
+    return a;
+  };
   const sec = el('section', 'rs'); sec.id = 'resenhas';
-  const box = el('div', 'rs-box');
-  box.append(el('small', '', 'Quem leu, comenta'), el('h2', '', 'Resenhas'));
-  const filtros = el('div', 'rs-filtros'), lista = el('div', 'rs-lista'), area = el('div', 'rs-area');
-  box.append(filtros, lista, area); sec.append(box); footer.before(sec);
-  let todas = [], filtro = daPagina;
+  const box = el('div', 'rs-box'), titulo = el('h2', '', 'Comentários');
+  const form = el('form', 'rs-form'), lista = el('div', 'rs-lista'), mais = el('button', 'rs-mais');
+  const minha = foto('', '?'), campo = el('div', 'rs-campo'), texto = el('textarea'), acoes = el('div', 'rs-acoes');
+  texto.rows = 1; texto.maxLength = 1000; texto.placeholder = 'Adicione um comentário...'; texto.setAttribute('aria-label', 'Seu comentário');
+  const alvo = el('select'); alvo.setAttribute('aria-label', 'Sobre o quê'); Object.entries(ALVOS).forEach(([v, n]) => { const o = el('option', '', 'Sobre: ' + n); o.value = v; alvo.append(o); }); alvo.value = daPagina || 'site';
+  const enviar = el('button', 'rs-btn', 'Comentar'); enviar.type = 'submit'; enviar.disabled = true;
+  const msg = el('p', 'rs-msg'); msg.setAttribute('role', 'status');
+  acoes.append(alvo, enviar); campo.append(texto, acoes, msg); form.append(minha, campo);
+  mais.type = 'button'; mais.hidden = true;
+  box.append(titulo, form, lista, mais); sec.append(box); antes.before(sec);
+  let todos = [], aberto = false;
 
-  function mostrar() {
-    filtros.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.a === filtro)));
-    const itens = todas.filter(r => !filtro || r.alvo === filtro).slice(0, 12);
-    lista.replaceChildren(...itens.map(r => {
-      const card = el('article', 'rs-card');
-      const notas = el('div', 'rs-notas', '★'.repeat(r.stars) + '☆'.repeat(5 - r.stars)); notas.setAttribute('aria-label', r.stars + ' de 5');
-      card.append(notas, el('p', '', r.text), el('strong', '', r.name), el('span', '', (ALVOS[r.alvo] || '') + ' · ' + new Date(r.date).toLocaleDateString('pt-BR')));
-      return card;
-    }));
-    if (!itens.length) lista.append(el('p', 'rs-vazio', 'Ainda não há resenhas aqui. A primeira pode ser a sua.'));
+  function quando(data) {
+    const s = (Date.now() - new Date(data)) / 1000;
+    if (s < 60) return 'agora';
+    if (s < 3600) return 'há ' + Math.floor(s / 60) + ' min';
+    if (s < 86400) return 'há ' + Math.floor(s / 3600) + ' h';
+    return new Date(data).toLocaleDateString('pt-BR');
   }
-  [['', 'Todas'], ...Object.entries(ALVOS)].forEach(([a, nome]) => {
-    const b = el('button', '', nome); b.type = 'button'; b.dataset.a = a;
-    b.addEventListener('click', () => { filtro = a; mostrar(); }); filtros.append(b);
-  });
+  function cartao(c) {
+    const item = el('article', 'rs-item'), corpo = el('div', 'rs-corpo'), topo = el('div', 'rs-topo');
+    topo.append(el('strong', '', c.name), el('span', '', quando(c.date) + (daPagina ? '' : ' · ' + (ALVOS[c.alvo] || ''))));
+    const t = el('p', 'rs-texto', c.text); corpo.append(topo, t);
+    if (c.text.length > 220 || c.text.split('\n').length > 4) {
+      t.classList.add('curto');
+      const b = el('button', 'rs-ler', 'Ler mais'); b.type = 'button';
+      b.addEventListener('click', () => { b.textContent = t.classList.toggle('curto') ? 'Ler mais' : 'Ler menos'; });
+      corpo.append(b);
+    }
+    item.append(foto(c.photo, c.name), corpo);
+    return item;
+  }
+  function mostrar() {
+    const itens = todos.filter(c => !daPagina || c.alvo === daPagina);
+    titulo.textContent = itens.length ? itens.length + (itens.length === 1 ? ' comentário' : ' comentários') : 'Comentários';
+    lista.replaceChildren(...(aberto ? itens : itens.slice(0, 2)).map(cartao));
+    if (!itens.length) lista.append(el('p', 'rs-msg', 'Ainda não há comentários. Escreva o primeiro.'));
+    mais.hidden = itens.length <= 2;
+    mais.textContent = aberto ? 'Mostrar menos' : 'Ler mais comentários (' + (itens.length - 2) + ')';
+  }
+  mais.addEventListener('click', () => { aberto = !aberto; mostrar(); });
   mostrar();
-  fetch('/api/reviews').then(r => r.json()).then(d => { todas = Array.isArray(d.reviews) ? d.reviews : []; mostrar(); }).catch(() => {});
+  fetch('/api/reviews').then(r => r.json()).then(d => { if (Array.isArray(d.comments)) todos = d.comments; mostrar(); }).catch(() => {});
 
   const carregar = src => new Promise((ok, erro) => { const s = el('script'); s.src = src; s.onload = ok; s.onerror = erro; document.head.append(s); });
   let cliente;
@@ -40,38 +66,39 @@
     cliente = cliente || window.supabase.createClient(window.SELO_AUTH_CONFIG.url, window.SELO_AUTH_CONFIG.anonKey);
     return (await cliente.auth.getSession()).data.session;
   }
-
-  const abrir = el('button', 'rs-btn', 'Escrever resenha'); abrir.type = 'button'; area.append(abrir);
-  abrir.addEventListener('click', async () => {
-    abrir.disabled = true;
-    let sessao; try { sessao = await conta(); } catch { abrir.disabled = false; area.append(el('p', 'rs-msg', 'Não foi possível carregar as contas. Tente de novo.')); return; }
-    if (!sessao) {
-      const entrar = el('a', 'rs-btn', 'Entrar para comentar'); entrar.href = '/?conta=entrar';
-      const botao = document.getElementById('accountBtn');
-      if (botao) entrar.addEventListener('click', e => { e.preventDefault(); botao.click(); area.replaceChildren(abrir); abrir.disabled = false; });
-      area.replaceChildren(el('p', 'rs-msg', 'Para evitar spam, é preciso entrar na sua conta. Depois volte aqui.'), entrar);
-      return;
-    }
-    const form = el('form', 'rs-form');
-    const campo = (rotulo, node) => { const l = el('label', '', rotulo); l.append(node); return l; };
-    const alvo = el('select'); Object.entries(ALVOS).forEach(([v, n]) => { const o = el('option', '', n); o.value = v; alvo.append(o); }); alvo.value = filtro || 'site';
-    const nota = el('select'); ['5', '4', '3', '2', '1'].forEach(v => { const o = el('option', '', '★'.repeat(+v) + '☆'.repeat(5 - v)); o.value = v; nota.append(o); });
-    const nome = el('input'); nome.required = true; nome.minLength = 2; nome.maxLength = 40;
-    nome.value = (sessao.user.user_metadata?.full_name || sessao.user.user_metadata?.name || '').slice(0, 40);
-    const texto = el('textarea'); texto.required = true; texto.minLength = 10; texto.maxLength = 600; texto.rows = 5;
-    const enviar = el('button', 'rs-btn', 'Enviar'); enviar.type = 'submit';
-    const msg = el('p', 'rs-msg'); msg.setAttribute('role', 'status');
-    form.append(campo('Sobre', alvo), campo('Sua nota', nota), campo('Nome que vai aparecer', nome), campo('Comentário', texto), enviar, msg);
-    area.replaceChildren(form);
-    form.addEventListener('submit', async e => {
-      e.preventDefault(); enviar.disabled = true; msg.textContent = 'Enviando...';
-      try {
-        const atual = await conta();
-        const r = await fetch('/api/reviews', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + atual?.access_token }, body: JSON.stringify({ alvo: alvo.value, stars: +nota.value, name: nome.value, text: texto.value }) });
-        const d = await r.json().catch(() => ({}));
-        if (!r.ok) throw new Error(d.error || 'Não foi possível enviar.');
-        area.replaceChildren(el('p', 'rs-msg', 'Recebemos sua resenha. Ela aparece aqui depois da aprovação. Obrigado!'));
-      } catch (erro) { msg.textContent = erro.message; enviar.disabled = false; }
-    });
+  function pedirLogin() {
+    const entrar = el('a', 'rs-ler', 'Entrar ou criar conta'); entrar.href = '/?conta=entrar';
+    const botao = document.getElementById('accountBtn');
+    if (botao) entrar.addEventListener('click', e => { e.preventDefault(); botao.click(); });
+    msg.replaceChildren('Para comentar, é preciso entrar. ', entrar);
+  }
+  let preparado = false;
+  async function preparar() {
+    if (preparado) return;
+    preparado = true;
+    try {
+      const sessao = await conta();
+      if (!sessao) { preparado = false; return pedirLogin(); }
+      msg.textContent = '';
+      const u = sessao.user;
+      const r = await cliente.from('reader_profiles').select('display_name,avatar_url').eq('id', u.id).maybeSingle().then(x => x.data, () => null);
+      const nova = foto(r?.avatar_url, r?.display_name || u.user_metadata?.full_name || u.user_metadata?.name || u.email);
+      minha.replaceChildren(...nova.childNodes);
+    } catch { preparado = false; }
+  }
+  texto.addEventListener('focus', () => { form.classList.add('ativo'); preparar(); });
+  texto.addEventListener('input', () => { enviar.disabled = !texto.value.trim(); texto.style.height = 'auto'; texto.style.height = texto.scrollHeight + 'px'; });
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!texto.value.trim()) return;
+    enviar.disabled = true; msg.textContent = 'Publicando...';
+    try {
+      const sessao = await conta();
+      if (!sessao) { pedirLogin(); enviar.disabled = false; return; }
+      const r = await fetch('/api/reviews', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + sessao.access_token }, body: JSON.stringify({ alvo: alvo.value, text: texto.value }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || 'Não foi possível publicar.');
+      todos.unshift(d.comment); texto.value = ''; texto.style.height = 'auto'; msg.textContent = ''; mostrar();
+    } catch (erro) { msg.textContent = erro.message; enviar.disabled = false; }
   });
 })();

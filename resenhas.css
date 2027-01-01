@@ -1,16 +1,22 @@
-/* Resenhas */
-.rs{background:#1d1816;color:#f4eee5;padding:64px 0;font-family:"DM Sans",system-ui,sans-serif;border-top:1px solid #ffffff1a}
-.rs *{box-sizing:border-box}.rs-box{width:min(1120px,calc(100% - 40px));margin:0 auto}
-.rs small{display:block;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#FFD21F}
-.rs h2{font:500 clamp(34px,6vw,52px)/1.05 "Playfair Display",Georgia,serif!important;margin:10px 0 24px;color:#f4eee5}
-.rs-filtros{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}
-.rs .rs-filtros button{flex:none;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid #ffffff3d;background:transparent;color:#f4eee5;font:600 13px "DM Sans",sans-serif;cursor:pointer}
-.rs .rs-filtros button[aria-pressed=true]{background:#FFD21F;border-color:#FFD21F;color:#000}
-.rs-lista{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin:20px 0 28px}
-.rs-card{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:18px;padding:20px;min-width:0;overflow-wrap:anywhere}
-.rs-card p{margin:12px 0 16px;line-height:1.7;white-space:pre-line}.rs-card strong{display:block}.rs-card span{font-size:12px;color:#b9b0a6}
-.rs-notas{color:#FFD21F;letter-spacing:3px}.rs-vazio,.rs-msg{color:#cfc6bb;line-height:1.7}
-.rs .rs-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border:0;border-radius:99px;background:#FFD21F;color:#000;font:700 12px "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;text-decoration:none}
-.rs .rs-btn:disabled{opacity:.6}
-.rs-form{display:grid;gap:14px;max-width:560px}.rs-form label{display:grid;gap:6px;font-size:13px;font-weight:700}
-.rs-form input,.rs-form select,.rs-form textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid #ffffff40;background:#100d0c;color:#fff;font:400 16px "DM Sans",sans-serif}
+/* Comentários */
+.rs{background:#1d1816;color:#f4eee5;padding:48px 0;font-family:"DM Sans",system-ui,sans-serif;border-top:1px solid #ffffff1a}
+.rs *{box-sizing:border-box}.rs-box{width:min(760px,calc(100% - 32px));margin:0 auto}
+.rs h2{font:700 22px "DM Sans",system-ui,sans-serif!important;letter-spacing:0!important;margin:0 0 22px;color:#f4eee5}
+.rs-form,.rs-item{display:flex;gap:14px;align-items:flex-start}
+.rs-foto{position:relative;flex:0 0 42px;width:42px;height:42px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#8a2f3d;color:#fff;font-weight:700;font-size:17px}
+.rs-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rs-campo,.rs-corpo{flex:1;min-width:0}
+.rs textarea{display:block;width:100%;min-height:42px;max-height:240px;padding:10px 0;border:0;border-bottom:1px solid #ffffff4d;border-radius:0;background:transparent;color:#fff;font:400 16px/1.4 "DM Sans",sans-serif;resize:none;outline:0}
+.rs textarea:focus{border-bottom:2px solid #FFD21F}
+.rs-acoes{display:none;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:12px}.rs-form.ativo .rs-acoes{display:flex}
+.rs select{min-height:44px;max-width:100%;padding:0 12px;border-radius:99px;border:1px solid #ffffff40;background:#100d0c;color:#fff;font:400 14px "DM Sans",sans-serif}
+.rs .rs-btn{min-height:44px;padding:0 22px;border:0;border-radius:99px;background:#FFD21F;color:#000;font:700 14px "DM Sans",sans-serif;cursor:pointer}
+.rs .rs-btn:disabled{background:#ffffff1f;color:#ffffff80;cursor:default}
+.rs-msg{color:#cfc6bb;line-height:1.6;margin:10px 0 0;font-size:14px}.rs-msg:empty{display:none}
+.rs-lista{display:grid;gap:22px;margin-top:28px}
+.rs-topo{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;font-size:14px}.rs-topo span{font-size:12px;color:#b0a79d}
+.rs-texto{margin:5px 0 0;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere}
+.rs-texto.curto{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.rs .rs-ler{display:inline-block;min-height:32px;padding:6px 0;border:0;background:transparent;color:#FFD21F;font:700 14px "DM Sans",sans-serif;cursor:pointer;text-decoration:none}
+.rs .rs-mais{width:100%;min-height:48px;margin-top:22px;border-radius:99px;border:1px solid #ffffff3d;background:transparent;color:#f4eee5;font:700 14px "DM Sans",sans-serif;cursor:pointer}
+.rs .rs-mais[hidden]{display:none}
