@@ -127,6 +127,7 @@
     ALL.forEach(id => { const s = byId(id); if (s) s.hidden = !view.ids.includes(id); });
     [...areas.children].forEach((b, i) => b.setAttribute('aria-current', String(AREAS[i] === area)));
     mostrarTrava();
+    window.dispatchEvent(new CustomEvent('editor-secao', { detail: view.ids[0] }));
     window.scrollTo(0, 0);
     tabs.replaceChildren();
     const dentro = (area.ocultas || []).includes(view);
@@ -168,7 +169,7 @@
     paint();
   };
   // A barra das outras páginas do editor chega aqui por #livros, #site etc.
-  const destino = () => ({ livros: 'estante', leitores: 'selos', site: 'capas', vendas: 'numeros' })[location.hash.slice(1)] || 'dashboard';
+  const destino = () => { const h = location.hash.slice(1); return ({ livros: 'estante', leitores: 'selos', site: 'capas', vendas: 'numeros' })[h] || (ALL.includes(h) ? h : 'dashboard'); };
   const abrirDestino = () => activateEditorSection(destino());
   window.addEventListener('editor-aberto', () => setTimeout(abrirDestino, 0));
   window.addEventListener('hashchange', abrirDestino);

@@ -48,9 +48,19 @@ html body.gestao .g-livro h3{margin:0 0 6px}
 .g-status{display:inline-block;font:700 11px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:99px;background:#e3f0e4;color:#1f5b2a}
 .g-status.aguarda{background:#fbeecb;color:#6b4d00}
 .g-trava{display:grid;gap:10px;max-width:420px}
-.g-barra{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;background:#17130f;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
-html body.gestao .g-barra a{flex:1;text-align:center;padding:12px 2px;border-radius:8px;color:#cfc7bd;font:600 12px Inter,system-ui,sans-serif;text-decoration:none}
-@media(max-width:700px){html body.gestao .g-areas{position:fixed;left:0;right:0;top:auto;bottom:0;margin:0;border:0;border-radius:0;background:#17130f;z-index:60;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
-html body.gestao .g-areas button{color:#cfc7bd}html body.gestao .g-areas button[aria-current=true]{background:var(--g-accent);color:#fff}}
-html body.gestao{padding-bottom:80px}
 .es-entrar{display:grid;gap:12px;text-align:center;padding:8px}
+
+/* barra do topo com todas as funções */
+.eb{position:sticky;top:0;z-index:100;background:#17130f;padding-top:env(safe-area-inset-top)}
+.eb-linha{display:flex;align-items:center;gap:8px;padding:8px}
+.eb-faixa{display:flex;gap:6px;overflow-x:auto;position:relative;scrollbar-width:none;min-width:0}
+.eb-faixa::-webkit-scrollbar{display:none}
+html body.gestao .eb :is(a,button){flex:none;display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border:1px solid #ffffff26;border-radius:10px;background:transparent;color:#f1ebe2!important;font:600 14px Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer}
+html body.gestao .eb [aria-current=true]{background:var(--g-accent);border-color:var(--g-accent)}
+html body.gestao .eb .eb-todas{background:#f1ebe2;color:#17130f!important}
+.eb-menu{max-height:calc(100dvh - 70px);overflow-y:auto;padding:4px 12px 16px;border-top:1px solid #ffffff1f}
+.eb-grupo{display:flex;flex-wrap:wrap;gap:8px;padding-top:14px}
+.eb-grupo strong{flex-basis:100%;color:#b6ac9f;font:700 11px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+html body.gestao.com-barra{padding-bottom:0}
+html body.gestao.com-barra :is(.g-areas,.g-tabs,header){display:none!important}
+html body.gestao.com-barra .note,html body.gestao.com-barra .note *{color:#f1ebe2!important}

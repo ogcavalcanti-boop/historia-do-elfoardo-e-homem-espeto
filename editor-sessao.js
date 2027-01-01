@@ -30,6 +30,11 @@
 
   window.EditorSessao = {
     liberado: () => !!(senha || senhaDeReserva),
+    async sair() {
+      senha = senhaDeReserva = '';
+      if (cliente) await cliente.auth.signOut({ scope: 'local' });
+      location.reload();
+    },
     async liberar(valor) {
       const r = await original('/api/admin/creator-codes', { headers: { Authorization: 'Bearer ' + valor }, cache: 'no-store' });
       if (r.ok) senha = valor;
@@ -38,14 +43,7 @@
   };
 
   const novo = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
-  function barra() {
-    if (document.getElementById('dashboard') || document.querySelector('.g-barra')) return;
-    const nav = novo('nav', 'g-barra'); nav.setAttribute('aria-label', 'Áreas de gestão');
-    [['Início', ''], ['Livros', '#livros'], ['Leitores', '#leitores'], ['Site', '#site'], ['Vendas', '#vendas']].forEach(([nome, h]) => {
-      const a = novo('a', '', nome); a.href = '/admin-selo.html' + h; nav.append(a);
-    });
-    document.body.classList.add('gestao'); document.body.append(nav);
-  }
+  const barra = () => window.EditorBarra && window.EditorBarra();
 
   async function iniciar() {
     const campo = document.getElementById('password') || document.getElementById('s');

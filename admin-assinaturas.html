@@ -14,4 +14,4 @@ async function remove(i){if(!confirm("Excluir este plano?"))return;plans.splice(
 $("enter").onclick=async()=>{password=$("password").value;try{const d=await api("/api/admin/plans");plans=d.plans||[];$("login").hidden=true;$("editor").hidden=false;render()}catch(e){password="";msg("loginStatus",e.message,"bad")}};
 $("planForm").onsubmit=async e=>{e.preventDefault();const i=+$("planIndex").value,p={id:$("id").value.trim().toLowerCase().replace(/\s+/g,"-"),name:$("name").value.trim(),priceCents:Math.round(Number($("price").value)*100),interval:$("interval").value,description:$("description").value.trim(),features:$("features").value.split("\n").map(x=>x.trim()).filter(Boolean),active:$("active").checked,highlight:$("highlight").checked};if(i<0)plans.push(p);else plans[i]=p;await save();reset()};
 $("reset").onclick=reset;
-</script></body></html>
+</script><link rel="stylesheet" href="/gestao.css?v=3"><script src="/editor-barra.js?v=1"></script><script>EditorBarra()</script></body></html>
