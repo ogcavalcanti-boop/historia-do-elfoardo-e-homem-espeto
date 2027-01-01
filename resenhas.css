@@ -1,0 +1,16 @@
+/* Resenhas */
+.rs{background:#1d1816;color:#f4eee5;padding:64px 0;font-family:"DM Sans",system-ui,sans-serif;border-top:1px solid #ffffff1a}
+.rs *{box-sizing:border-box}.rs-box{width:min(1120px,calc(100% - 40px));margin:0 auto}
+.rs small{display:block;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#FFD21F}
+.rs h2{font:500 clamp(34px,6vw,52px)/1.05 "Playfair Display",Georgia,serif!important;margin:10px 0 24px;color:#f4eee5}
+.rs-filtros{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}
+.rs .rs-filtros button{flex:none;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid #ffffff3d;background:transparent;color:#f4eee5;font:600 13px "DM Sans",sans-serif;cursor:pointer}
+.rs .rs-filtros button[aria-pressed=true]{background:#FFD21F;border-color:#FFD21F;color:#000}
+.rs-lista{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin:20px 0 28px}
+.rs-card{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:18px;padding:20px;min-width:0;overflow-wrap:anywhere}
+.rs-card p{margin:12px 0 16px;line-height:1.7;white-space:pre-line}.rs-card strong{display:block}.rs-card span{font-size:12px;color:#b9b0a6}
+.rs-notas{color:#FFD21F;letter-spacing:3px}.rs-vazio,.rs-msg{color:#cfc6bb;line-height:1.7}
+.rs .rs-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border:0;border-radius:99px;background:#FFD21F;color:#000;font:700 12px "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.rs .rs-btn:disabled{opacity:.6}
+.rs-form{display:grid;gap:14px;max-width:560px}.rs-form label{display:grid;gap:6px;font-size:13px;font-weight:700}
+.rs-form input,.rs-form select,.rs-form textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid #ffffff40;background:#100d0c;color:#fff;font:400 16px "DM Sans",sans-serif}
