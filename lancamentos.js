@@ -9,6 +9,9 @@
   const box = el('div', 'lanc-box');
   const copy = el('div', 'lanc-copy');
   copy.append(el('small', '', 'Próximos lançamentos'), el('h2', '', '5 de janeiro'), el('p', '', 'Doze Segundos e As Fitas de Konrad Weiss chegam ao catálogo da Selo Cavalcanti.'));
+  const ver = el('a', 'lanc-ver', 'Ver os lançamentos'); ver.href = '/lancamentos/';
+  ver.style.cssText = 'display:inline-flex;align-items:center;min-height:48px;padding:0 24px;margin-top:16px;border-radius:99px;background:#FFD21F;color:#000;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none';
+  copy.append(ver);
   const books = el('div', 'lanc-books');
   [
     { title: 'Doze Segundos', cover: '/capas/doze-segundos.jpg', desc: 'Em breve.', tags: ['05 · 01'] },

@@ -1,0 +1,6 @@
+/* Páginas Sobre, Perguntas e Lançamentos */
+.p-texto{max-width:760px}.p-texto p{line-height:1.8;font-size:16px}.p-texto h2{margin:36px 0 10px}body.u .p-texto a:not(.u-btn){text-decoration:underline;text-underline-offset:3px}
+.p-texto details{border-bottom:1px solid var(--u-line);padding:4px 0}.p-texto summary{cursor:pointer;font-weight:700;font-size:16px;padding:16px 0;min-height:48px}
+.p-conta{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}.p-conta span{display:grid;justify-items:center;min-width:72px;padding:12px 8px;border:1px solid #ffffff2e;border-radius:16px;background:#ffffff0d;font-size:11px;letter-spacing:.14em;text-transform:uppercase}.p-conta b{font:600 30px "Playfair Display",Georgia,serif;letter-spacing:0}.p-conta.fim{font-size:17px}
+.p-livros{display:grid;gap:44px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.p-livro{display:grid;grid-template-columns:40% 1fr;gap:22px;align-items:start}.p-livro img{width:100%;height:auto;border-radius:3px 8px 8px 3px;box-shadow:0 18px 34px #0004}.p-livro h2{margin:8px 0 10px;font-size:28px}.p-livro p{line-height:1.7;margin:0}
+@media(max-width:480px){.p-livro{grid-template-columns:1fr}.p-livro img{width:66%;margin:auto}.p-conta span{min-width:0;flex:1}}

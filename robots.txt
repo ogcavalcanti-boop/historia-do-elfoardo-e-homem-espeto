@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://taboas-city-comics.pages.dev/sitemap.xml

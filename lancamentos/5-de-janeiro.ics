@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Selo Cavalcanti//Lancamentos//PT
+BEGIN:VEVENT
+UID:lancamento-20270105@selocavalcanti
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Lançamentos Selo Cavalcanti
+DESCRIPTION:Doze Segundos e As Fitas de Konrad Weiss. https://taboas-city-comics.pages.dev/lancamentos/
+URL:https://taboas-city-comics.pages.dev/lancamentos/
+END:VEVENT
+END:VCALENDAR
