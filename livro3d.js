@@ -211,7 +211,7 @@
   }
   function todas() {
     return Promise.all([novas(), capaTaboas()]).then(([extra, capa]) =>
-      [Object.assign({}, OBRAS[0], { cover: capa }), OBRAS[1], OBRAS[2]].concat(extra));
+      [OBRAS[1], OBRAS[2]].concat(extra, Object.assign({}, OBRAS[0], { cover: capa }))); // HQ sempre por último
   }
 
   // Prateleira de obras; "except" retira a obra da página atual.

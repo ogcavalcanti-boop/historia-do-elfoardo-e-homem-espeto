@@ -365,7 +365,7 @@ h1{color:var(--wine-deep)}.lead{color:var(--muted)}
 <div class="style-editor-grid">
 <div class="asset style-controls">
 <label for="stylePage">Página do site</label><select id="stylePage">
-<option value="home">Página inicial</option><option value="assinaturas">Planos e assinaturas</option><option value="obras">Publicações</option><option value="taboas">Universo Taboas City</option><option value="romance">Universo Antes Que Você Fosse Embora</option><option value="termos">Termos de uso</option><option value="privacidade">Privacidade e segurança</option>
+<option value="home">Página inicial</option><option value="assinaturas">Planos e assinaturas</option><option value="obras">Publicações</option><option value="romance">Universo Antes Que Você Fosse Embora</option><option value="taboas">Universo Taboas City</option><option value="termos">Termos de uso</option><option value="privacidade">Privacidade e segurança</option>
 </select>
 <div class="style-color-grid">
 <div><label for="styleBg">Fundo</label><input id="styleBg" type="color" value="#f3eadc"></div>
@@ -730,6 +730,6 @@ async function removeImage(id){const image=items.find(item=>item.id===id);if(!im
 $("refreshBtn").addEventListener("click",async()=>{try{await loadItems()}catch(error){alert(error.message)}});
 $("logoutBtn").addEventListener("click",()=>{Object.values(romanceObjectUrls).forEach(url=>URL.revokeObjectURL(url));Object.keys(romanceObjectUrls).forEach(key=>delete romanceObjectUrls[key]);secret="";items=[];$("password").value="";$("romanceNav").hidden=true;$("bookNav").hidden=true;$("suspenseNav").hidden=true;$("suspenseUniverseNav").hidden=true;$("suspenseFeatureNav").hidden=true;activateEditorSection("dashboard");$("editor").hidden=true;$("loginPanel").hidden=false;status($("loginStatus"),"Você saiu do editor.")});
 </script>
-<script src="/gestao.js?v=4"></script>
+<script src="/gestao.js?v=5"></script>
 </body>
 </html>

@@ -59,7 +59,10 @@
 
   let active = 0, view = 'wave', items = [];
 
+  const HQ = '/universos/taboas-city/';
+
   function build() {
+    books.sort((a, b) => (a.href === HQ) - (b.href === HQ)); // a HQ fica sempre por último
     row.replaceChildren();
     ruler.replaceChildren();
     items = books.map((data, i) => {
@@ -237,7 +240,7 @@
       if (photo || !data) return;
       // Capa enviada no painel especificamente para este carrossel.
       const own = typeof publicationCoverUrls === 'undefined' ? '' :
-        publicationIndex === 1 ? publicationCoverUrls.romance : publicationIndex === 2 ? publicationCoverUrls.suspense : '';
+        publicationIndex === 0 ? publicationCoverUrls.romance : publicationIndex === 1 ? publicationCoverUrls.suspense : '';
       if (own) data = Object.assign({}, data, { cover: own });
       pair.href = data.href;
       pair.setAttribute('aria-label', 'Abrir ' + data.title);
@@ -271,19 +274,20 @@
   Promise.all([getJson('/api/gallery'), getJson('/api/suspense-world')]).then(([gallery, suspense]) => {
     let changed = false;
     const synopsis = suspense && suspense.world && suspense.world.synopsis;
-    const menina = books.find(b => b.href === publications[2].href);
+    const menina = books.find(b => b.href === publications[1].href);
     if (synopsis && menina) { menina.desc = synopsis; changed = true; }
     const all = (gallery && gallery.items) || [];
     let covers = all.filter(x => x.imageType === 'hero-cover');
     if (!covers.length) covers = all.filter(x => x.imageType === 'selo-cover');
-    const main = all.find(x => books[0].cover.endsWith('/' + x.id));
+    const hq = books.find(b => b.href === HQ);
+    const main = all.find(x => hq.cover.endsWith('/' + x.id));
     const seen = new Set([String((main && main.chapter) || '1')]);
     covers.sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)));
     covers.forEach(item => {
       const chapter = String(item.chapter || '1');
-      if (seen.has(chapter) || books[0].cover.endsWith('/' + item.id)) return;
+      if (seen.has(chapter) || hq.cover.endsWith('/' + item.id)) return;
       seen.add(chapter);
-      books.push(Object.assign({}, books[0], { title: books[0].title + ' · Capítulo ' + pad(chapter), cover: item.url }));
+      books.push(Object.assign({}, hq, { title: hq.title + ' · Capítulo ' + pad(chapter), cover: item.url }));
       changed = true;
     });
     if (changed) build();
@@ -306,6 +310,8 @@
         link.append(cover, el('span', '', o.title));
         worksCarousel.append(link);
       });
+      const last = worksCarousel.querySelector('[href="' + HQ + '"]');
+      if (last) worksCarousel.append(last);
     };
     if (typeof renderWorksLibrary === 'function') {
       const original = renderWorksLibrary;
