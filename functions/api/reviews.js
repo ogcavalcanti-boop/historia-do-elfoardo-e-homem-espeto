@@ -3,7 +3,7 @@ import { authenticateReader, json } from "./billing/_shared.js";
 // Comentários do público: aparecem na hora, só para quem entrou na conta. O editor pode apagar.
 const SUPABASE_URL = "https://ezehejcnkhrwaraknkpe.supabase.co";
 const SUPABASE_KEY = "sb_publishable_NwLzgG1KJcAatmghPI25cA_PgsIVXX3";
-const ALVOS = ["site", "elfoardo", "antes", "menina"];
+const ALVOS = ["site", "elfoardo", "antes", "menina", "doze", "konrad"];
 const PREFIX = "reviews:c:";
 const clean = (v, max) => String(v || "").replace(/[\u0000-\u0009\u000B-\u001F\u007F\u202A-\u202E\u2066-\u2069]/g, "").trim().slice(0, max);
 // A foto só pode vir do armazenamento de contas ou do Google.

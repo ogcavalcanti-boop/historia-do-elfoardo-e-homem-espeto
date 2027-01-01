@@ -4,9 +4,9 @@
   const footer = document.querySelector('body > footer');
   const antes = document.getElementById('editora') || footer;
   if (!antes) return;
-  const ALVOS = { site: 'O site', elfoardo: 'Elfoardo & Homem Espeto', antes: 'Antes Que Você Fosse Embora', menina: 'A Menina do Outro Lado' };
+  const ALVOS = { site: 'O site', elfoardo: 'Elfoardo & Homem Espeto', antes: 'Antes Que Você Fosse Embora', menina: 'A Menina do Outro Lado', doze: 'Doze Segundos', konrad: 'As Fitas de Konrad Weiss' };
   const p = location.pathname;
-  const daPagina = p.includes('taboas-city') ? 'elfoardo' : p.includes('antes-que') ? 'antes' : p.includes('a-menina') ? 'menina' : '';
+  const daPagina = p.includes('taboas-city') ? 'elfoardo' : p.includes('antes-que') ? 'antes' : p.includes('a-menina') ? 'menina' : p.includes('doze-segundos') ? 'doze' : p.includes('konrad') ? 'konrad' : '';
   const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
   const foto = (url, nome) => {
     const a = el('span', 'rs-foto', (nome || '?').trim().charAt(0).toUpperCase());

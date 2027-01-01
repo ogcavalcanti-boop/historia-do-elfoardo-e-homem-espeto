@@ -172,6 +172,11 @@
     { title: 'Antes Que Você Fosse Embora', eyebrow: 'Romance', desc: 'Gabriel tenta manter o coração protegido. Helena concilia um amor que começa a nascer com o cuidado da mãe, cuja memória está mudando.', tags: ['Romance', 'Recomeços'], href: '/universos/antes-que-voce-fosse-embora/', cover: '/capas/antes-frente.webp', back: '/capas/antes-verso.jpg' },
     { title: 'A Menina do Outro Lado', eyebrow: 'Suspense psicológico', desc: 'Quase vinte anos depois de um desaparecimento, uma especialista em áudio reconhece a própria voz infantil em uma gravação esquecida.', tags: ['Suspense', 'Mistério'], href: '/universos/a-menina-do-outro-lado/', cover: '/capas/menina-frente.jpg', back: '/capas/menina-verso.jpg' }
   ];
+  // Lançamentos de 5 de janeiro: entram sozinhos no catálogo e na vitrine nessa data.
+  const LANCADOS = Date.now() < Date.parse('2027-01-05T00:00:00-03:00') ? [] : [
+    { title: 'Doze Segundos', eyebrow: 'Suspense psicológico', desc: 'Um vídeo de doze segundos viraliza. Dias depois, um homem que aparece ao fundo é encontrado morto.', tags: ['Suspense', 'Mistério'], href: '/universos/doze-segundos/', cover: '/capas/doze-segundos.jpg', back: '', cta: 'Conhecer a obra' },
+    { title: 'As Fitas de Konrad Weiss', eyebrow: 'Terror psicológico', desc: 'Algumas gravações deveriam ter permanecido esquecidas.', tags: ['Terror', 'Suspense'], href: '/universos/as-fitas-de-konrad-weiss/', cover: '/capas/konrad-capa.jpg', spine: '/capas/konrad-lombada.jpg', back: '', cta: 'Conhecer a obra' }
+  ];
   const getJson = url => fetch(url).then(r => r.ok ? r.json() : null).catch(() => null);
   const slug = text => String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
@@ -179,8 +184,8 @@
   function novas() {
     return getJson('/api/publications').then(data => {
       const seen = new Set();
-      OBRAS.forEach(o => { seen.add(o.href); seen.add(slug(o.title)); });
-      return ((data && data.publications) || []).filter(p => {
+      OBRAS.concat(LANCADOS).forEach(o => { seen.add(o.href); seen.add(slug(o.title)); });
+      return LANCADOS.concat(((data && data.publications) || []).filter(p => {
         if (!p.title || seen.has(p.href) || seen.has(slug(p.title))) return false;
         seen.add(p.href); seen.add(slug(p.title));
         return true;
@@ -188,7 +193,7 @@
         title: p.title, eyebrow: p.universe || 'Lançamento', desc: p.description || '', tags: p.universe ? [p.universe] : ['Lançamento'],
         source: p.href, cover: p.cover || '', back: '', cta: 'Conhecer a obra',
         href: p.href.startsWith('/universos/') ? '/obra/?livro=' + encodeURIComponent(p.href) : p.href
-      }));
+      })));
     });
   }
   // Capa atual dos quadrinhos, vinda do painel.
