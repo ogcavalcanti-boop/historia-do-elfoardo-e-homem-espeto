@@ -1,6 +1,7 @@
 import { authenticateReader, billingKeyPrefix, emailEntitlementKey, getCreatorPartnerAccess, json } from "./billing/_shared.js";
+import { assinaturaDoLeitor, NIVEL_ANTECIPADO } from "./assinante.js";
 
-// Livros lançados em 5/1. Antes da data só a conta da autoria lê. Depois: uma parte grátis, o resto para assinantes.
+// Livros lançados em 5/1. Antes da data leem a autoria e os assinantes Plus e Premium. Depois: uma parte grátis, o resto para assinantes.
 const CEO_EMAIL = "og.cavalcanti@gmail.com";
 const RELEASE = Date.parse("2027-01-05T00:00:00-03:00");
 const LIVROS = {
@@ -16,9 +17,10 @@ export async function onRequestGet({ request, env }) {
 
   const user = await authenticateReader(request).catch(() => null);
   const isCEO = String(user?.email || "").trim().toLowerCase() === CEO_EMAIL;
-  if (Date.now() < RELEASE && !isCEO) return json({ error: "A leitura abre em 5 de janeiro.", locked: true, release: RELEASE }, 403);
+  const antecipado = !isCEO && Date.now() < RELEASE && !!env.COMICS_IMAGES && (await assinaturaDoLeitor(request, env, user)).nivel >= NIVEL_ANTECIPADO;
+  if (Date.now() < RELEASE && !isCEO && !antecipado) return json({ error: "A leitura abre em 5 de janeiro. Assinantes Plus e Premium já podem ler: entre na sua conta ou veja os planos.", locked: true, release: RELEASE }, 403);
 
-  let full = isCEO;
+  let full = isCEO || antecipado;
   if (user && !full) {
     const prefix = billingKeyPrefix(env, request);
     let entitlement = await env.COMICS_IMAGES.get(prefix + "entitlement:" + user.id, "json").catch(() => null);

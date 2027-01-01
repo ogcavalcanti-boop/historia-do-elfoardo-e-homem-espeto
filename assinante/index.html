@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100e0f"><meta name="robots" content="noindex"><title>Área do assinante · Selo Cavalcanti</title>
+<link rel="icon" type="image/webp" href="/api/favicon?v=20261223b"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/topo.css?v=2">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#100e0f;color:#f3ede4;font:400 15px/1.6 "DM Sans",system-ui,sans-serif}
+main{width:min(880px,calc(100% - 32px));margin:0 auto;padding:36px 0 56px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.15;margin:0}h1{font-size:clamp(32px,8vw,52px)}h2{font-size:24px;margin:40px 0 14px}h3{font-size:19px}
+.selo{display:inline-block;padding:6px 14px;border-radius:99px;background:#FFD21F;color:#000;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+p{color:#bdb5aa;margin:10px 0}
+.livros{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.livro{display:flex;gap:16px;padding:16px;border:1px solid #ffffff1f;border-radius:16px;background:#1a1718}
+.livro img{width:104px;height:156px;object-fit:cover;border-radius:4px;flex:none}
+.livro.fechado img{filter:brightness(.4) saturate(.5)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:99px;background:#FFD21F;color:#000;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;margin:6px 8px 0 0}
+.btn.vazio{background:none;border:1px solid #ffffff4d;color:#fff}
+ul{list-style:none;margin:0;padding:0;border-top:1px solid #ffffff1f}li{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid #ffffff1f}
+li b{font-weight:600}li span{color:#bdb5aa;font-size:13px;text-align:right}li.nao b{color:#77706a}
+</style></head><body>
+<header class="sc-top"><div class="sc-in"><a class="sc-brand" href="/" aria-label="Selo Cavalcanti, página inicial"><b>SC</b><span>SELO CAVALCANTI</span></a><nav class="sc-nav" aria-label="Navegação principal"><a href="/obras/">Catálogo</a><a href="/assinaturas.html">Assinaturas</a><a href="/?conta=entrar">Minha conta</a></nav><a class="sc-cta" href="/assinaturas.html">Planos</a></div></header>
+<main id="area"><p>Abrindo sua área...</p></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/auth-config.js"></script><script src="/assinante/area.js?v=1"></script><script src="/topo.js?v=2"></script></body></html>
