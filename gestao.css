@@ -36,3 +36,21 @@ html body.gestao .g-card strong{display:block;font-size:32px;letter-spacing:-.03
 .g-card span{font-size:13px;color:var(--g-dim)}
 html body.gestao .g-link{color:var(--g-accent);font-weight:600}
 @media(max-width:700px){html body.gestao main.wrap{width:calc(100% - 24px)}.g-areas{margin-top:12px}html body.gestao .g-areas button{flex:1 1 0;padding:10px 2px;font-size:12px}html body.gestao :is(.grid,.romance-grid,.featured-editor-grid,.style-editor-grid,.dashboard-lower,.book-toolbar){grid-template-columns:minmax(0,1fr)!important}html body.gestao #suspenseFeaturePreview{grid-template-columns:1fr!important}html body.gestao .top-links{flex-wrap:wrap}}
+
+/* estante, início e barra inferior */
+.g-hoje{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.g-hoje .g-card{text-decoration:none}
+.g-acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+html body.gestao .g-acao{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--g-line);border-radius:99px;background:#fff;color:var(--g-ink);font:600 13px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.g-livro{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--g-line)}
+.g-livro img{width:76px;height:114px;object-fit:cover;border-radius:4px;box-shadow:0 4px 12px #0003;background:#ddd}
+html body.gestao .g-livro h3{margin:0 0 6px}
+.g-status{display:inline-block;font:700 11px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:99px;background:#e3f0e4;color:#1f5b2a}
+.g-status.aguarda{background:#fbeecb;color:#6b4d00}
+.g-trava{display:grid;gap:10px;max-width:420px}
+.g-barra{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;background:#17130f;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+html body.gestao .g-barra a{flex:1;text-align:center;padding:12px 2px;border-radius:8px;color:#cfc7bd;font:600 12px Inter,system-ui,sans-serif;text-decoration:none}
+@media(max-width:700px){html body.gestao .g-areas{position:fixed;left:0;right:0;top:auto;bottom:0;margin:0;border:0;border-radius:0;background:#17130f;z-index:60;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+html body.gestao .g-areas button{color:#cfc7bd}html body.gestao .g-areas button[aria-current=true]{background:var(--g-accent);color:#fff}}
+html body.gestao{padding-bottom:80px}
+.es-entrar{display:grid;gap:12px;text-align:center;padding:8px}
