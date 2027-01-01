@@ -30,6 +30,7 @@
   }, COVERS[p.href] || { cover: '', back: '' }));
 
   const { makeBook, holdBook } = window.Selo3D;
+  books.push(...(window.Selo3D.emBreve || []));
 
   /* ---------- palco ---------- */
   const stage = el('div', 'vt');
@@ -168,6 +169,9 @@
   });
   controls.append(openBtn);
 
+  // Lançamento ainda fechado: "Conhecer a obra" mostra a capa com cadeado.
+  go.addEventListener('click', e => { if (books[active].trancado) { e.preventDefault(); openDetail(active, go); } });
+
   function openDetail(i, from) {
     const data = books[i];
     opener = from;
@@ -177,11 +181,14 @@
     openBtn.textContent = 'Abrir capa';
     rotate();
     view3d.replaceChildren(made.hold);
+    openBtn.hidden = !!data.trancado;
+    if (data.trancado) view3d.append(window.SeloCadeado());
     const link = el('a', 'vd-cta', data.cta);
     link.href = data.href;
     const list = el('div', 'vd-tags');
     data.tags.forEach(t => list.append(el('span', '', t)));
-    side.replaceChildren(el('small', '', data.eyebrow), el('h2', '', data.title), el('p', '', data.desc), list, link);
+    side.replaceChildren(el('small', '', data.eyebrow), el('h2', '', data.title), el('p', '', data.desc), list);
+    if (!data.trancado) side.append(link);
     detail.setAttribute('aria-label', data.title);
     detail.hidden = false;
     document.body.style.overflow = 'hidden';

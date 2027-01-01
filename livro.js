@@ -20,6 +20,13 @@
     const t = await token();
     const r = await fetch('/api/livro?obra=' + id, { headers: t ? { Authorization: 'Bearer ' + t } : {}, cache: 'no-store' });
     const d = await r.json().catch(() => ({}));
+    if (d.locked) {
+      const capa = document.querySelector('.l-capa');
+      if (capa && window.SeloCadeado) {
+        const caixa = el('div', 'l-capa-caixa'); capa.before(caixa); caixa.append(capa, window.SeloCadeado());
+        const ler = document.querySelector('a[href="#leitura"]'); if (ler) ler.style.setProperty('display', 'none', 'important');
+      }
+    }
     if (!r.ok) { host.replaceChildren(el('p', 'l-aviso', d.error || 'Não foi possível abrir o livro. Tente de novo.')); return; }
 
     const barra = el('div', 'l-barra'), sel = el('select'), menor = el('button', '', 'A−'), maior = el('button', '', 'A+');

@@ -173,10 +173,14 @@
     { title: 'A Menina do Outro Lado', eyebrow: 'Suspense psicológico', desc: 'Quase vinte anos depois de um desaparecimento, uma especialista em áudio reconhece a própria voz infantil em uma gravação esquecida.', tags: ['Suspense', 'Mistério'], href: '/universos/a-menina-do-outro-lado/', cover: '/capas/menina-frente.jpg', back: '/capas/menina-verso.jpg' }
   ];
   // Lançamentos de 5 de janeiro: entram sozinhos no catálogo e na vitrine nessa data.
-  const LANCADOS = Date.now() < Date.parse('2027-01-05T00:00:00-03:00') ? [] : [
+  const ANTES_DO_DIA = Date.now() < Date.parse('2027-01-05T00:00:00-03:00');
+  const NOVOS = [
     { title: 'Doze Segundos', eyebrow: 'Suspense psicológico', desc: 'Um vídeo de doze segundos viraliza. Dias depois, um homem que aparece ao fundo é encontrado morto.', tags: ['Suspense', 'Mistério'], href: '/universos/doze-segundos/', cover: '/capas/doze-segundos.jpg', back: '', cta: 'Conhecer a obra' },
     { title: 'As Fitas de Konrad Weiss', eyebrow: 'Terror psicológico', desc: 'Algumas gravações deveriam ter permanecido esquecidas.', tags: ['Terror', 'Suspense'], href: '/universos/as-fitas-de-konrad-weiss/', cover: '/capas/konrad-capa.jpg', spine: '/capas/konrad-lombada.jpg', back: '', cta: 'Conhecer a obra' }
   ];
+  const LANCADOS = ANTES_DO_DIA ? [] : NOVOS;
+  // Antes da data, só a vitrine mostra os dois, com cadeado ao abrir.
+  const emBreve = ANTES_DO_DIA ? NOVOS.map(o => Object.assign({ trancado: true }, o)) : [];
   const getJson = url => fetch(url).then(r => r.ok ? r.json() : null).catch(() => null);
   const slug = text => String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
@@ -184,7 +188,7 @@
   function novas() {
     return getJson('/api/publications').then(data => {
       const seen = new Set();
-      OBRAS.concat(LANCADOS).forEach(o => { seen.add(o.href); seen.add(slug(o.title)); });
+      OBRAS.concat(NOVOS).forEach(o => { seen.add(o.href); seen.add(slug(o.title)); });
       return LANCADOS.concat(((data && data.publications) || []).filter(p => {
         if (!p.title || seen.has(p.href) || seen.has(slug(p.title))) return false;
         seen.add(p.href); seen.add(slug(p.title));
@@ -223,6 +227,6 @@
     });
   }
 
-  window.Selo3D = { el, cull, semCorte, makeBook, holdBook, viewer, novas, todas, prateleira, obras: OBRAS };
+  window.Selo3D = { el, cull, semCorte, makeBook, holdBook, viewer, novas, todas, prateleira, obras: OBRAS, emBreve };
   document.querySelectorAll('[data-prateleira]').forEach(h => prateleira(h, h.dataset.prateleira));
 })();
