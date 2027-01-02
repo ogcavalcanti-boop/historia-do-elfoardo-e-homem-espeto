@@ -28,7 +28,7 @@
     tela.style.visibility = 'hidden'; css.onload = () => { tela.style.visibility = ''; };
 
     const topo = el('div', 'top'), sair = el('button', 'sair', 'Voltar ao editor'), conta = el('span', 'conta'); sair.type = 'button'; topo.append(sair, conta);
-    const cena = el('div', 'cena'), img = el('img'); img.src = '/capas/doze-cena.jpg'; img.alt = 'A mureta da Ponta da Praia à noite, diante do canal do porto';
+    const cena = el('div', 'cena'), img = el('img'); img.src = '/capas/doze-cena.jpg?v=2'; img.alt = 'A mureta da Ponta da Praia à noite, diante do canal do porto';
     cena.append(img, el('i', 'fx vela'), el('i', 'fx rec'), el('i', 'fx janela'), el('i', 'fx lampada'), el('i', 'fx farol'));
 
     const folhaMsg = el('div', 'msg'); folhaMsg.hidden = true; folhaMsg.setAttribute('role', 'status');
