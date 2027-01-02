@@ -1,17 +1,13 @@
 import { authenticateReader, getCreatorPartnerAccess, json } from "./billing/_shared.js";
-import { assinaturaDoLeitor, NIVEL_ANTECIPADO, RELEASE } from "./assinante.js";
+import { assinaturaDoLeitor } from "./assinante.js";
 
-// Universo de Konrad Weiss para leitores: mesma regra do livro (antes de 5/1, Plus, Premium e criadores;
-// depois, qualquer assinante e criadores). Só leitura: enviar e apagar gravações continua no editor.
+// Universo de Konrad Weiss para leitores: mesma regra do livro (assinantes de qualquer plano e criadores). Só leitura: enviar e apagar gravações continua no editor.
 const AUDIO = "draft:konrad-weiss:universe-audio-";
 
 export async function onRequestGet({ request, env }) {
   if (!env.COMICS_IMAGES) return json({ error: "Armazenamento indisponível." }, 503);
   const user = await authenticateReader(request).catch(() => null);
-  // Universo fechado durante a reescrita do livro (só a autoria).
-  if (String(user?.email || "").trim().toLowerCase() !== "og.cavalcanti@gmail.com") return json({ error: "O universo está sendo refeito e volta em breve." }, 403);
-  const minimo = Date.now() < RELEASE ? NIVEL_ANTECIPADO : 1;
-  const liberado = !!user && ((await assinaturaDoLeitor(request, env, user)).nivel >= minimo || !!(await getCreatorPartnerAccess(env, user, request)));
+  const liberado = !!user && ((await assinaturaDoLeitor(request, env, user)).nivel >= 1 || !!(await getCreatorPartnerAccess(env, user, request)));
   if (!liberado) return json({ error: "Universo exclusivo para assinantes e criadores." }, 403);
 
   const fita = new URL(request.url).searchParams.get("fita");

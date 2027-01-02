@@ -28,7 +28,7 @@
     const livros = el('div', 'livros');
     LIVROS.forEach(([nome, capa, pagina]) => {
       const doze = nome.includes('Doze'), parceria = d.criador && (doze || nome.includes('Konrad'));
-      const antecipado = d.antecipado || (doze && d.nivel >= 1);
+      const antecipado = d.nivel >= 1;
       const liberado = antecipado || d.aberto || parceria;
       const card = el('article', 'livro' + (liberado ? '' : ' fechado'));
       const img = el('img'); img.src = capa; img.alt = 'Capa de ' + nome;
@@ -36,8 +36,8 @@
       // quem tem acesso vê um botão só: a leitura fica dentro do universo
       const universo = parceria || antecipado || (d.aberto && d.nivel >= 1);
       if (universo) texto.append(el('p', '', parceria && !antecipado ? 'Liberado pela sua parceria: completo.' : d.aberto ? 'Livro completo.' : 'Acesso antecipado: completo.'), btn('Abrir o universo', pagina + '#universo'));
-      else if (d.aberto) texto.append(el('p', '', 'Uma parte é gratuita.'), btn('Abrir', pagina));
-      else texto.append(el('p', '', doze ? 'Já liberado para assinantes. Para os demais, abre em 5 de janeiro.' : 'Antecipado no Plus e no Premium. Para os demais, abre em 5 de janeiro.'), btn('Conhecer', pagina, 'vazio'));
+      else if (d.aberto && doze) texto.append(el('p', '', 'Uma parte é gratuita.'), btn('Abrir', pagina));
+      else texto.append(el('p', '', doze ? 'Já liberado para assinantes. Para os demais, abre em 5 de janeiro.' : 'Exclusivo para assinantes e criadores.'), btn('Conhecer', pagina, 'vazio'));
       card.append(img, texto); livros.append(card);
     });
     const lista = el('ul');
@@ -51,8 +51,7 @@
       li.append(el('b', '', (d.nivel >= minimo ? '✓ ' : '🔒 ') + nome), el('span', '', quem));
       lista.append(li);
     });
-    const partes = [...topo, el('h2', '', d.antecipado && !d.aberto ? 'Antes do lançamento' : 'Lançamentos'), livros, el('h2', '', 'Seus benefícios'), lista];
-    if (d.nivel === 1) partes.push(el('p', '', 'Quer ler antes? Escolha o Plus quando o seu período atual terminar, ou fale com a gente.'));
+    const partes = [...topo, el('h2', '', d.nivel >= 1 && !d.aberto ? 'Antes do lançamento' : 'Lançamentos'), livros, el('h2', '', 'Seus benefícios'), lista];
     host.replaceChildren(...partes);
   }
   (async () => {
