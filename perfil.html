@@ -29,7 +29,7 @@
 <section class="section" id="beneficios"><div class="section-head"><div><div class="section-kicker">04 · O que está liberado</div><h2>Meus benefícios</h2><p class="section-intro">A lista é montada a partir do plano e das permissões que a conta realmente possui.</p></div></div><div class="detail-grid" id="benefitGrid"><div class="empty">Carregando benefícios...</div></div></section>
 <section class="section" id="resenhas"><div class="section-head"><div><div class="section-kicker">05 · Sua opinião</div><h2>Minhas resenhas</h2></div></div><p class="section-intro">Você ainda não tem resenhas vinculadas a este perfil.</p></section>
 <section class="section" id="clube" hidden><div class="section-head"><div><div class="section-kicker">06 · Exclusivo Premium</div><h2>Clube Editorial</h2></div></div><p class="section-intro">Os conteúdos do Clube Editorial ainda não foram publicados.</p></section>
-<section class="section" id="criadores" hidden><div class="section-head"><div><div class="section-kicker">07 · Programa da editora</div><h2>Criadores Parceiros</h2></div></div><div class="surface"><p class="section-intro">Seu acesso de Criador Parceiro está ativo. Você tem acesso integral às obras participantes e aos próximos lançamentos.</p><span class="pill">Acesso total ativo</span></div></section>
+<section class="section" id="criadores" hidden><div class="section-head"><div><div class="section-kicker">07 · Programa da editora</div><h2>Criadores Parceiros</h2></div></div><div class="surface"><p class="section-intro">Seu acesso de Criador Parceiro está ativo: As Fitas de Konrad Weiss completo, para criação de conteúdo.</p><a class="btn" href="/criador/">Abrir a área do criador</a></div></section>
 <section class="section" id="perfil"><div class="section-head"><div><div class="section-kicker">08 · Seus dados</div><h2>Meu perfil</h2></div></div><div class="surface"><div class="form-grid"><div class="field"><label for="displayName">Nome de exibição</label><input id="displayName" maxlength="60" autocomplete="name"></div><div class="field"><label for="readerType">Tipo de leitor</label><select id="readerType"><option>Leitor casual</option><option>Leitor frequente</option><option>Fã de quadrinhos</option><option>Colecionador</option></select></div><div class="field avatar-field"><label for="avatarFile">Foto de perfil</label><input id="avatarFile" class="avatar-input" type="file" accept="image/png,image/jpeg,image/webp"><label class="btn avatar-upload" for="avatarFile">Adicionar imagem</label><span class="avatar-filename" id="avatarFilename">Nenhuma imagem selecionada</span></div></div><p class="message" id="profileMessage"></p><button class="btn" id="saveProfile">Salvar alterações</button> <button class="btn" id="logout" style="background:transparent;color:var(--wine);border-color:var(--line)">Sair da conta</button></div></section>
 <section class="section" id="codigo" hidden><div class="section-head"><div><div class="section-kicker">09 · Acesso por convite</div><h2>Ativar código de Criador Parceiro</h2><p class="section-intro">Se a editora enviou um código, você pode ativá-lo nesta área.</p></div></div><div class="surface"><div class="creator-row"><div class="field"><label for="creatorCode">Código recebido</label><input id="creatorCode" maxlength="32" placeholder="Ex.: ANA-SOUZA"></div><button class="btn" id="redeemCode">Ativar código</button></div><p class="message" id="creatorMessage"></p></div></section>
 </main>
@@ -109,7 +109,7 @@ function renderBenefits(){
   add('Acesso editorial total','Esta conta tem acesso integral às obras e aos benefícios dos planos da Selo Cavalcanti.');
   add('Acesso sem cobrança','O acesso editorial está associado à função da conta, não a uma assinatura paga.');
  }else if(billing?.isCreatorPartner){
-  add('Acesso de Criador Parceiro','Seu convite está ativo. Você tem acesso integral às obras participantes e aos próximos lançamentos.');
+  add('Acesso de Criador Parceiro','Seu convite está ativo. Você lê As Fitas de Konrad Weiss completo e tem a área do criador.');
   add('Benefício da parceria','A parceria é gratuita e não exige a contratação de um plano pago.');
  }else if(billing?.active){
   add('Leitura integral','Enquanto a assinatura estiver ativa, você tem acesso completo às publicações destinadas a assinantes, conforme as regras de cada lançamento.');
@@ -144,19 +144,19 @@ async function load(){
  $('displayName').value=profile.display_name||name;$('readerType').value=profile.reader_type||'Leitor casual';avatarView(profile.avatar_url,name);
  $('planShort').textContent=billing.isCEO?'CEO':billing.isCreatorPartner?'Criador':billing.active?(billing.plan||'Ativo'):'Gratuito';
  $('membershipName').textContent=billing.isCEO?'Selo Oficial · Editora':billing.isCreatorPartner?'Criador Parceiro':billing.active?(billing.plan||'Assinatura ativa'):'Leitor gratuito';
- $('membershipState').textContent=billing.isCEO?'Acesso total':billing.isCreatorPartner?'Acesso total':billing.active?'Ativa':'Sem assinatura ativa';
+ $('membershipState').textContent=billing.isCEO?'Acesso total':billing.isCreatorPartner?'Parceria ativa':billing.active?'Ativa':'Sem assinatura ativa';
  const normalizePlan=value=>String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/plus/g,'intermediario').trim();
  const activePlan=plans.find(p=>normalizePlan(p.name)===normalizePlan(billing.plan)||String(p.id||'').toLowerCase()===String(billing.plan||'').toLowerCase());
  const price=activePlan?.priceCents?new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(activePlan.priceCents/100):'';
  const period=activePlan?.interval==='MONTHLY'?' por mês':activePlan?.interval==='YEARLY'?' por ano':'';
  const paymentLabel=billing.paymentMethod?String(billing.paymentMethod).toUpperCase():null;
  $('membershipText').textContent=billing.isCEO?'Conta oficial da editora: acesso integral às obras e aos benefícios, sem cobrança de assinatura.':billing.isCreatorPartner?'Seu convite de Criador Parceiro está ativo. O acesso é concedido pela parceria, sem necessidade de contratar um plano.':billing.active?'Sua assinatura está ativa'+(price?' no valor de '+price+period:'')+(billing.activeUntil?' até '+new Date(billing.activeUntil).toLocaleDateString('pt-BR'):'')+'.'+(paymentLabel?' Forma de pagamento registrada: '+paymentLabel+'.':'')+' Os benefícios listados abaixo são os cadastrados para este plano.':'Você está no acesso gratuito. Aqui você pode ler os conteúdos liberados gratuitamente. Ao contratar um plano, o acesso pago é liberado após a confirmação do pagamento e fica vinculado a esta conta.';
- if(billing.isCEO||billing.isCreatorPartner)$('plansLink').hidden=true;
+ if(billing.isCEO)$('plansLink').hidden=true;
  plans=plansResult.plans||[];
  renderBooks(pubResult.publications||[],imagesResult.items||[]);
  renderBenefits();
  if(String(billing.plan||'').toLowerCase().includes('premium')||billing.isCEO)$('clube').hidden=false;
- if(billing.isCreatorPartner)$('criadores').hidden=false;
+ if(billing.isCreatorPartner){$('criadores').hidden=false;try{localStorage.setItem('sc_criador','1')}catch{}}
  $('codigo').hidden=!!billing.isCreatorPartner||!!billing.isCEO;
 }
 $('avatarFile').addEventListener('change',()=>{$('avatarFilename').textContent=$('avatarFile').files?.[0]?.name||'Nenhuma imagem selecionada'});

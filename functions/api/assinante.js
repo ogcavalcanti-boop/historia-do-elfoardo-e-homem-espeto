@@ -1,4 +1,4 @@
-import { authenticateReader, billingKeyPrefix, emailEntitlementKey, json } from "./billing/_shared.js";
+import { authenticateReader, billingKeyPrefix, emailEntitlementKey, getCreatorPartnerAccess, json } from "./billing/_shared.js";
 
 // Nível do leitor na área do assinante. Só lê o registro da assinatura; não altera cobrança.
 const CEO_EMAIL = "og.cavalcanti@gmail.com";
@@ -21,5 +21,6 @@ export async function onRequestGet({ request, env }) {
   if (!env.COMICS_IMAGES) return json({ error: "Armazenamento indisponível." }, 503);
   const user = await authenticateReader(request).catch(() => null);
   const a = await assinaturaDoLeitor(request, env, user);
-  return json({ logado: !!user, nivel: a.nivel, plano: a.plano, aberto: Date.now() >= RELEASE, antecipado: a.nivel >= NIVEL_ANTECIPADO });
+  const criador = !!user && (a.plano === "Autoria" || !!(await getCreatorPartnerAccess(env, user, request)));
+  return json({ criador, logado: !!user, nivel: a.nivel, plano: a.plano, aberto: Date.now() >= RELEASE, antecipado: a.nivel >= NIVEL_ANTECIPADO });
 }

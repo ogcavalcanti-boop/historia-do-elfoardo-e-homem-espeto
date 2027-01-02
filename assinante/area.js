@@ -14,6 +14,7 @@
       return (await c.auth.getSession()).data.session?.access_token;
     } catch { return null; }
   }
+  const marcarCriador = sim => { try { sim ? localStorage.setItem('sc_criador', '1') : localStorage.removeItem('sc_criador'); } catch {} };
   function desenhar(d) {
     const topo = d.nivel
       ? [el('span', 'selo', 'Plano ' + d.plano), el('h1', '', 'Sua área de assinante')]
@@ -22,13 +23,17 @@
       topo.push(btn('Ver planos', '/assinaturas.html'));
       if (!d.logado) topo.push(btn('Já assino: entrar', '/?conta=entrar', 'vazio'));
     }
+    marcarCriador(d.criador);
+    if (d.criador) topo.push(btn('Área do criador', '/criador/', 'vazio'));
     const livros = el('div', 'livros');
-    const liberado = d.antecipado || d.aberto;
     LIVROS.forEach(([nome, capa, pagina]) => {
+      const parceria = d.criador && nome.includes('Konrad');
+      const liberado = d.antecipado || d.aberto || parceria;
       const card = el('article', 'livro' + (liberado ? '' : ' fechado'));
       const img = el('img'); img.src = capa; img.alt = 'Capa de ' + nome;
       const texto = el('div'); texto.append(el('h3', '', nome));
-      if (d.antecipado) texto.append(el('p', '', d.aberto ? 'Livro completo.' : 'Acesso antecipado: completo.'), btn('Ler agora', pagina + '#leitura'));
+      if (parceria && !d.antecipado) texto.append(el('p', '', 'Liberado pela sua parceria: completo.'), btn('Ler agora', pagina + '#leitura'));
+      else if (d.antecipado) texto.append(el('p', '', d.aberto ? 'Livro completo.' : 'Acesso antecipado: completo.'), btn('Ler agora', pagina + '#leitura'));
       else if (d.aberto) texto.append(el('p', '', d.nivel ? 'Livro completo no seu plano.' : 'Uma parte é gratuita.'), btn('Abrir', pagina));
       else texto.append(el('p', '', 'Antecipado no Plus e no Premium. Para os demais, abre em 5 de janeiro.'), btn('Conhecer', pagina, 'vazio'));
       card.append(img, texto); livros.append(card);

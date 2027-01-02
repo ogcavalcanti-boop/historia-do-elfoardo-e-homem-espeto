@@ -1,6 +1,8 @@
 import { authenticateReader, billingKeyPrefix, emailEntitlementKey, getCreatorPartnerAccess, json } from "./billing/_shared.js";
 import { assinaturaDoLeitor, NIVEL_ANTECIPADO } from "./assinante.js";
 
+// Criador parceiro lê apenas a obra liberada para divulgação.
+const OBRAS_CRIADOR = ["konrad"];
 // Livros lançados em 5/1. Antes da data leem a autoria e os assinantes Plus e Premium. Depois: uma parte grátis, o resto para assinantes.
 const CEO_EMAIL = "og.cavalcanti@gmail.com";
 const RELEASE = Date.parse("2027-01-05T00:00:00-03:00");
@@ -17,17 +19,18 @@ export async function onRequestGet({ request, env }) {
 
   const user = await authenticateReader(request).catch(() => null);
   const isCEO = String(user?.email || "").trim().toLowerCase() === CEO_EMAIL;
-  const antecipado = !isCEO && Date.now() < RELEASE && !!env.COMICS_IMAGES && (await assinaturaDoLeitor(request, env, user)).nivel >= NIVEL_ANTECIPADO;
-  if (Date.now() < RELEASE && !isCEO && !antecipado) return json({ error: "A leitura abre em 5 de janeiro. Assinantes Plus e Premium já podem ler: entre na sua conta ou veja os planos.", locked: true, release: RELEASE }, 403);
+  const antes = Date.now() < RELEASE;
+  const criador = !isCEO && OBRAS_CRIADOR.includes(id) && !!env.COMICS_IMAGES && !!user && !!(await getCreatorPartnerAccess(env, user, request));
+  const antecipado = !isCEO && antes && !!env.COMICS_IMAGES && (await assinaturaDoLeitor(request, env, user)).nivel >= NIVEL_ANTECIPADO;
+  if (antes && !isCEO && !antecipado && !criador) return json({ error: "A leitura abre em 5 de janeiro. Assinantes Plus e Premium já podem ler: entre na sua conta ou veja os planos.", locked: true, release: RELEASE }, 403);
 
-  let full = isCEO || antecipado;
+  let full = isCEO || antecipado || criador;
   if (user && !full) {
     const prefix = billingKeyPrefix(env, request);
     let entitlement = await env.COMICS_IMAGES.get(prefix + "entitlement:" + user.id, "json").catch(() => null);
     if (!entitlement && user.email) entitlement = await env.COMICS_IMAGES.get(await emailEntitlementKey(user.email, prefix), "json").catch(() => null);
     const expiry = Date.parse(entitlement?.activeUntil || "");
     full = entitlement?.status === "active" && Number.isFinite(expiry) && expiry > Date.now();
-    if (!full) full = !!(await getCreatorPartnerAccess(env, user, request));
   }
 
   // Só título e capítulos saem daqui; as notas editoriais ficam no editor.

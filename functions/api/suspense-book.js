@@ -1,4 +1,4 @@
-import { authenticateReader, billingKeyPrefix, emailEntitlementKey, getCreatorPartnerAccess, json } from "./billing/_shared.js";
+import { authenticateReader, billingKeyPrefix, emailEntitlementKey, json } from "./billing/_shared.js";
 
 const CEO_EMAIL = "og.cavalcanti@gmail.com";
 const FREE_PAGE_LIMIT = 10;
@@ -27,8 +27,7 @@ export async function onRequestGet({ request, env }) {
     hasSubscription = entitlement?.status === "active" && Number.isFinite(expiry) && expiry > Date.now();
   }
 
-  const creatorAccess = user ? await getCreatorPartnerAccess(env, user, request) : null;
-  const hasFullAccess = isCEO || hasSubscription || !!creatorAccess;
+  const hasFullAccess = isCEO || hasSubscription;
   const pages = hasFullAccess ? allPages : allPages.slice(0, FREE_PAGE_LIMIT);
   return json({
     title: project.title || "A Menina do Outro Lado",
@@ -41,7 +40,6 @@ export async function onRequestGet({ request, env }) {
     freePageLimit: FREE_PAGE_LIMIT,
     hasFullAccess,
     isAuthor: isCEO,
-    isCreatorPartner: !!creatorAccess,
     locked: !hasFullAccess && allPages.length > FREE_PAGE_LIMIT
   });
 }

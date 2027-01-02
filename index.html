@@ -1112,11 +1112,12 @@ async function loadMembershipStatus(session){
    return;
   }
   if(membershipLink)membershipLink.hidden=false;
-  if(data.isCreatorPartner){
+  if(data.isCreatorPartner&&!data.active){
    setMark('✦','premium');
-   seal.textContent='CRIADOR PARCEIRO · ACESSO TOTAL';
-   detail.textContent='Acesso integral às obras e aos próximos lançamentos liberado'+(data.creatorName?' para '+data.creatorName:'')+'.';
-   if(membershipLink)membershipLink.hidden=true;
+   seal.textContent='CRIADOR PARCEIRO';
+   detail.textContent='As Fitas de Konrad Weiss liberado para criação de conteúdo'+(data.creatorName?', '+data.creatorName:'')+'.';
+   try{localStorage.setItem('sc_criador','1')}catch{}
+   if(membershipLink){membershipLink.hidden=false;membershipLink.href='/criador/';membershipLink.textContent='Abrir área do criador';}
    return;
   }
   if(data.active){
@@ -1203,7 +1204,9 @@ document.getElementById('creatorCodeRedeem').addEventListener('click',async()=>{
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(data.error||'Não foi possível ativar o código.');
   document.getElementById('creatorCodeInput').value='';
-  message.textContent='Código ativado! Seu acesso integral já está liberado.';
+  message.textContent='Código ativado! Abrindo sua área de criador...';
+  try{localStorage.setItem('sc_criador','1')}catch{}
+  setTimeout(()=>location.assign('/criador/'),900);
   await loadMembershipStatus(currentReaderSession);
  }catch(error){message.textContent=error.message}
  finally{button.disabled=false}
