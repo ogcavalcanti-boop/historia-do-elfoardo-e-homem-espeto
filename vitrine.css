@@ -153,3 +153,19 @@ html body.vitrine #featuredPublication .covers-side.has-pair .cover-stage{displa
 .fb-pair .vt-hold:after{content:"";position:absolute;left:-8%;right:-8%;bottom:-18px;height:30px;border-radius:50%;background:radial-gradient(closest-side,#000d,#0000);z-index:-1}
 html body.vitrine #featuredPublication .cover-controls{z-index:6}
 @media(max-width:800px){.fb-pair .vt-hold{--sw:min(37vw,185px)}}
+
+/* ---------- carrossel mais amplo: livros maiores e com respiro ---------- */
+@media(max-width:800px){
+  html body.vitrine #inicio.hero{height:max(100svh,880px)!important;min-height:880px!important;max-height:980px}
+  html body.vitrine #inicio.hero .vt-row{top:58px;bottom:250px}
+  html body.vitrine #inicio .vt .vt-slot{--sw:min(64vw,280px);top:47%;transform:translate(-50%,-50%) translate3d(calc(var(--o) * var(--sw) * .88),0,calc(var(--a) * -240px))}
+  html body.vitrine #inicio .vt .vt-slot .bk{--ry:28deg}
+  html body.vitrine #inicio .vt .vt-slot.on .bk{--ry:18deg}
+  /* os marcadores saem de cima da capa */
+  html body.vitrine #inicio .vt .vt-ruler{left:0;right:0;bottom:214px;justify-content:center;transform:none}
+  /* estante continua lado a lado */
+  html body.vitrine #inicio .vt.shelf .vt-slot{transform:translate(-50%,-50%) translate3d(calc(var(--o) * var(--sw) * .3 + var(--o) / var(--a) * var(--sw) * .5),0,0)}
+  html body.vitrine #inicio .vt.shelf .vt-slot .bk{--ry:90deg}
+  html body.vitrine #inicio .vt.shelf .vt-slot.on{transform:translate(-50%,-54%) translate3d(0,0,80px)}
+  html body.vitrine #inicio .vt.shelf .vt-slot.on .bk{--ry:24deg}
+}

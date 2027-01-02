@@ -31,6 +31,7 @@ html body .vt .vt-ruler button.on{background:radial-gradient(circle,#FFD21F 0 5p
   html body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
   html body nav.sc-tab{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;width:auto!important;transform:none!important;flex-direction:row;gap:0;box-shadow:none;border-radius:0;z-index:35;height:calc(66px + env(safe-area-inset-bottom))!important;margin:0;padding:0 0 env(safe-area-inset-bottom);background:#100e0f!important;border-top:1px solid #ffffff24}
   html body nav.sc-tab a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#b9b4b0!important;-webkit-text-fill-color:#b9b4b0!important;font:600 11px "DM Sans",system-ui,sans-serif!important;text-decoration:none;text-transform:none!important;letter-spacing:0!important}
+  html body nav.sc-tab a{min-width:0;margin:0!important;padding:0!important;white-space:nowrap;line-height:1.2}
   html body nav.sc-tab a *{color:inherit!important;-webkit-text-fill-color:inherit!important}
   html body nav.sc-tab a[aria-current]{color:#FFD21F!important;-webkit-text-fill-color:#FFD21F!important}
   html body nav.sc-tab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
