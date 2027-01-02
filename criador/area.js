@@ -24,36 +24,65 @@
     ['Legenda', 'Escreva três opções de legenda para um vídeo sobre As Fitas de Konrad Weiss.'],
     ['Avaliar meu texto', 'Avalie este gancho ou legenda e reescreva melhor: ']
   ];
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function assistente() {
-    const secao = el('section', 'ia'), conversa = el('div', 'conversa'), atalhos = el('div', 'atalhos'), form = el('form'), campo = el('textarea'), enviar = el('button', 'btn', 'Enviar'), nova = el('button', 'btn vazio', 'Nova conversa'), aviso = el('p', 'nota');
+    const secao = el('section', 'ia'), topo = el('div', 'ia-topo'), nova = el('button', 'copiar', 'Nova conversa'), conversa = el('div', 'conversa'), vazio = el('div', 'ia-vazio'), atalhos = el('div', 'atalhos'), form = el('form', 'ia-caixa'), campo = el('textarea'), enviar = el('button', 'ia-enviar', '↑'), aviso = el('p', 'nota'), leitor = el('p', 'so-leitor');
     let mensagens = [], ocupado = false;
-    conversa.setAttribute('aria-live', 'polite');
-    campo.maxLength = 2000; campo.placeholder = 'Ex.: um roteiro sem mostrar o rosto'; campo.setAttribute('aria-label', 'Seu pedido para o assistente');
-    enviar.type = 'submit'; nova.type = 'button'; aviso.setAttribute('role', 'status');
-    const balao = (quem, texto) => {
-      const d = quem === 'assistant' ? copiavel(texto) : el('div', 'meu', texto);
-      conversa.append(d); d.scrollIntoView({ block: 'nearest' }); return d;
+    nova.type = 'button'; enviar.type = 'submit'; enviar.setAttribute('aria-label', 'Enviar'); aviso.setAttribute('role', 'status'); leitor.setAttribute('aria-live', 'polite');
+    campo.maxLength = 2000; campo.rows = 1; campo.placeholder = 'Peça um roteiro, uma legenda...'; campo.setAttribute('aria-label', 'Seu pedido para o assistente');
+    const fim = () => { conversa.scrollTop = conversa.scrollHeight; };
+    const ajustar = () => { campo.style.height = 'auto'; campo.style.height = Math.min(campo.scrollHeight, 140) + 'px'; };
+    campo.oninput = ajustar;
+    campo.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(pointer: fine)').matches) { e.preventDefault(); form.requestSubmit(); } };
+    ATALHOS.forEach(([rotulo, pedido]) => { const b = el('button', 'copiar', rotulo); b.type = 'button'; b.onclick = () => { campo.value = pedido; ajustar(); if (pedido.endsWith(': ')) campo.focus(); else form.requestSubmit(); }; atalhos.append(b); });
+    vazio.append(el('h3', '', 'O que vamos criar hoje?'), atalhos);
+    conversa.append(vazio);
+    nova.onclick = () => { if (ocupado) return; mensagens = []; conversa.replaceChildren(vazio); aviso.textContent = ''; campo.value = ''; ajustar(); };
+    // enquanto a resposta não chega, o aviso vai mudando de etapa
+    const pensando = () => {
+      const d = el('div', 'pensa'), texto = el('span', '', 'Pensando'); d.setAttribute('aria-hidden', 'true'); d.append(el('i', '', '✦'), texto);
+      const etapas = ['Pensando', 'Buscando ideias', 'Criando', 'Ajustando o texto', 'Quase pronto'];
+      let n = 0; const t = setInterval(() => { n = Math.min(n + 1, etapas.length - 1); texto.textContent = etapas[n]; }, 1800);
+      conversa.append(d); fim();
+      return () => { clearInterval(t); d.remove(); };
     };
-    ATALHOS.forEach(([rotulo, pedido]) => { const b = el('button', 'copiar', rotulo); b.type = 'button'; b.onclick = () => { campo.value = pedido; if (pedido.endsWith(': ')) campo.focus(); else form.requestSubmit(); }; atalhos.append(b); });
-    nova.onclick = () => { if (ocupado) return; mensagens = []; conversa.replaceChildren(); aviso.textContent = ''; campo.value = ''; };
+    // a resposta aparece aos poucos, como se estivesse sendo escrita
+    const escrever = texto => new Promise(pronto => {
+      const d = el('div', 'resposta'), p = el('p'); d.append(p); conversa.append(d);
+      const acabar = () => { d.remove(); const f = copiavel(texto); f.className = 'resposta'; conversa.append(f); fim(); pronto(); };
+      if (calmo) return acabar();
+      let i = 0; const passo = Math.max(3, Math.ceil(texto.length / 150));
+      const t = setInterval(() => {
+        const perto = conversa.scrollHeight - conversa.scrollTop - conversa.clientHeight < 60;
+        i += passo; p.textContent = texto.slice(0, i); if (perto) fim();
+        if (i >= texto.length) { clearInterval(t); const topoAntes = conversa.scrollTop; acabar(); if (!perto) conversa.scrollTop = topoAntes; }
+      }, 20);
+    });
     form.onsubmit = async e => {
       e.preventDefault();
       const pedido = campo.value.trim();
       if (!pedido || ocupado) return;
-      ocupado = true; enviar.disabled = true; aviso.textContent = 'Escrevendo, pode levar alguns segundos...';
-      mensagens.push({ role: 'user', content: pedido }); const meu = balao('user', pedido); campo.value = '';
+      ocupado = true; enviar.disabled = nova.disabled = true; aviso.textContent = ''; leitor.textContent = 'Pensando';
+      vazio.remove();
+      const meu = el('div', 'meu', pedido); conversa.append(meu); mensagens.push({ role: 'user', content: pedido }); campo.value = ''; ajustar();
+      const parar = pensando();
       try {
         const r = await fetch('/api/criador-assistente', { method: 'POST', headers: { Authorization: 'Bearer ' + await token(), 'Content-Type': 'application/json' }, body: JSON.stringify({ mensagens: mensagens.slice(-7) }) });
         const x = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(x.error);
         const texto = x.resposta.replace(/\*\*/g, '').replace(/^#{1,6}\s+/gm, '');
-        mensagens.push({ role: 'assistant', content: texto }); balao('assistant', texto);
+        mensagens.push({ role: 'assistant', content: texto }); parar(); await escrever(texto);
+        leitor.textContent = texto;
         aviso.textContent = x.restam + ' pedidos restantes hoje.';
-      } catch (erro) { mensagens.pop(); meu.remove(); campo.value = pedido; aviso.textContent = erro.message || 'Sem conexão. Tente de novo.'; }
-      ocupado = false; enviar.disabled = false;
+      } catch (erro) {
+        parar(); mensagens.pop(); meu.remove(); if (!mensagens.length) conversa.append(vazio);
+        campo.value = pedido; ajustar(); leitor.textContent = ''; aviso.textContent = erro instanceof TypeError ? 'Sem conexão. Tente de novo.' : erro.message || 'Não deu certo. Tente de novo.';
+      }
+      ocupado = false; enviar.disabled = nova.disabled = false;
     };
-    form.append(campo, enviar, nova);
-    secao.append(el('h2', '', 'Assistente de conteúdo'), el('p', '', 'Peça ideias, roteiros, ganchos e legendas. É uma IA: confira antes de publicar.'), atalhos, conversa, form, aviso);
+    topo.append(el('h2', '', 'Assistente de conteúdo'), nova);
+    form.append(campo, enviar);
+    secao.append(topo, conversa, aviso, form, leitor, el('p', 'ia-rodape', 'É uma IA e pode errar. Confira antes de publicar.'));
     return secao;
   }
   const CAMPOS = [['nome', 'Como quer ser chamado', 40, 'Seu nome'], ['instagram', 'Instagram', 60, '@seuperfil'], ['tiktok', 'TikTok', 60, '@seuperfil'], ['youtube', 'YouTube', 100, '@seucanal'], ['link', 'Outro link', 200, 'https://'], ['cidade', 'Cidade', 60, ''], ['sobre', 'Sobre o seu conteúdo', 240, 'Que tipo de vídeo você faz']];
