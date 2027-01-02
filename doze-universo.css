@@ -1,6 +1,6 @@
 :host{all:initial}
 .u{position:fixed;inset:0;z-index:200;overflow-y:auto;overscroll-behavior:contain;background:#070709;color:#eee6da;font:16px/1.65 "DM Sans",system-ui,sans-serif}
-:where(.u,.u *,.msg,.msg *){box-sizing:border-box;margin:0;padding:0}
+:where(.u,.u *,.pub,.pub *,.msg,.msg *){box-sizing:border-box;margin:0;padding:0}
 .top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;background:#070709e6}
 .conta{font:700 12px "Courier New",monospace;color:#f3c531}
 .sair,.x{font:700 12px "DM Sans",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid #ffffff55;background:none;color:#fff;cursor:pointer}
@@ -29,3 +29,5 @@
 .msg h2{font:700 22px/1.25 "Playfair Display",Georgia,serif;margin-bottom:10px}.msg p{white-space:pre-line;color:#d6cdc0;margin-bottom:16px}
 @keyframes sobe{from{opacity:0;transform:translate(-50%,30px)}}
 @media(prefers-reduced-motion:reduce){.fx,.ponto b,.ponto b:after,.msg{animation:none!important}}
+.pub{display:block;background:#070709;color:#eee6da;font:16px/1.65 "DM Sans",system-ui,sans-serif;padding:34px 0;text-align:center}
+.pub h2{font:700 28px/1.2 "Playfair Display",Georgia,serif}.pub .conta{display:block;margin:8px 0 22px}.msg{text-align:left}
