@@ -8,6 +8,8 @@ const AUDIO = "draft:konrad-weiss:universe-audio-";
 export async function onRequestGet({ request, env }) {
   if (!env.COMICS_IMAGES) return json({ error: "Armazenamento indisponível." }, 503);
   const user = await authenticateReader(request).catch(() => null);
+  // Universo fechado durante a reescrita do livro (só a autoria).
+  if (String(user?.email || "").trim().toLowerCase() !== "og.cavalcanti@gmail.com") return json({ error: "O universo está sendo refeito e volta em breve." }, 403);
   const minimo = Date.now() < RELEASE ? NIVEL_ANTECIPADO : 1;
   const liberado = !!user && ((await assinaturaDoLeitor(request, env, user)).nivel >= minimo || !!(await getCreatorPartnerAccess(env, user, request)));
   if (!liberado) return json({ error: "Universo exclusivo para assinantes e criadores." }, 403);

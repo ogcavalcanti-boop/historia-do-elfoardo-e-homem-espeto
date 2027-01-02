@@ -9,7 +9,7 @@ const CEO_EMAIL = "og.cavalcanti@gmail.com";
 const RELEASE = Date.parse("2027-01-05T00:00:00-03:00");
 const LIVROS = {
   doze: { key: "draft:doze-segundos:project", title: "Doze Segundos", free: 5, antecipa: 1 },
-  konrad: { key: "draft:konrad-weiss:project", title: "As Fitas de Konrad Weiss", free: 3, antecipa: NIVEL_ANTECIPADO }
+  konrad: { key: "draft:konrad-weiss:project", title: "As Fitas de Konrad Weiss", free: 3, antecipa: NIVEL_ANTECIPADO, fechado: true }
 };
 
 export async function onRequestGet({ request, env }) {
@@ -20,6 +20,8 @@ export async function onRequestGet({ request, env }) {
 
   const user = await authenticateReader(request).catch(() => null);
   const isCEO = String(user?.email || "").trim().toLowerCase() === CEO_EMAIL;
+  // Livro em reescrita: fechado para todos, menos a autoria, mesmo depois de 5/1.
+  if (livro.fechado && !isCEO) return json({ error: "Este livro está sendo reescrito e volta em breve.", locked: true }, 403);
   const antes = Date.now() < RELEASE;
   const criador = !isCEO && OBRAS_CRIADOR.includes(id) && !!env.COMICS_IMAGES && !!user && !!(await getCreatorPartnerAccess(env, user, request));
   const antecipado = !isCEO && antes && !!env.COMICS_IMAGES && (await assinaturaDoLeitor(request, env, user)).nivel >= livro.antecipa;
