@@ -3,7 +3,7 @@ import { authenticateReader, creatorKeyPrefix, getCreatorPartnerAccess, json } f
 // Área do criador parceiro. O material só sai daqui para quem tem código ativo (e para a autoria).
 const CEO_EMAIL = "og.cavalcanti@gmail.com";
 
-const MATERIAL = {
+export const MATERIAL = {
   obra: {
     nome: "As Fitas de Konrad Weiss",
     pagina: "/universos/as-fitas-de-konrad-weiss/#leitura",
@@ -46,7 +46,7 @@ const MATERIAL = {
 // Configurações do próprio criador (nome e redes). Cada conta só lê e grava as suas.
 const CAMPOS = { nome: 40, instagram: 60, tiktok: 60, youtube: 100, link: 200, cidade: 60, sobre: 240 };
 
-async function criadorLogado(request, env) {
+export async function criadorLogado(request, env) {
   if (!env.COMICS_IMAGES) return { erro: json({ error: "Armazenamento indisponível." }, 503) };
   const user = await authenticateReader(request).catch(() => null);
   if (!user) return { erro: json({ error: "Entre na sua conta.", logado: false }, 401) };
