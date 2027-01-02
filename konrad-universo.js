@@ -78,7 +78,7 @@
 
     const porta = el('section', 'knock entra');
     const toc = el('h2');
-    const marcas = [0, 1, 2].map(() => { const b = el('b', '', 'TOC.'); toc.append(b); return b; });
+    const marcas = [0, 1, 2, 3, 4].map(() => { const b = el('b', '', 'TOC.'); toc.append(b); return b; });
     const ouvir = el('button', '', 'Bater na porta');
     ouvir.type = 'button';
     porta.append(el('div', 'kicker', u.knockKicker), toc, ouvir);
@@ -88,7 +88,7 @@
     ouvir.addEventListener('click', () => {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (Ctx) { audio = audio || new Ctx(); audio.resume(); }
-      [0, 420, 840].forEach((ms, i) => {
+      [0, 420, 840, 1700, 1960].forEach((ms, i) => {
         if (audio) {
           const t = audio.currentTime + ms / 1000, o = audio.createOscillator(), g = audio.createGain();
           o.frequency.setValueAtTime(170, t);
