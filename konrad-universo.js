@@ -19,7 +19,7 @@
     folha('https://fonts.googleapis.com/css2?family=Anton&display=swap');
     folha('/livro3d.css?v=3');
     folha('https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap');
-    const estilo = folha('/konrad-universo.css?v=3');
+    const estilo = folha('/konrad-universo.css?v=4');
 
     const tela = el('div', 'u');
     tela.setAttribute('role', 'dialog');
@@ -55,10 +55,12 @@
     capa.append(texto, livro);
     corpo.append(capa);
 
-    const fitas = el('div', 'tapes');
-    const deck = window.FitasKonrad.deck(u.tapes, extra.gravacoes, extra.senha, extra);
-    u.tapes.forEach((f, i) => fitas.append(deck.cassete(f, i)));
-    secao('Acervo · aperte o play', u.tapesTitle).append(fitas);
+    // sala de câmeras: os três lugares do livro, no lugar das fitas
+    let cameras = null;
+    const ligar = el('button', 'monitor', 'Ligar o monitor');
+    ligar.type = 'button';
+    ligar.onclick = () => { if (cameras) return; tela.inert = true; cameras = window.CamerasKonrad.abrir(root, u.cameras, () => { cameras = null; tela.inert = false; ligar.focus(); }); };
+    if (u.cameras && window.CamerasKonrad) secao('Circuito interno · 3 câmeras', 'Sala de câmeras').append(el('p', 'synopsis', 'Troque de câmera, arraste a imagem para olhar em volta e toque nos objetos marcados. Melhor com fone de ouvido.'), ligar);
 
     const mural = el('div', 'board');
     u.evidence.forEach(e => {
@@ -122,7 +124,7 @@
     fechar = () => {
       document.removeEventListener('keydown', tecla);
       olho.disconnect();
-      deck.fechar();
+      if (cameras) cameras.fechar();
       if (audio) audio.close();
       host.remove();
       host = null;

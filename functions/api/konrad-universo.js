@@ -19,5 +19,6 @@ export async function onRequestGet({ request, env }) {
   const universe = await env.COMICS_IMAGES.get("draft:konrad-weiss:universe", "json").catch(() => null);
   if (!universe) return json({ error: "O universo ainda não está disponível." }, 404);
   const lista = await env.COMICS_IMAGES.list({ prefix: AUDIO }).catch(() => ({ keys: [] }));
+  universe.cameras = await env.COMICS_IMAGES.get("draft:konrad-weiss:cameras", "json").catch(() => null);
   return json({ universe, gravacoes: lista.keys.map(k => k.name.slice(AUDIO.length)) });
 }
