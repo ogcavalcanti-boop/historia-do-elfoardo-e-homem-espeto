@@ -1,65 +1,64 @@
-/* Universo de Doze Segundos, aberto somente de dentro do editor.
-   Este arquivo só desenha: os textos chegam do servidor. */
+/* Universo de Doze Segundos: o cenário do livro, aberto somente de dentro do editor.
+   Este arquivo só posiciona os pontos clicáveis: os textos chegam do servidor. */
 (() => {
   'use strict';
   const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
-  const tempo = s => '0:' + String(s).padStart(2, '0');
+  // [id, área (esquerda, topo, largura, altura em %), ponto (x, y em %)]
+  const PONTOS = [
+    ['agua', [14, 55, 44, 13], [42, 60]],
+    ['poste', [3, 0, 14, 62], [10, 28]],
+    ['arvore', [60, 0, 40, 45], [80, 19]],
+    ['navio', [32, 34, 30, 8], [48, 39]],
+    ['janela', [23, 31, 10, 6], [27.6, 33.8]],
+    ['lancha', [12, 43, 40, 10], [25, 47]],
+    ['boia', [57, 59, 19, 8], [66.5, 62.9]],
+    ['camera', [19, 68, 52, 16], [50, 74]],
+    ['vela', [70, 64, 11, 12], [75.2, 67]],
+    ['celular', [4, 83, 28, 12], [19, 88.5]],
+    ['envelope', [58, 82, 30, 10], [73.5, 87.3]]
+  ];
   function abrir(u) {
     const voltarPara = document.activeElement;
     const host = el('div'), root = host.attachShadow({ mode: 'open' });
-    const fonte = el('link'); fonte.rel = 'stylesheet'; fonte.href = 'https://fonts.googleapis.com/css2?family=Anton&display=swap'; root.append(fonte);
-    const css = el('link'); css.rel = 'stylesheet'; css.href = '/doze-universo.css?v=1'; root.append(css);
+    const folha = href => { const l = el('link'); l.rel = 'stylesheet'; l.href = href; root.append(l); return l; };
+    folha('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+    folha('/livro3d.css?v=3');
+    const css = folha('/doze-universo.css?v=2');
     const tela = el('div', 'u'); tela.setAttribute('role', 'dialog'); tela.setAttribute('aria-modal', 'true'); tela.setAttribute('aria-label', u.title);
     tela.style.visibility = 'hidden'; css.onload = () => { tela.style.visibility = ''; };
-    const topo = el('div', 'top'), sair = el('button', '', 'Voltar ao editor'); sair.type = 'button';
-    topo.append(el('span', 'rec', 'ARQUIVO PRIVADO'), sair);
-    const corpo = el('div', 'wrap');
-    const secao = titulo => { const s = el('section'); s.append(el('h2', '', titulo)); corpo.append(s); return s; };
 
-    const capa = el('section', 'hero'), img = el('img'); img.src = '/capas/doze-segundos.jpg'; img.alt = 'Capa de Doze Segundos';
-    const texto = el('div'); texto.append(el('h1', '', u.title), el('p', 'tagline', u.tagline), el('p', 'sinopse', u.synopsis));
-    capa.append(img, texto); corpo.append(capa);
+    const topo = el('div', 'top'), sair = el('button', 'sair', 'Voltar ao editor'), conta = el('span', 'conta'); sair.type = 'button'; topo.append(sair, conta);
+    const cena = el('div', 'cena'), img = el('img'); img.src = '/capas/doze-cena.jpg'; img.alt = 'A mureta da Ponta da Praia à noite, diante do canal do porto';
+    cena.append(img, el('i', 'fx vela'), el('i', 'fx rec'), el('i', 'fx janela'), el('i', 'fx lampada'), el('i', 'fx farol'));
 
-    // A gravação da balsa: arrastar mostra o que cada trecho escondia.
-    const rec = secao(u.recordingTitle), visor = el('div', 'visor'), marca = el('div', 'marca'), frase = el('p'), nota = el('small');
-    visor.append(marca, frase, nota);
-    const trilha = el('div', 'trilha'), corte = el('i'), barra = el('input');
-    barra.type = 'range'; barra.min = 0; barra.max = u.recordingLength; barra.value = 0; barra.setAttribute('aria-label', 'Segundo da gravação');
-    corte.style.width = (12 / u.recordingLength * 100) + '%'; trilha.append(corte, barra);
-    const mostrar = () => {
-      const s = Number(barra.value), t = u.recording.find(r => s <= r.until) || u.recording[u.recording.length - 1];
-      marca.textContent = tempo(s); frase.textContent = t.text; nota.textContent = t.note; visor.classList.toggle('fora', s > 12);
-    };
-    barra.oninput = mostrar; mostrar();
-    rec.append(visor, trilha, el('p', 'dica', 'Arraste para além do corte.'));
+    const folhaMsg = el('div', 'msg'); folhaMsg.hidden = true; folhaMsg.setAttribute('role', 'status');
+    const titulo = el('h2'), texto = el('p'), fecharMsg = el('button', 'x', 'Fechar'); fecharMsg.type = 'button';
+    folhaMsg.append(titulo, texto, fecharMsg);
+    const vistos = new Set(); let atual = null;
+    const total = PONTOS.filter(p => u.spots?.[p[0]]).length;
+    const contar = () => { conta.textContent = vistos.size + ' de ' + total + ' lembranças'; };
+    const esconder = () => { folhaMsg.hidden = true; atual?.focus({ preventScroll: true }); };
+    fecharMsg.onclick = esconder;
 
-    const gente = el('div', 'grade');
-    u.people.forEach(p => {
-      const d = el('details'), s = el('summary'); s.append(el('strong', '', p.name), el('small', '', p.role));
-      d.append(s, el('p', '', p.face), el('p', 'ferida', 'Ferida: ' + p.wound), el('p', 'ferida', 'Segredo: ' + p.secret)); gente.append(d);
+    PONTOS.forEach(([id, [x, y, w, h], [px, py]]) => {
+      const m = u.spots?.[id]; if (!m) return;
+      const b = el('button', 'ponto'); b.type = 'button'; b.setAttribute('aria-label', m.title);
+      b.style.cssText = 'left:' + x + '%;top:' + y + '%;width:' + w + '%;height:' + h + '%';
+      const d = el('b'); d.style.cssText = 'left:' + (px - x) / w * 100 + '%;top:' + (py - y) / h * 100 + '%'; b.append(d);
+      b.onclick = () => { atual = b; titulo.textContent = m.title; texto.textContent = m.text; folhaMsg.hidden = false; vistos.add(id); b.classList.add('visto'); contar(); };
+      cena.append(b);
     });
-    secao('Quem está no quadro').append(gente);
+    contar();
 
-    const linha = el('ol', 'linha');
-    u.timeline.forEach(e => { const li = el('li'); li.append(el('b', '', e.when), el('span', '', e.what)); linha.append(li); });
-    secao('Linha do tempo').append(linha);
+    const obra = el('section', 'obra'), livro = el('div', 'book');
+    obra.append(el('h1', '', u.title), el('p', 'tagline', u.tagline), livro);
+    tela.append(topo, cena, obra); root.append(tela, folhaMsg); document.body.append(host);
+    window.Selo3D?.viewer(livro, { title: u.title, cover: '/capas/doze-segundos.jpg', back: '', desc: u.synopsis, eyebrow: 'Selo Cavalcanti', tags: ['Suspense', 'Mistério'] });
 
-    const provas = el('div', 'grade');
-    u.objects.forEach(o => { const c = el('article'); c.append(el('strong', '', o.name), el('p', '', o.text)); provas.append(c); });
-    secao('Objetos que guardam a história').append(provas);
-
-    const lugares = el('div', 'grade');
-    u.places.forEach(o => { const c = el('article'); c.append(el('strong', '', o.name), el('p', '', o.text)); lugares.append(c); });
-    secao('Lugares').append(lugares);
-
-    const regras = el('ul', 'regras'); u.rules.forEach(r => regras.append(el('li', '', r)));
-    secao('Regras deste mundo').append(regras);
-
-    tela.append(topo, corpo); root.append(tela); document.body.append(host);
     const rolagem = document.body.style.overflow; document.body.style.overflow = 'hidden';
     const fechar = () => { document.removeEventListener('keydown', tecla); host.remove(); document.body.style.overflow = rolagem; voltarPara?.focus?.(); };
-    const tecla = e => { if (e.key === 'Escape') fechar(); };
-    document.addEventListener('keydown', tecla); sair.onclick = fechar; sair.focus();
+    const tecla = e => { if (e.key !== 'Escape') return; folhaMsg.hidden ? fechar() : esconder(); };
+    document.addEventListener('keydown', tecla); sair.onclick = fechar; sair.focus({ preventScroll: true });
   }
   window.UniversoDoze = { abrir };
 })();
