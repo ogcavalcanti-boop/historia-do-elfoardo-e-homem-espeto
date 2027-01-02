@@ -12,6 +12,7 @@
     ['janela', [23, 31, 10, 6], [27.6, 33.8]],
     ['lancha', [12, 43, 40, 10], [25, 47]],
     ['boia', [57, 59, 19, 8], [66.5, 62.9]],
+    ['laura', [68, 29, 30, 31], [84.5, 45]],
     ['camera', [19, 68, 52, 16], [50, 74]],
     ['vela', [70, 64, 11, 12], [75.2, 67]],
     ['celular', [4, 83, 28, 12], [19, 88.5]],
@@ -28,7 +29,7 @@
     tela.style.visibility = 'hidden'; css.onload = () => { tela.style.visibility = ''; };
 
     const topo = el('div', 'top'), sair = el('button', 'sair', 'Voltar ao editor'), conta = el('span', 'conta'); sair.type = 'button'; topo.append(sair, conta);
-    const cena = el('div', 'cena'), img = el('img'); img.src = '/capas/doze-cena.jpg?v=2'; img.alt = 'A mureta da Ponta da Praia à noite, diante do canal do porto';
+    const cena = el('div', 'cena'), img = el('img'); img.src = '/capas/doze-cena.jpg?v=3'; img.alt = 'A mureta da Ponta da Praia à noite, diante do canal do porto, com Laura segurando uma filmadora';
     cena.append(img, el('i', 'fx vela'), el('i', 'fx rec'), el('i', 'fx janela'), el('i', 'fx lampada'), el('i', 'fx farol'));
 
     const folhaMsg = el('div', 'msg'); folhaMsg.hidden = true; folhaMsg.setAttribute('role', 'status');
