@@ -19,7 +19,7 @@
     folha('https://fonts.googleapis.com/css2?family=Anton&display=swap');
     folha('/livro3d.css?v=3');
     folha('https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap');
-    const estilo = folha('/konrad-universo.css?v=2');
+    const estilo = folha('/konrad-universo.css?v=3');
 
     const tela = el('div', 'u');
     tela.setAttribute('role', 'dialog');
@@ -31,9 +31,10 @@
     ['eye', 'glow', 'drip', 'rain', 'scan', 'track'].forEach(c => fundo.append(el('i', c)));
 
     const topo = el('div', 'top');
-    const sair = el('button', '', 'Voltar ao editor');
+    const sair = el('button', '', extra.voltar || 'Voltar ao editor');
     sair.type = 'button';
     topo.append(el('span', 'rec', u.stamp), sair);
+    if (extra.ler) { const b = el('button', 'ler', 'Ler agora'); b.type = 'button'; b.onclick = extra.ler; topo.append(b); }
 
     const corpo = el('div', 'wrap');
     const secao = (kicker, titulo) => {
@@ -55,7 +56,7 @@
     corpo.append(capa);
 
     const fitas = el('div', 'tapes');
-    const deck = window.FitasKonrad.deck(u.tapes, extra.gravacoes, extra.senha);
+    const deck = window.FitasKonrad.deck(u.tapes, extra.gravacoes, extra.senha, extra);
     u.tapes.forEach((f, i) => fitas.append(deck.cassete(f, i)));
     secao('Acervo · aperte o play', u.tapesTitle).append(fitas);
 
@@ -116,7 +117,7 @@
     }), { root: tela });
     root.querySelectorAll('.entra').forEach(s => olho.observe(s));
 
-    const tecla = e => { if (e.key === 'Escape') fechar(); };
+    const tecla = e => { if (e.key === 'Escape' && document.activeElement === host) fechar(); };
     document.addEventListener('keydown', tecla);
     fechar = () => {
       document.removeEventListener('keydown', tecla);

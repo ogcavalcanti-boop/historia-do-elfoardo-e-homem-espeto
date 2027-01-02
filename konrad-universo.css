@@ -1,5 +1,5 @@
 :host{all:initial}
-.u{position:fixed;inset:0;z-index:100;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:#070506;color:#ece2d0;font:16px/1.7 "DM Sans",system-ui,sans-serif;--v-ease:cubic-bezier(.2,.7,.2,1);--red:#c21f2b;--paper:#e9dfc9}
+.u{position:fixed;inset:0;z-index:1500;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:#070506;color:#ece2d0;font:16px/1.7 "DM Sans",system-ui,sans-serif;--v-ease:cubic-bezier(.2,.7,.2,1);--red:#c21f2b;--paper:#e9dfc9}
 :where(.u,.u *){box-sizing:border-box;margin:0;padding:0}
 /* fundo: o olho da capa, chuva, linhas de fita e granulado */
 .bg{position:fixed;inset:0;pointer-events:none;overflow:hidden}
@@ -97,3 +97,4 @@ button.cassete:hover{transform:translateY(-4px) rotate(-.6deg)}
 @media(min-width:781px){.eye{background-size:135% auto;background-position:0 22%}}
 @media(max-width:780px){.top button{padding:0 12px;font-size:11px;white-space:nowrap}.top .rec{font-size:11px}.hero{grid-template-columns:1fr;text-align:center}.book{order:-1}.synopsis{margin:0 auto!important}.tags{justify-content:center}section{padding:42px 0}}
 @media(prefers-reduced-motion:reduce){.u *,.bg i{animation:none!important;transition:none!important}.entra{opacity:1;translate:0 0}}
+.top .ler{background:var(--red);border-color:var(--red);color:#fff}

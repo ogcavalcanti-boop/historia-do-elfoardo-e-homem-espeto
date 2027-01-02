@@ -14,7 +14,9 @@
   const MASCULINA = /felipe|ant[oô]nio|daniel|ricardo|thiago|julio|donato|\bmale\b|masculin|reed|eddy|rocko/i;
   const nota = v => (/premium|enhanced|aprimorad|natural|neural|online/i.test(v.name + v.voiceURI) ? 4 : 0) + (/^pt[-_]BR/i.test(v.lang) ? 2 : 0) - (/eloquence|flo|sandy|shelley|reed|eddy|rocko|grand/i.test(v.name + v.voiceURI) ? 1 : 0);
 
-  function deck(fitas, gravacoes, senha) {
+  function deck(fitas, gravacoes, senha, opcoes = {}) {
+    // leitores só ouvem; enviar e remover gravação é do editor
+    const endereco = opcoes.audio || '/api/admin/konrad-universo';
     let ctx = null, atual = null, ruido = null;
     const tem = new Set(gravacoes || []);
     const fala = window.speechSynthesis || null;
@@ -128,7 +130,7 @@
 
       if (tem.has(String(i)) && ctx) {
         a.falas.forEach((l, k) => a.tempos.push(setTimeout(() => mostrar(ui, l), 500 + k * 2600)));
-        fetch('/api/admin/konrad-universo?fita=' + i, { headers: { Authorization: 'Bearer ' + senha }, cache: 'no-store' })
+        fetch(endereco + '?fita=' + i, { headers: { Authorization: 'Bearer ' + senha }, cache: 'no-store' })
           .then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); })
           .then(b => new Promise((ok, erro) => ctx.decodeAudioData(b, ok, erro)))
           .then(buffer => {
@@ -218,7 +220,8 @@
       play.addEventListener('click', () => tocar(i, ui));
       campo.addEventListener('change', () => { const a = campo.files[0]; campo.value = ''; if (a) { parar(); enviar(i, a, ui); } });
       tirar.addEventListener('click', () => { parar(); remover(i, ui); });
-      item.append(caixa, el('span', 'note', f.note), painel, texto, extras);
+      item.append(caixa, el('span', 'note', f.note), painel, texto);
+      if (opcoes.leitor) item.append(aviso); else item.append(extras);
       return item;
     }
     return { cassete, parar, fechar: () => { parar(); if (ctx) ctx.close(); ctx = null; } };
