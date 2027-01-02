@@ -11,12 +11,6 @@
       return (await c.auth.getSession()).data.session?.access_token;
     } catch { return null; }
   }
-  function copiavel(texto) {
-    const b = el('button', 'copiar', 'Copiar'); b.type = 'button';
-    b.onclick = async () => { try { await navigator.clipboard.writeText(texto); b.textContent = 'Copiado'; } catch { b.textContent = 'Segure o texto'; } };
-    const caixa = el('div', 'bloco'); caixa.append(el('p', '', texto), b); return caixa;
-  }
-  const lista = itens => { const u = el('ul', 'lista'); itens.forEach(i => { const li = el('li'); if (Array.isArray(i)) li.append(el('b', '', i[0]), document.createTextNode(i[1])); else li.textContent = i; u.append(li); }); return u; };
   const CAMPOS = [['nome', 'Como quer ser chamado', 40, 'Seu nome'], ['instagram', 'Instagram', 60, '@seuperfil'], ['tiktok', 'TikTok', 60, '@seuperfil'], ['youtube', 'YouTube', 100, '@seucanal'], ['link', 'Outro link', 200, 'https://'], ['cidade', 'Cidade', 60, ''], ['sobre', 'Sobre o seu conteúdo', 240, 'Que tipo de vídeo você faz']];
   function configuracoes(d, saudacao) {
     const abrir = el('button', 'btn vazio', '⚙ Configurações'); abrir.type = 'button'; abrir.setAttribute('aria-expanded', 'false');
@@ -42,18 +36,18 @@
     };
     return [abrir, form];
   }
+  const UNIVERSOS = [
+    ['Doze Segundos', '/capas/doze-segundos.jpg', '/universos/doze-segundos/#universo'],
+    ['As Fitas de Konrad Weiss', '/capas/konrad-capa.jpg', '/universos/as-fitas-de-konrad-weiss/#universo']
+  ];
   function desenhar(d) {
-    const baixar = btn('Baixar a capa', d.obra.capa, 'vazio'); baixar.download = 'konrad-weiss-capa.jpg';
-    const saudacao = el('h1', '', 'Olá, ' + d.nome);
-    host.replaceChildren(
-      el('span', 'selo', 'Criador parceiro'), saudacao, el('p', '', 'Tudo para você ler e divulgar ' + d.obra.nome + '.'), ...configuracoes(d, saudacao),
-      btn('Ler o livro', d.obra.pagina), btn('Universo do Konrad', '/universos/as-fitas-de-konrad-weiss/#universo'), btn('Ler Doze Segundos', '/universos/doze-segundos/#leitura'), btn('Universo do Doze', '/universos/doze-segundos/#universo'), baixar,
-      el('h2', '', 'Sinopse'), copiavel(d.obra.sinopse),
-      el('h2', '', 'Ganchos para o começo do vídeo'), ...d.ganchos.map(copiavel),
-      el('h2', '', 'Três roteiros'), lista(d.roteiros),
-      el('h2', '', 'Legendas prontas'), ...d.legendas.map(copiavel),
-      el('h2', '', 'Para alcançar mais gente'), lista(d.desempenho),
-      el('h2', '', 'Regras da parceria'), lista(d.regras));
+    const saudacao = el('h1', '', 'Olá, ' + d.nome), livros = el('div', 'livros');
+    UNIVERSOS.forEach(([nome, capa, pagina]) => {
+      const card = el('article', 'livro'), img = el('img'); img.src = capa; img.alt = 'Capa de ' + nome;
+      const texto = el('div'); texto.append(el('h3', '', nome), btn('Abrir o universo', pagina));
+      card.append(img, texto); livros.append(card);
+    });
+    host.replaceChildren(el('span', 'selo', 'Criador parceiro'), saudacao, ...configuracoes(d, saudacao), el('h2', '', 'Universos'), livros);
   }
   (async () => {
     const t = await token();
