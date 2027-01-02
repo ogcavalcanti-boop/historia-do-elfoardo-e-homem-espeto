@@ -37,6 +37,7 @@
       else if (antecipado) texto.append(el('p', '', d.aberto ? 'Livro completo.' : 'Acesso antecipado: completo.'), btn('Ler agora', pagina + '#leitura'));
       else if (d.aberto) texto.append(el('p', '', d.nivel ? 'Livro completo no seu plano.' : 'Uma parte é gratuita.'), btn('Abrir', pagina));
       else texto.append(el('p', '', doze ? 'Já liberado para assinantes. Para os demais, abre em 5 de janeiro.' : 'Antecipado no Plus e no Premium. Para os demais, abre em 5 de janeiro.'), btn('Conhecer', pagina, 'vazio'));
+      if (doze && (d.nivel >= 1 || d.criador)) texto.append(btn('Abrir o universo', pagina + '#universo', 'vazio'));
       card.append(img, texto); livros.append(card);
     });
     const lista = el('ul');

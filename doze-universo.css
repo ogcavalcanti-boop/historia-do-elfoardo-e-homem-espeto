@@ -1,5 +1,5 @@
 :host{all:initial}
-.u{position:fixed;inset:0;z-index:200;overflow-y:auto;overscroll-behavior:contain;background:#070709;color:#eee6da;font:16px/1.65 "DM Sans",system-ui,sans-serif}
+.u{position:fixed;inset:0;z-index:1500;overflow-y:auto;overscroll-behavior:contain;background:#070709;color:#eee6da;font:16px/1.65 "DM Sans",system-ui,sans-serif}
 :where(.u,.u *,.pub,.pub *,.msg,.msg *){box-sizing:border-box;margin:0;padding:0}
 .top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;background:#070709e6}
 .conta{font:700 12px "Courier New",monospace;color:#f3c531}
@@ -24,7 +24,7 @@
 .obra h1{font:400 clamp(46px,12vw,80px)/.95 Anton,Impact,"Arial Narrow",sans-serif;text-transform:uppercase;color:#d5232b}
 .tagline{font:italic 19px/1.4 Georgia,serif;margin:10px 0 18px!important}
 .obra .book{max-width:420px;margin:0 auto}
-.msg{position:fixed;z-index:210;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(520px,calc(100% - 20px));max-height:62vh;overflow-y:auto;padding:22px;border-radius:18px;background:#121012f5;border:1px solid #ffffff2b;box-shadow:0 20px 60px #000c;color:#eee6da;font:16px/1.65 "DM Sans",system-ui,sans-serif;animation:sobe .3s cubic-bezier(.2,.7,.2,1)}
+.msg{position:fixed;z-index:1510;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(520px,calc(100% - 20px));max-height:62vh;overflow-y:auto;padding:22px;border-radius:18px;background:#121012f5;border:1px solid #ffffff2b;box-shadow:0 20px 60px #000c;color:#eee6da;font:16px/1.65 "DM Sans",system-ui,sans-serif;animation:sobe .3s cubic-bezier(.2,.7,.2,1)}
 .msg[hidden]{display:none}
 .msg h2{font:700 22px/1.25 "Playfair Display",Georgia,serif;margin-bottom:10px}.msg p{white-space:pre-line;color:#d6cdc0;margin-bottom:16px}
 @keyframes sobe{from{opacity:0;transform:translate(-50%,30px)}}

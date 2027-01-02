@@ -21,7 +21,7 @@
   const root = alvo.attachShadow({ mode: 'open' });
   const folha = href => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; root.append(l); return l; };
   const bloco = document.createElement('div'); bloco.className = 'pub'; bloco.style.visibility = 'hidden';
-  folha('/doze-universo.css?v=3').onload = () => { bloco.style.visibility = ''; };
+  folha('/doze-universo.css?v=4').onload = () => { bloco.style.visibility = ''; };
   const titulo = document.createElement('h2'); titulo.textContent = 'O cenário';
   const conta = document.createElement('span'); conta.className = 'conta';
   const { cena, folhaMsg, esconder } = window.UniversoDoze.montarCena(spots, conta, 'pistas');

@@ -100,7 +100,7 @@ $("projectSettings").onclick=()=>{$("projectMeta").classList.toggle("hidden");$(
 $("closeSettings").onclick=()=>{$("projectMeta").classList.add("hidden");$("chapterEditor").classList.remove("hidden");project.premise=$("premise").value;project.editorialNotes=$("notes").value};
 
 </script>
-<script src="/livro3d.js?v=6"></script><script src="/doze-universo.js?v=5"></script>
+<script src="/livro3d.js?v=6"></script><script src="/doze-universo.js?v=6"></script>
 <script>
 $("openUniverse").onclick=async()=>{const b=$("openUniverse"),m=$("universeStatus");b.disabled=true;status(m,"Abrindo...");try{const r=await fetch("/api/admin/doze-universo",{headers:{"Authorization":"Bearer "+secret},cache:"no-store"});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"Não foi possível abrir o universo.");window.UniversoDoze.abrir(d.universe);status(m,"")}catch(e){status(m,e.message,"bad")}finally{b.disabled=false}};
 </script>

@@ -5,3 +5,4 @@ body.u.doze-noite{--u-bg:#070709;--u-ink:#eee6da;--u-dim:#a49a8e;--u-card:#12111
 .doze-noite .l-capa-caixa .sc-cadeado{justify-content:flex-start;padding-top:38%}
 .doze-noite .aviso-obra{text-align:center;padding:26px 16px;margin:0;color:#a49a8e}
 .doze-noite #cenario{display:block}
+.doze-noite .nota-universo{margin:10px 0 0;font-size:13px;color:#a49a8e}
