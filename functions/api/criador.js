@@ -1,4 +1,4 @@
-import { authenticateReader, getCreatorPartnerAccess, json } from "./billing/_shared.js";
+import { authenticateReader, creatorKeyPrefix, getCreatorPartnerAccess, json } from "./billing/_shared.js";
 
 // Área do criador parceiro. O material só sai daqui para quem tem código ativo (e para a autoria).
 const CEO_EMAIL = "og.cavalcanti@gmail.com";
@@ -43,12 +43,39 @@ const MATERIAL = {
   ]
 };
 
-export async function onRequestGet({ request, env }) {
-  if (!env.COMICS_IMAGES) return json({ error: "Armazenamento indisponível." }, 503);
+// Configurações do próprio criador (nome e redes). Cada conta só lê e grava as suas.
+const CAMPOS = { nome: 40, instagram: 60, tiktok: 60, youtube: 100, link: 200, cidade: 60, sobre: 240 };
+
+async function criadorLogado(request, env) {
+  if (!env.COMICS_IMAGES) return { erro: json({ error: "Armazenamento indisponível." }, 503) };
   const user = await authenticateReader(request).catch(() => null);
-  if (!user) return json({ error: "Entre na sua conta.", logado: false }, 401);
+  if (!user) return { erro: json({ error: "Entre na sua conta.", logado: false }, 401) };
   const autoria = String(user.email || "").trim().toLowerCase() === CEO_EMAIL;
   const acesso = await getCreatorPartnerAccess(env, user, request);
-  if (!autoria && !acesso) return json({ error: "Esta área é dos criadores parceiros.", logado: true }, 403);
-  return json({ nome: acesso?.creatorName || "Autoria", ...MATERIAL });
+  if (!autoria && !acesso) return { erro: json({ error: "Esta área é dos criadores parceiros.", logado: true }, 403) };
+  return { user, acesso, chave: creatorKeyPrefix(env, request) + "profile:" + user.id };
+}
+
+export async function onRequestGet({ request, env }) {
+  const c = await criadorLogado(request, env);
+  if (c.erro) return c.erro;
+  const perfil = (await env.COMICS_IMAGES.get(c.chave, "json").catch(() => null)) || {};
+  return json({ nome: perfil.nome || c.acesso?.creatorName || c.user.name || "criador", perfil, ...MATERIAL });
+}
+
+export async function onRequestPut({ request, env }) {
+  const c = await criadorLogado(request, env);
+  if (c.erro) return c.erro;
+  const texto = await request.text();
+  if (texto.length > 4000) return json({ error: "Texto grande demais." }, 413);
+  let dados = null;
+  try { dados = JSON.parse(texto); } catch {}
+  if (!dados || typeof dados !== "object") return json({ error: "Dados inválidos." }, 400);
+  const perfil = {};
+  for (const [campo, limite] of Object.entries(CAMPOS)) {
+    const v = typeof dados[campo] === "string" ? dados[campo].replace(/[\u0000-\u001f\u007f<>]+/g, " ").trim().slice(0, limite) : "";
+    if (v) perfil[campo] = v;
+  }
+  await env.COMICS_IMAGES.put(c.chave, JSON.stringify(perfil));
+  return json({ ok: true, perfil, nome: perfil.nome || c.acesso?.creatorName || c.user.name || "criador" });
 }

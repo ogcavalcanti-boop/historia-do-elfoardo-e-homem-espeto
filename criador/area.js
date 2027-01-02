@@ -17,10 +17,36 @@
     const caixa = el('div', 'bloco'); caixa.append(el('p', '', texto), b); return caixa;
   }
   const lista = itens => { const u = el('ul', 'lista'); itens.forEach(i => { const li = el('li'); if (Array.isArray(i)) li.append(el('b', '', i[0]), document.createTextNode(i[1])); else li.textContent = i; u.append(li); }); return u; };
+  const CAMPOS = [['nome', 'Como quer ser chamado', 40, 'Seu nome'], ['instagram', 'Instagram', 60, '@seuperfil'], ['tiktok', 'TikTok', 60, '@seuperfil'], ['youtube', 'YouTube', 100, '@seucanal'], ['link', 'Outro link', 200, 'https://'], ['cidade', 'Cidade', 60, ''], ['sobre', 'Sobre o seu conteúdo', 240, 'Que tipo de vídeo você faz']];
+  function configuracoes(d, saudacao) {
+    const abrir = el('button', 'btn vazio', '⚙ Configurações'); abrir.type = 'button'; abrir.setAttribute('aria-expanded', 'false');
+    const form = el('form', 'config'); form.hidden = true;
+    const entradas = CAMPOS.map(([id, rotulo, max, dica]) => {
+      const l = el('label', '', rotulo), i = el(id === 'sobre' ? 'textarea' : 'input');
+      i.name = id; i.maxLength = max; i.placeholder = dica; i.value = d.perfil?.[id] || '';
+      if (id !== 'nome' && id !== 'sobre') { i.autocapitalize = 'off'; i.spellcheck = false; }
+      l.append(i); form.append(l); return i;
+    });
+    const salvar = el('button', 'btn', 'Salvar'), aviso = el('p'); salvar.type = 'submit'; aviso.setAttribute('role', 'status');
+    form.append(salvar, aviso);
+    abrir.onclick = () => { form.hidden = !form.hidden; abrir.setAttribute('aria-expanded', String(!form.hidden)); };
+    form.onsubmit = async e => {
+      e.preventDefault(); salvar.disabled = true; aviso.textContent = 'Salvando...';
+      try {
+        const r = await fetch('/api/criador', { method: 'PUT', headers: { Authorization: 'Bearer ' + await token(), 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(entradas.map(i => [i.name, i.value]))) });
+        const x = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(x.error);
+        d.perfil = x.perfil; saudacao.textContent = 'Olá, ' + x.nome; aviso.textContent = 'Salvo.';
+      } catch (erro) { aviso.textContent = erro.message || 'Não foi possível salvar. Tente de novo.'; }
+      salvar.disabled = false;
+    };
+    return [abrir, form];
+  }
   function desenhar(d) {
     const baixar = btn('Baixar a capa', d.obra.capa, 'vazio'); baixar.download = 'konrad-weiss-capa.jpg';
+    const saudacao = el('h1', '', 'Olá, ' + d.nome);
     host.replaceChildren(
-      el('span', 'selo', 'Criador parceiro'), el('h1', '', 'Olá, ' + d.nome), el('p', '', 'Tudo para você ler e divulgar ' + d.obra.nome + '.'),
+      el('span', 'selo', 'Criador parceiro'), saudacao, el('p', '', 'Tudo para você ler e divulgar ' + d.obra.nome + '.'), ...configuracoes(d, saudacao),
       btn('Ler o livro', d.obra.pagina), btn('Universo do Konrad', '/universos/as-fitas-de-konrad-weiss/#universo'), btn('Ler Doze Segundos', '/universos/doze-segundos/#leitura'), btn('Universo do Doze', '/universos/doze-segundos/#universo'), baixar,
       el('h2', '', 'Sinopse'), copiavel(d.obra.sinopse),
       el('h2', '', 'Ganchos para o começo do vídeo'), ...d.ganchos.map(copiavel),
