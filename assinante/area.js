@@ -27,15 +27,16 @@
     if (d.criador) topo.push(btn('Área do criador', '/criador/', 'vazio'));
     const livros = el('div', 'livros');
     LIVROS.forEach(([nome, capa, pagina]) => {
-      const parceria = d.criador && nome.includes('Konrad');
-      const liberado = d.antecipado || d.aberto || parceria;
+      const doze = nome.includes('Doze'), parceria = d.criador && (doze || nome.includes('Konrad'));
+      const antecipado = d.antecipado || (doze && d.nivel >= 1);
+      const liberado = antecipado || d.aberto || parceria;
       const card = el('article', 'livro' + (liberado ? '' : ' fechado'));
       const img = el('img'); img.src = capa; img.alt = 'Capa de ' + nome;
       const texto = el('div'); texto.append(el('h3', '', nome));
-      if (parceria && !d.antecipado) texto.append(el('p', '', 'Liberado pela sua parceria: completo.'), btn('Ler agora', pagina + '#leitura'));
-      else if (d.antecipado) texto.append(el('p', '', d.aberto ? 'Livro completo.' : 'Acesso antecipado: completo.'), btn('Ler agora', pagina + '#leitura'));
+      if (parceria && !antecipado) texto.append(el('p', '', 'Liberado pela sua parceria: completo.'), btn('Ler agora', pagina + '#leitura'));
+      else if (antecipado) texto.append(el('p', '', d.aberto ? 'Livro completo.' : 'Acesso antecipado: completo.'), btn('Ler agora', pagina + '#leitura'));
       else if (d.aberto) texto.append(el('p', '', d.nivel ? 'Livro completo no seu plano.' : 'Uma parte é gratuita.'), btn('Abrir', pagina));
-      else texto.append(el('p', '', 'Antecipado no Plus e no Premium. Para os demais, abre em 5 de janeiro.'), btn('Conhecer', pagina, 'vazio'));
+      else texto.append(el('p', '', doze ? 'Já liberado para assinantes. Para os demais, abre em 5 de janeiro.' : 'Antecipado no Plus e no Premium. Para os demais, abre em 5 de janeiro.'), btn('Conhecer', pagina, 'vazio'));
       card.append(img, texto); livros.append(card);
     });
     const lista = el('ul');

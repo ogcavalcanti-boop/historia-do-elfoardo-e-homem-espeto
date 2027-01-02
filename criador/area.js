@@ -21,7 +21,7 @@
     const baixar = btn('Baixar a capa', d.obra.capa, 'vazio'); baixar.download = 'konrad-weiss-capa.jpg';
     host.replaceChildren(
       el('span', 'selo', 'Criador parceiro'), el('h1', '', 'Olá, ' + d.nome), el('p', '', 'Tudo para você ler e divulgar ' + d.obra.nome + '.'),
-      btn('Ler o livro', d.obra.pagina), baixar,
+      btn('Ler o livro', d.obra.pagina), btn('Ler Doze Segundos', '/universos/doze-segundos/#leitura'), baixar,
       el('h2', '', 'Sinopse'), copiavel(d.obra.sinopse),
       el('h2', '', 'Ganchos para o começo do vídeo'), ...d.ganchos.map(copiavel),
       el('h2', '', 'Três roteiros'), lista(d.roteiros),
