@@ -12,7 +12,7 @@
   const r = await fetch('/api/doze-universo', { headers: { Authorization: 'Bearer ' + token }, cache: 'no-store' }).catch(() => null);
   if (!r?.ok) return;
   const { universe } = await r.json();
-  const abrir = () => window.UniversoDoze.abrir(universe, 'Voltar');
+  const abrir = () => window.UniversoDoze.abrir(universe, 'Voltar', () => ler.click());
   const b = document.createElement('button'); b.type = 'button'; b.className = 'u-btn ghost'; b.textContent = 'Universo completo'; b.onclick = abrir;
   const nota = document.createElement('p'); nota.className = 'nota-universo'; nota.textContent = 'O universo completo contém spoilers.';
   ler.after(b); ler.parentNode.after(nota);

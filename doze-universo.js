@@ -40,17 +40,18 @@
     contar();
     return { cena, folhaMsg, esconder };
   }
-  function abrir(u, voltar) {
+  function abrir(u, voltar, ler) {
     const voltarPara = document.activeElement;
     const host = el('div'), root = host.attachShadow({ mode: 'open' });
     const folha = href => { const l = el('link'); l.rel = 'stylesheet'; l.href = href; root.append(l); return l; };
     folha('https://fonts.googleapis.com/css2?family=Anton&display=swap');
     folha('/livro3d.css?v=3');
-    const css = folha('/doze-universo.css?v=4');
+    const css = folha('/doze-universo.css?v=5');
     const tela = el('div', 'u'); tela.setAttribute('role', 'dialog'); tela.setAttribute('aria-modal', 'true'); tela.setAttribute('aria-label', u.title);
     tela.style.visibility = 'hidden'; css.onload = () => { tela.style.visibility = ''; };
 
     const topo = el('div', 'top'), sair = el('button', 'sair', voltar || 'Voltar ao editor'), conta = el('span', 'conta'); sair.type = 'button'; topo.append(sair, conta);
+    if (ler) { const b = el('button', 'sair ler', 'Ler agora'); b.type = 'button'; b.onclick = ler; topo.append(b); }
     const { cena, folhaMsg, esconder } = montarCena(u.spots, conta, 'lembranças');
     const obra = el('section', 'obra'), livro = el('div', 'book');
     obra.append(el('h1', '', u.title), el('p', 'tagline', u.tagline), livro);
@@ -59,7 +60,7 @@
 
     const rolagem = document.body.style.overflow; document.body.style.overflow = 'hidden';
     const fechar = () => { document.removeEventListener('keydown', tecla); host.remove(); document.body.style.overflow = rolagem; voltarPara?.focus?.(); };
-    const tecla = e => { if (e.key !== 'Escape') return; folhaMsg.hidden ? fechar() : esconder(); };
+    const tecla = e => { if (e.key !== 'Escape' || document.activeElement !== host) return; folhaMsg.hidden ? fechar() : esconder(); };
     document.addEventListener('keydown', tecla); sair.onclick = fechar; sair.focus({ preventScroll: true });
   }
   window.UniversoDoze = { abrir, montarCena };
